@@ -1,94 +1,233 @@
-# Sítio Vale do Café — refatoração
+# Sítio Vale do Café — Interactive 3D Diorama
 
-> **Retomando em janela nova do Claude?** Leia só o [`LEIA-ME-RETOMADA.md`](LEIA-ME-RETOMADA.md) (curto: estado, regras, próximos passos; histórico longo em `plan/HISTORICO.md`) e rode `bash tools/verificar-retomada.sh --instalar`.
+**[English](#english)** | **[Português (BR)](#portugues-br)**
 
-Fase 0 (rede de segurança) e Fase 1 (dependências e estrutura) concluídas. `legacy/sitio-vale-do-cafe.raw.html` é a cópia do v13 publicado.
+---
 
-## Estrutura
+<a id="english"></a>
 
-- `index.html` — marcação (sem JS/CSS inline)
-- `styles/` — `main.css` importa tokens, base, hud, panel, drawer, firstperson (ordem original)
-- `src/main.js` — só a ordem de montagem (77 linhas): importa os módulos na ordem de construção e liga os ganchos `?debug`. **A ordem dos imports importa**: a ordem de avaliação define a sequência de `Math.random` e dos lotes, logo o hash da cena
-- `src/core/` — `Batch`, materiais toon e contorno, geometrias, aleatório com semente
-- `src/world/` — o mundo, um módulo por parte: `scene`, `terrain`, `sisteminha`, `flora`, `engenho`, `casa/` (base, térreo, andar, varanda, telhado), `yard`, `waterwheel`, `windmill`, `animals`, `fish`, `foam`, `animation` (tick), `bunker/` (casca, louças e móveis, `rooms/` com um módulo por cômodo, parametrizado por `roomRect(nome)`; `buildBunker()` em `index.js`) e `finish` (monta o bunker e a sombra falsa)
-- `src/ui/` — `camera`, `orbit`, `controls`, `drawers`, `firstperson`, `hud` (placas), `labels`, `lists`; `src/app/` — `page` (DOM), `state` (vista, andarilho, simulação) e `loop` (laço de animação)
-- `src/config/` — `palette.js` (K, cores da Casa, PAL agrupada), `dimensions.js` (cotas, gleba, bunker, origens)
-- `src/data/` — tabelas puras (sectors, labels, bom, aura, rooms, fpspots, terrain, collision, crops, sisteminha), `areas.js` (áreas derivadas) e `validate.js` (checagem na carga; erro vira `console.error`, e o teste de métricas falha)
-- `tools/` — scripts de migração (extract-const, name-colors, split-decls) com verificação deepEqual; renomeação por AST (`rename-ast.mjs`, mapa `names-a1.json`, `check-old-names.mjs`); `passo.sh` e `save.mjs`
-- `vite.config.js` — Vite + singlefile; `npm run build` (minificado, `dist/`), `npm run build:debug` (`dist-debug/`, usado nos testes)
-- three.js 0.128.0 vem do npm e é embutido (sem CDN)
+## English
 
-## Comandos
+Interactive 3D architectural and engineering diorama built with **Three.js** (`0.128.0`) modeling a 1.5-hectare (`100 × 150 m`, `1 unit = 1 meter`) self-sustainable homestead and underground technical complex located in Vale do Café, Rio de Janeiro, Brazil.
 
-- `npm run test:fast` — suíte rápida (meta: 2 min): lint, formatação, unitários, build, hash da cena, métricas, 1ª pessoa, smoke e interação. Para na primeira falha e mostra o tempo de cada passo
-- `npm test` — suíte completa (meta: 4 min): a rápida + coplanar + golden (6 capturas)
-- `npm run test:unit` — só os testes unitários (vitest, `tests/unit/`, ≈ 3 s)
-- `npm run test:scenehash` — hash da cena: geometria, materiais e transformações abaixo do `diorama`, em duas fotografias (inicial e após 10 quadros virtuais). A falha lista os grupos e as malhas que mudaram. `npm run scenehash:update` regrava o baseline, e só grava se 3 capturas independentes coincidirem
-- `npm run check:names` — confere que nenhum nome antigo da A1 restou em `src/` e que os novos existem (≈ 0,3 s; passo `names` da suíte rápida)
-- `npm run lint` / `npm run format` / `npm run format:check` — ESLint (no-var, prefer-const, no-undef, no-unused-vars, max-lines-per-function; `--max-warnings 0`) e Prettier (100 colunas)
-- `npm run golden:update` — regrava capturas de referência (só após mudança visual aprovada)
-- `node tests/metrics.js --update` / `node tests/coplanar.js --update` — regrava baselines
-- `npm run save [-- rótulo]` — backup: git bundle verificado + zip da árvore, em `../backup/` (ou na pasta `SAVE_DIR`)
-- `tools/passo.sh` — cronômetro de passos (hora, duração, tempo da etapa; `--inicio`, `--retomar`, `--resumo`), log em `logs/` (fora do git)
-- `--target=caminho.html` em qualquer teste de navegador roda contra outro arquivo
+### Overview & Visual Architecture
 
-## Pré-requisito
+- **Real-Scale World (`1 unit = 1 m`)**: Centered on a `100 × 150 m` lot (`x+ = west`, `z+ = north`) with geological soil strata, east-side stream, road network, surface buildings, agroecological systems, and a `1,400 m²` (`40 × 35 m`) single-level underground bunker (`floor at -8.7 m`).
+- **Cel-Shaded Rendering & Merged Batches**: Uses 3-band `MeshToonMaterial` with `DataTexture` nearest-neighbor gradients, custom GLSL inverted-hull `ShaderMaterial` (`hullMat`) outlines, and deterministic `Batch` geometry merging to keep draw calls low.
+- **Deterministic Build Order**: Imports in `src/main.js` and room builders in `src/world/bunker/index.js` follow a fixed order so the seeded PRNG (`src/core/random.js`) and geometry batches produce a reproducible scene hash.
+- **Adaptive Quality**: `autoQ` monitors frame times and automatically drops pixel ratio (`1.0`) and hides outline hulls if frame rate falls below ~22 fps.
 
-Playwright global 1.63.0, Chromium swiftshader. `npm test` e `npm run test:fast` acham o Playwright sozinhos; para rodar um teste avulso (`node tests/fp.js`): `export NODE_PATH=$(npm root -g)`.
+### 3D Elements Modeled
 
-## Problemas conhecidos (a corrigir em fase própria)
+#### Surface (`surface`)
+- **Casa Grande**: 2-story 19th-century imperial manor (`porão alto` stone base, marble front staircase, cast-iron porch balcony, 4-pitched tiled roof). Ground floor includes hall with staircase, chapel, office, living room, dining room, service kitchen, catastrophe pantry, and 2 collective bathrooms; upper floor includes 6 suites and an intimate room.
+- **Engenho 1850 & Technical Yard**: Stone mill/workshop (`22 × 10 m`) with 80 cm stone walls, 18 m transmission shaft, bandsaw, granite grain mill, 3-roller sugarcane mill, double-piston pump, forge, lathe, milling machine, TIG/MIG welder, 30 t press, electronics bench, hidden 4.5 t platform elevator, and 48 rooftop PV panels (`21.6 kWp`). Adjacent `18 × 19 m` concrete yard with skid-steer, mini-excavator, electric tool carts, van, motorcycle, pallets, and rotating amber beacons.
+- **Hydro, Wind & Gravitational Storage**: Animated overshot waterwheel in the east stream (with foam strips and water-splash particles), 14 m lattice/stone windmill with rotating 8-blade rotor and bunker air intake, and a 35 m gravitational battery rail (`12 t` concrete block).
+- **Embrapa Sisteminha Core**: Two `10 m³` round concrete fish tanks with biofilters, `120 m²` reuse pond with swimming low-poly fish, 5 drip-irrigated vegetable beds, chicken coop, 3-bay composter, 8 worm-composting beds, and orchard.
+- **Agroecology, Livestock & Extraction**: Four `500 m²` crop-rotation plots (`Q1–Q4`), `12 × 10 m` arched polycarbonate greenhouse with mushroom room and living pharmacy, `300 m²` animal pen with animated low-poly pigs, goats, and hens connected to a `15 m³` Canadian tubular biodigester, `728 m²` bamboo grove, eucalyptus/cedrinho forestry, 6-hive apiary, and refractory clay pit with solar brick kiln.
 
-- Detector coplanar: 1.726 pares na baseline (eram 31.678 antes da Fase 4). Regra: não aumentar.
+#### Underground Bunker (`under`, `-8.7 m`)
+Single `40 × 35 m` reinforced-concrete level parameterized by `roomRect()` across 14 room modules:
+- **Private Wing**: Master Cyberpunk Suite (`116 m²` with cocoon bed + mosquito dome, 3-monitor dev station, holographic table, lounge, arcade), Parents' Suite (`75 m²`), Sister's, Niece's, and Guest bedrooms.
+- **Living & Utility Wing**: Living/dining/kitchen (`199 m²`), 90-day pantry, Cinema & games room, Hydroponics (`12` racks with purple LEDs), and Maker workshop (CNC, 3D printers, lathe).
+- **Technical Wing**: Immersion Datacenter Aura (6 dielectric oil tanks, blinking LED groups), ISO 7 Laboratories, ISO 5 Clean Room, Life Support & 4 Thermal Sand/Salt Batteries (`320 kWh` at `550 °C`).
 
-## Mudanças de código na Fase 1 (únicas)
+### Interactive Controls
 
-- `src/main.js`: removida a guarda `if (!window.THREE)` (three agora é import); `THREE` exposto em `__sitio` para os testes.
+- **27 Camera Sectors (`SECTORS`)**: Quick focus presets via side panel or bottom chip bar (`Corte geral`, `Subsolo`, `Casa Grande`, `Casa por dentro`, `Engenho 1850`, `Engenho por dentro`, `Pátio técnico`, `Painéis solares`, `Roda d’água`, `Lago de reúso`, `Núcleo Sisteminha`, `Estrada e porteira`, `Criação animal`, `Biodigestor`, `Quadras de rotação`, `Estufa & farmácia`, `Moinho de vento`, `Bambuzal`, `Silvicultura`, `Apiário`, `Bateria gravitacional`, `Jazida de argila`, `Datacenter Aura`, `Laboratórios`, `Sala limpa`, `Habitação do bunker`, `Baterias térmicas`).
+- **Orbit, Pan & Zoom**: 1-pointer drag to orbit, scroll wheel or 2-finger pinch to zoom (`0.55×–8×`), 2-finger drag to pan, `↑ Subir` / `↓ Descer` vertical pan buttons, `Centralizar` reset, and live North compass.
+- **Cutaway / X-Ray (`Abertura do corte`, `0%–100%`)**: Lifts the Casa Grande roof/upper floor and Engenho roof, scales down walls, and fades the bunker cap and Casa base meshes to expose interiors and underground rooms.
+- **Simulation & Environment**:
+  - **World speed** (`0%–500%`) controlling waterwheel, windmill, stream foam/splashes, fish, animals, beacons, and datacenter LEDs.
+  - **Solar position** (`Padrão` or `6:00–19:00` computed for latitude `-22.4°`) and **Season** (`Inverno`, `Equinócio`, `Verão`).
+  - **Water tint** (`Cristal`, `Lagoa`, `Sinestesia`).
+- **Floating 3D Labels (`62` items)**: Clickable callouts with SVG leader lines, overlap-avoidance layout, zoom/interior/viewport filtering, and toggle button (`Legendas: on/off`).
+- **First-Person Mode (`1ª Pessoa (Orbwalk)`)**:
+  - Analog virtual joystick + drag to look around, or desktop keyboard (`WASD` / Arrow keys, `Shift` to sprint, `Esc` to exit).
+  - Eye height toggle (`Em pé` `1.7 m` / `Sentado` `1.1 m`) and 5 instant spawn points (`Térreo (casa)`, `2º andar (casa)`, `Bunker (corredor)`, `Suíte cyberpunk`, `Porteira`).
+  - AABB wall/boundary collision, smooth staircase elevation interpolation between ground and upper floors, live room + area HUD, and interior door plaques.
+- **Drawers**:
+  - **BOM & Master Inventory (`Lista BOM`)**: 25 technical specification chapters (`src/data/bom.js`).
+  - **Aura OS v5.55 (`Aura OS`)**: Local telemetry panel with 4 audit queries (`Rede & OpSec`, `Energia térmica`, `Refúgio`, `Escala 4x3`).
 
-## Fase 2 (feito)
+### Tech Stack
 
-- `var` → `const/let` (0 `var` restantes), uma declaração por linha, Prettier em tudo (5.9 mil linhas formatadas).
-- Código morto removido: `bunkerCeil`, `rnd`, `TM`, `shower`, `wheel`, `GROUND`, `pulse`, `CH`, `casaUpY`, `CWD`, `bunkU`, variáveis sem uso. `catch {}` vazios ganharam comentário.
-- Bug latente corrigido: laço `for (i=...)` que vazava `i`; variáveis de laço `fp`/`hb` redeclaradas (agora `let`, `fenceX/fenceZ`).
-- Ganchos de teste (`window.__sitio`) só existem com `?debug` na URL. Testes rodam no build de produção.
-- Pendente (fases 6–7): 3 funções acima de 80 linhas (`wall`, um IIFE do engenho/bunker, `frame`); `let i;` hoisted usados por laços sem escopo próprio.
+- **3D & Frontend**: Vanilla JavaScript (ES Modules), Three.js `0.128.0`, HTML5, CSS3 (`styles/`), SVG leader overlay.
+- **Bundler**: Vite `8.3.6` + `vite-plugin-singlefile` `2.3.4` (outputs self-contained `dist/index.html` with no external CDN for Three.js).
+- **Testing & Quality**: Vitest `5.1.0` (unit tests), Playwright `1.63.0` + `pixelmatch` + `pngjs` (smoke, interaction, first-person, coplanar detector, deterministic scene hash, 6 golden visual regression screenshots), ESLint `10.14.0`, Prettier `3.9.10`.
 
-## Fase 3 (feito)
+### Repository Structure
 
-- 12 tabelas movidas para `src/data` (valores idênticos, verificados por deepEqual); `main.js` caiu de 5,9 mil para 4,6 mil linhas.
-- Paleta: `K` + cores da Casa em `config/palette.js`; 72 cores usadas 2+ vezes agora são `PAL.grupo.nome` (238 trocas). 167 literais de uso único ficam no lugar e migram para o bloco do próprio ambiente na Fase 6.
-- Dimensões: `FLOOR`, `BFL`, `BWH`, `GF`, `GHT`, `UF`, `UHT`, `LOT`, `STREAM`, `BUNKER`, `BUNKER_INNER`, `CASA_ORIGIN`, `BARN_ORIGIN`. `RB/RH/RW/RD` (telhado) são locais de função: ficam para a Fase 6.
-- Validação: cotas, setores, rótulos, cômodos (ladrilham o interior do bunker), quadras (500 m²), pontos de 1ª pessoa.
-- Achado de conteúdo: textos de área divergem da geometria (ver ACHADOS_FASE1-2.md). Nada de texto foi alterado.
+```text
+sitio-vale-do-cafe/
+├── index.html              # App shell (no inline JS/CSS)
+├── styles/                 # Modular CSS (tokens, base, hud, panel, drawer, firstperson)
+├── src/
+│   ├── main.js             # Deterministic module assembly & ?debug hooks
+│   ├── app/                # DOM helpers, shared state, animation loop & adaptive quality
+│   ├── config/             # Color palette (K, PAL) and world dimensions
+│   ├── core/               # Batch geometry merger, seeded PRNG, materials, WebGL renderer
+│   ├── data/               # Pure tables (sectors, labels, rooms, fpspots, bom, aura, terrain) & validate.js
+│   ├── ui/                 # Camera, orbit, controls, drawers, firstperson, hud, labels, lists
+│   └── world/              # 3D builders: terrain, sisteminha, flora, engenho, casa/, bunker/rooms/, etc.
+├── dist/                   # Pre-built production single-file bundle (dist/index.html)
+├── dist-debug/             # Unminified bundle with ?debug test hooks
+├── tests/                  # Unit tests (tests/unit/) and Playwright E2E/visual suites
+├── golden/                 # Scene hash, metrics, coplanar baselines & 6 reference PNGs
+├── plan/                   # Engineering specs, energy/layout JSONs, interactive 2D lot/bunker boards
+├── tools/                  # AST refactoring scripts, layout/energy/bunker solvers (Node & Python)
+└── legacy/                 # Original monolithic v13 HTML snapshot
+```
 
-## Textos de área (feito, entre as fases 3 e 4)
+### Running Locally
 
-- Textos de áreas do bunker e do quadro de áreas alinhados à geometria; `validate.js` confere texto × geometria a cada carga.
+#### Option 1: Open the pre-built bundle directly
+`dist/index.html` is a self-contained Vite single-file build committed in the repository. Serve the repo root with any static HTTP server (or open `dist/index.html` in a WebGL-capable browser):
 
-## Fase 4 (feito)
+```powershell
+npx vite preview
+```
 
-- `src/core/materials.js` (gradTex, toonMat, unlitMat, hullMat, waterMat, pondMat), `geometries.js` (GX, cylG, coneG, ni), `renderer.js` (`createRenderer`), `geometry.js` (`slab`, `hipGeo`).
-- `src/core/Batch.js`: classe ES com batch lacrado após `build`. Métodos renomeados: `at→setOrigin`, `add→addGeometry`, `bb→addBox`, `cb→addCylinder`, `cn→addCone`, `ic→addSphere`, `beam→addBeam` (895 chamadas, por AST). Entrada não finita (ex.: rotação numérica em vez de `[rx,ry,rz]`) agora é avisada no console.
-- Bug corrigido: duas chamadas passavam rotação como número → vértices NaN, peças invisíveis (9 painéis curvos da cabeceira + 16 luzes de teto da suíte cyberpunk). Agora aparecem. Golden `fp-suite-cyberpunk` atualizado; avisos do three: 3 → 0; pares coplanares: 31.678 → 1.726.
+#### Option 2: Development server & build
+Requires **Node.js** (with npm):
 
-## Etapa T1 (feito): rede de testes reforçada
+```powershell
+npm install
+npx vite
+```
 
-- 102 testes unitários (vitest 5.1.0, ≈ 3 s) para `core/`, `config/` e `data/`: Batch, cores, gerador aleatório, geometria, materiais, áreas, validação e tabelas. Mutação de sanidade: 6 estragos propositais, os 6 acusados.
-- Hash da cena (`tests/scenehash.js`): relógio virtual (`requestAnimationFrame` parado, `window.__step`) e aleatório semeado dão captura idêntica em execuções independentes. Provado sensível a mudança de animação, de cor em 1/255 e de ordem do gerador aleatório.
-- `tests/run-all.js` reescrito: `--fast`, tempo por passo, para na primeira falha, acha o Playwright sozinho.
-- Interação 69 s → 17 s: as chamadas de desenho do WebGL ficam desligadas (`skipDraws` no harness); o JavaScript roda inteiro. `--draw` religa.
-- `npm run save` e o cronômetro de passos (`tools/passo.sh`).
-- Golden com tempo virtual (`tests/golden.js`): câmera, corte e sol assentam por número fixo de quadros (sem desenho, depois 2 com desenho), sem depender da velocidade da máquina. 97 s → 16 s; duas comparações seguidas dão 0,000%. Antes, o resultado variava com o tempo real (o `engenho` oscilava entre 0,40% e 0,57%, limite 0,5%) e a qualidade automática (`autoQ`) podia tirar os contornos no meio da execução. Referências regravadas: diferença para as antigas de 0,00% a 0,20%, só serrilhado. O golden pega mudança de câmera, contorno, luz e interface; desvio pequeno de cor só o hash da cena pega (pixelmatch 0,12 ignora).
-- Golden em paralelo dispensado: o tempo virtual já deu a velocidade, e com 2 núcleos a GPU por software não ganha com páginas simultâneas.
+Build production (`dist/index.html`) or debug (`dist-debug/index.html`) bundles:
 
-## Etapa A1 (feito): nomes em inglês
+```powershell
+npm run build
+npm run build:debug
+```
 
-- 60 nomes crípticos de `src/main.js` renomeados por AST (`tools/rename-ast.mjs`: respeita escopo e barra colisão), 1.169 trocas em 3 lotes: (a) 30 lotes de geometria e grupos, como `W1/R1/I1/U1` → `barnWallBatch/barnRoofBatch/barnInteriorBatch/barnUnlitBatch`, `W2/R2/I2/U2/P2/UP/UW/UI/UU/BS` → `casaWallBatch`…`casaBaseBatch`, `LW/LI/LA/LB/LC/LG/UN/NT/HB/CAP` → `bunkerWallBatch`, `bunkerBatch`, `ledBatchA/B/C`…, `SB/SW/SP/FB/YB` → `surfaceBatch`…`yardBatch`, `COL` → `colliders`; (b) 20 funções, como `fl` → `addGroundFloor`, `cl` → `addWallCollider`, `uf` → `addUpperFloor`, `col` → `addCollider`, `D` → `doorGap`; (c) 10 de estado e câmera: `st` → `viewTarget`, `cur` → `viewCurrent`, `fp` → `walker`, `dio` → `diorama`, `sim` → `simulation`, `aq` → `adaptiveQuality`, `rm`, `vf`, `W`, `H`.
-- O mapa completo está em `tools/names-a1.json`. `npm run check:names` falha se um nome antigo voltar (declaração, uso, chave de objeto ou comentário).
-- Ganchos de teste renomeados junto: `__sitio.diorama`, `__sitio.viewTarget`, `__sitio.walker` e `state().adaptiveQuality`. Testes e rótulos do baseline da cena atualizados.
-- `W2` virou `casaWallBatch` e não `wallBatch` como no plano, porque `W1` é parede do engenho. Constantes locais crípticas (`FL`, `WB`, `RB/RH/RW/RD`, `T`, `Y0`…) e as importadas (`K`, `PAL`, `GF`…) ficam fora da A1.
-- Prova: hash da cena idêntico (inicial 2714852fe58e, animado e27326f8898d), golden 0,000% nas 6 capturas, coplanar 1.726 (sem aumento) e build minificado idêntico byte a byte após os lotes a e b. Suíte rápida 54 s, completa 71 s.
+#### Tests & Verification
+- **Unit tests (Vitest)**: `npm run test:unit`
+- **Lint & formatting**: `npm run lint` and `npm run format:check`
+- **AST naming check**: `npm run check:names`
+- **Browser suites** (requires global Playwright `1.63.0` + Chromium):
+  - Fast suite (lint, format, unit, build, scenehash, metrics, fp, smoke, interact): `npm run test:fast`
+  - Full suite (adds coplanar & 6 golden screenshots): `npm test`
 
-## Etapa A2 (feito): main.js em módulos
+> Add `?debug` to the URL when running `dist-debug/index.html` or the dev server to expose `window.__sitio` inspection hooks.
 
-- `main.js` foi de 4.909 para 77 linhas, em 70 arquivos de `src/`. Nenhuma função acima de 80 linhas; lint com 0 avisos.
-- Cada corte foi provado pelo hash da cena (idêntico) e pelas 6 capturas de referência (0,000% de diferença). Estado compartilhado mutável virou objeto (`labelState`, `simulation`) ou ganchos (`labelHooks`).
+### License
+
+[MIT](LICENSE)
+
+---
+
+<a id="portugues-br"></a>
+
+## Português (BR)
+
+Diorama 3D interativo de arquitetura e engenharia desenvolvido com **Three.js** (`0.128.0`), modelando um sítio autossuficiente de 1,5 hectare (`100 × 150 m`, `1 unidade = 1 metro`) com complexo técnico subterrâneo no Vale do Café, RJ.
+
+### Visão Geral e Arquitetura Visual
+
+- **Escala Real (`1 unidade = 1 m`)**: Gleba de `100 × 150 m` (`x+ = oeste`, `z+ = norte`) com estratos de solo, córrego a leste, estrada de cascalho, edificações de superfície, sistemas agroecológicos e um bunker em nível único de `1.400 m²` (`40 × 35 m`, piso a `-8,7 m`).
+- **Cel-Shading e Lotes de Geometria**: Utiliza `MeshToonMaterial` com `DataTexture` de 3 faixas, contornos em GLSL via `ShaderMaterial` de casco invertido (`hullMat`) e mesclagem determinística de geometrias pela classe `Batch` para reduzir chamadas de desenho.
+- **Ordem Determinística de Montagem**: A ordem de imports em `src/main.js` e de construção dos cômodos em `src/world/bunker/index.js` define a sequência do gerador pseudoaleatório com semente (`src/core/random.js`) e garante hash reprodutível da cena.
+- **Qualidade Adaptativa**: A função `autoQ` monitora o tempo de quadro e reduz automaticamente a razão de pixels (`1.0`) e oculta contornos caso o desempenho caia abaixo de ~22 fps.
+
+### Elementos 3D Modelados
+
+#### Superfície (`surface`)
+- **Casa Grande**: Sobrado imperial de 2 pavimentos sobre porão alto de pedra, com escadaria de mármore, varanda com gradil de ferro fundido e telhado de 4 águas. O térreo conta com hall e escada, capela, escritório, salas de visitas e jantar, cozinha de serviço, despensa de catástrofe e 2 banheiros coletivos; o sobrado possui 6 suítes e sala íntima.
+- **Engenho 1850 e Pátio Técnico**: Engenho de pedra (`22 × 10 m`) com paredes de 80 cm, eixo de transmissão de 18 m, serra de fita, moenda de granito, engenho de cana de 3 rolos, bomba de pistão duplo, forja, torno, fresadora, solda TIG/MIG, prensa de 30 t, bancada de eletrônica, elevador oculto de 4,5 t e 48 painéis solares no telhado (`21,6 kWp`). Pátio de concreto adjacente (`18 × 19 m`) com minicarregadeira, miniescavadeira, carrinhos elétricos de ferramentas, van, moto, paletes e giroflex animados.
+- **Hidráulica, Eólica e Armazenamento Gravitacional**: Roda d’água overshot animada no córrego (com espuma e respingos em partículas), moinho de vento de 14 m com rotor de 8 pás e tomada de ar do bunker, além de trilho de bateria gravitacional de 35 m (bloco de `12 t`).
+- **Núcleo Sisteminha Embrapa**: Dois tanques redondos de `10 m³` com biofiltros, lago de reúso de `120 m²` com peixes animados em baixo-poli, 5 canteiros de horta irrigados por gotejamento, galinheiro, composteira de 3 baias, minhocário de 8 canteiros e pomar.
+- **Agroecologia, Zootecnia e Extração**: Quatro quadras de rotação de `500 m²` (`Q1–Q4`), estufa arqueada de `12 × 10 m` com sala de cogumelos e farmácia viva, curral de `300 m²` com porcos, cabras e galinhas animados ligado a biodigestor tubular canadense de `15 m³`, bambuzal de `728 m²`, silvicultura (eucalipto/cedrinho), apiário com 6 colmeias e jazida de argila refratária com forno solar.
+
+#### Subsolo / Bunker (`under`, `-8,7 m`)
+Nível único de `40 × 35 m` em concreto armado parametrizado via `roomRect()` em 14 módulos de cômodos:
+- **Ala Privada**: Suíte cyberpunk do Mestre (`116 m²` com cama-casulo e mosquiteiro em cúpula, estação dev de 3 telas, mesa holográfica, lounge e fliperama), Suíte dos pais (`75 m²`), quartos da irmã, sobrinha e convidado.
+- **Ala de Convivência e Apoio**: Estar, jantar e cozinha (`199 m²`), despensa para 90 dias, sala de cinema e jogos, hidroponia (`12` prateleiras com LED roxo) e oficina maker (CNC, impressoras 3D, torno).
+- **Ala Técnica**: Datacenter imerso Aura (6 tanques de óleo dielétrico e grupos de LEDs piscantes), Laboratórios ISO 7, Sala limpa ISO 5, Suporte de vida e 4 Baterias Térmicas de areia e sais (`320 kWh` a `550 °C`).
+
+### Controles Interativos
+
+- **27 Setores Navegáveis (`SECTORS`)**: Foco instantâneo pelo painel lateral ou barra inferior de atalhos (`Corte geral`, `Subsolo`, `Casa Grande`, `Casa por dentro`, `Engenho 1850`, `Engenho por dentro`, `Pátio técnico`, `Painéis solares`, `Roda d’água`, `Lago de reúso`, `Núcleo Sisteminha`, `Estrada e porteira`, `Criação animal`, `Biodigestor`, `Quadras de rotação`, `Estufa & farmácia`, `Moinho de vento`, `Bambuzal`, `Silvicultura`, `Apiário`, `Bateria gravitacional`, `Jazida de argila`, `Datacenter Aura`, `Laboratórios`, `Sala limpa`, `Habitação do bunker`, `Baterias térmicas`).
+- **Órbita, Pan e Zoom**: Arraste com 1 ponteiro para girar, roda do mouse ou pinça para zoom (`0,55×–8×`), arraste com 2 dedos para mover, botões `↑ Subir` / `↓ Descer`, `Centralizar` e bússola dinâmica indicando o Norte.
+- **Abertura do Corte / Raios-X (`0%–100%`)**: Eleva os telhados e o 2º pavimento, reduz a altura das paredes e torna translúcidos o tampo do bunker e a base da Casa Grande para expor os interiores e o subsolo.
+- **Simulação e Ambiente**:
+  - **Velocidade do mundo** (`0%–500%`) controlando roda d’água, moinho, espuma/respingos, peixes, animais, giroflex e LEDs.
+  - **Sol · hora do dia** (`Padrão` ou `6:00–19:00` calculado para latitude `-22,4°`) e **Estação** (`Inverno`, `Equinócio`, `Verão`).
+  - **Cor da água** (`Cristal`, `Lagoa`, `Sinestesia`).
+- **Legendas 3D Flutuantes (`62` itens)**: Rótulos clicáveis com linhas-guia SVG, algoritmo anticolisão, filtro por zoom/interior/tela e botão `Legendas: on/off`.
+- **Modo 1ª Pessoa (`1ª Pessoa (Orbwalk)`)**:
+  - Joystick analógico virtual + arraste para olhar ao redor, ou teclado no desktop (`WASD` / setas, `Shift` para correr, `Esc` para sair).
+  - Altura da câmera (`Em pé` `1,7 m` / `Sentado` `1,1 m`) e 5 pontos de entrada (`Térreo (casa)`, `2º andar (casa)`, `Bunker (corredor)`, `Suíte cyberpunk`, `Porteira`).
+  - Colisão AABB em paredes e limites, interpolação contínua na escadaria da Casa Grande, HUD dinâmico com nome e área do cômodo atual e placas internas nas portas.
+- **Gavetas**:
+  - **Lista BOM (`BOM e inventário mestre`)**: 25 capítulos do memorial técnico (`src/data/bom.js`).
+  - **Aura OS v5.55 (`Aura OS`)**: Painel de telemetria local com 4 consultas (`Rede & OpSec`, `Energia térmica`, `Refúgio`, `Escala 4x3`).
+
+### Stack Técnica
+
+- **3D e Frontend**: JavaScript puro (ES Modules), Three.js `0.128.0`, HTML5, CSS3 (`styles/`), camada SVG para linhas-guia.
+- **Empacotamento**: Vite `8.3.6` + `vite-plugin-singlefile` `2.3.4` (gera `dist/index.html` autocontido, sem dependência de CDN para Three.js).
+- **Testes e Qualidade**: Vitest `5.1.0` (testes unitários), Playwright `1.63.0` + `pixelmatch` + `pngjs` (smoke, interação, 1ª pessoa, detector coplanar, hash determinístico da cena e 6 capturas de regressão visual), ESLint `10.14.0`, Prettier `3.9.10`.
+
+### Estrutura do Repositório
+
+```text
+sitio-vale-do-cafe/
+├── index.html              # Estrutura HTML (sem JS/CSS inline)
+├── styles/                 # CSS modular (tokens, base, hud, panel, drawer, firstperson)
+├── src/
+│   ├── main.js             # Ordem determinística de montagem e ganchos ?debug
+│   ├── app/                # Utilitários DOM, estado compartilhado, loop e qualidade adaptativa
+│   ├── config/             # Paleta de cores (K, PAL) e cotas/dimensões do mundo
+│   ├── core/               # Mesclagem Batch, PRNG com semente, materiais toon/contorno, renderer
+│   ├── data/               # Tabelas puras (setores, legendas, cômodos, fpspots, bom, aura) e validate.js
+│   ├── ui/                 # Câmera, órbita, controles, gavetas, 1ª pessoa, HUD, legendas, listas
+│   └── world/              # Construtores 3D: terreno, sisteminha, flora, engenho, casa/, bunker/rooms/, etc.
+├── dist/                   # Bundle único pré-compilado de produção (dist/index.html)
+├── dist-debug/             # Bundle não minificado com ganchos ?debug
+├── tests/                  # Testes unitários (tests/unit/) e suítes Playwright/visuais
+├── golden/                 # Baselines de hash da cena, métricas, coplanar e 6 PNGs de referência
+├── plan/                   # Memoriais, JSONs de energia/arranjo e pranchas 2D interativas
+├── tools/                  # Scripts AST, solvers de lote/bunker/energia (Node e Python)
+└── legacy/                 # Cópia monolítica original (v13) em HTML
+```
+
+### Como Executar Localmente
+
+#### Opção 1: Abrir o bundle pré-compilado
+O arquivo `dist/index.html` já traz o build único do Vite versionado no repositório. Basta servir o diretório via servidor HTTP estático (ou abrir `dist/index.html` em um navegador com WebGL):
+
+```powershell
+npx vite preview
+```
+
+#### Opção 2: Servidor de desenvolvimento e build
+Requer **Node.js** (com npm):
+
+```powershell
+npm install
+npx vite
+```
+
+Gerar build de produção (`dist/index.html`) ou debug (`dist-debug/index.html`):
+
+```powershell
+npm run build
+npm run build:debug
+```
+
+#### Testes e Verificações
+- **Testes unitários (Vitest)**: `npm run test:unit`
+- **Lint e formatação**: `npm run lint` e `npm run format:check`
+- **Checagem de nomenclatura AST**: `npm run check:names`
+- **Suítes de navegador** (requer Playwright `1.63.0` global + Chromium):
+  - Suíte rápida (lint, format, unit, build, scenehash, metrics, fp, smoke, interact): `npm run test:fast`
+  - Suíte completa (inclui detector coplanar e 6 capturas golden): `npm test`
+
+> Adicione `?debug` na URL ao rodar `dist-debug/index.html` ou o servidor de desenvolvimento para expor `window.__sitio`.
+
+### Licença
+
+[MIT](LICENSE)

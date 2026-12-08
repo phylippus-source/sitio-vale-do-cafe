@@ -2,11 +2,11 @@
   "titulo": "Planta do bunker (cota −10 m)",
   "mundo": {
     "x0": -5.0,
-    "z0": -35.0,
+    "z0": -44.0,
     "piso": -10,
     "pe_direito": 3,
     "distancia_corrego": 5,
-    "nota": "u vai para +x e v para +z na planta. Com giro=1 (arranjo M, 23/11) a planta gira 90° no sentido horário (z para baixo) e depois translada: x = x0 + (d − v − d_sala), z = z0 + u. Em metros.",
+    "nota": "u vai para +x e v para +z na planta. Com giro=1 (arranjo M, 23/11) a planta gira 90° no sentido horário (z para baixo) e depois translada: x = x0 + (d − v − d_sala), z = z0 + u. Em metros. B0-6c (08/12): 60×30 em x0 −5, z0 −44, giro 1.",
     "giro": 1
   },
   "pegada": {
@@ -84,6 +84,11 @@
         "id": "mais-menos-2-5",
         "nome": "Variação de ±2,5 m",
         "lado": 2.5
+      },
+      {
+        "id": "fixa-60x30",
+        "nome": "Pegada fixa 60×30 (±2,5 m)",
+        "lado": 2.5
       }
     ],
     "area_min": 0.9,
@@ -102,9 +107,9 @@
       "lado_longo": [5, 15]
     },
     "pegada_max": {
-      "w": 50,
+      "w": 60,
       "d": 40,
-      "nota": "limites do lote atual: córrego (x ≤ 38) e jazida (z ≤ −33)"
+      "nota": "limites do lote atual com giro=1: W até 60 m em z (z −44..+16, folga 0,5 m da silvicultura e 4 m do bambuzal) e D até 40 m em x (córrego x ≤ 38)"
     }
   },
   "acesso_por": {

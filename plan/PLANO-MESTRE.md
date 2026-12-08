@@ -30,7 +30,7 @@ Em 23/11/2026 as etapas T1, A1, A2 e B0 estão concluídas: o Mestre escolheu o 
 - T1 — Rede de testes reforçada (último commit: 3b1c33e)
 - A1 — Renomeação em inglês (último commit: 5c7f8b5)
 - A2 — Divisão do mundo em módulos (Marco 1) (último commit: d70644f)
-- B0 — Pranchas de projeto, com aprovação do Mestre (concluída em 23/11: lote = arranjo M, bunker ±2,5 m girado 90° em x −5, z −35)
+- B0 — Pranchas de projeto, com aprovação do Mestre (concluída em 23/11: lote = arranjo M; atualizada em 08/12 B0-6c: bunker `fixa-60x30` = `1.800 m²` girado 90° em `x −5, z −44`, lote M intacto)
 - B1 — Bunker: casca, cotas e circulação
 - B2 — Bunker: ala privada
 - B3 — Bunker: convivência e armazenagem

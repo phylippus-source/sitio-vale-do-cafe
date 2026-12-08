@@ -24,10 +24,31 @@ describe('plano adotado (arranjo M)', () => {
     expect(S.medidas.silvicultura).toEqual([20, 27.5]);
   });
 
-  it('o bunker adotado tem a projeção de M (−5, −35, 32×48) e a opção escolhida passa no mundo', () => {
-    expect(bunkerDoLote(B, esc.pegada)).toEqual({ u: -5, v: -35, w: M.bunker.w, d: M.bunker.d });
+  it('o bunker adotado (fixa-60x30) tem projeção (−5, −44, 30×60), passa no mundo e mantém monta-carga na Casa Grande', () => {
+    expect(esc.id).toBe('fixa-60x30');
+    expect(esc.pegada).toEqual({ w: 60, d: 30 });
+    expect(bunkerDoLote(B, esc.pegada)).toEqual({ u: -5, v: -44, w: 30, d: 60 });
     const r = conferirOpcao(B, esc, S); // com a régua do mundo: limites, córrego a 5 m, escotilha fora da casa (10 m) e dos itens (2 m)
     expect(r.erros).toEqual([]);
+
+    const mc = paraMundo(
+      B,
+      esc.pegada,
+      esc.salas.find((s) => s.id === 'montacarga'),
+    );
+    const casa = S.itens.find((i) => i.id === 'casa');
+    expect(mc.x).toBeGreaterThanOrEqual(casa.x);
+    expect(mc.x + mc.w).toBeLessThanOrEqual(casa.x + casa.w);
+    expect(mc.z).toBeGreaterThanOrEqual(casa.z);
+    expect(mc.z + mc.d).toBeLessThanOrEqual(casa.z + casa.d);
+    expect(mc.z + mc.d).toBeLessThanOrEqual(S.estrada.z1);
+
+    const escada = paraMundo(
+      B,
+      esc.pegada,
+      esc.salas.find((s) => s.id === 'escada'),
+    );
+    expect(escada).toEqual({ x: -5, z: -19, w: 2, d: 2.5 });
   });
 
   it('a régua do lote só avisa que a casa está fora do bunker', () => {

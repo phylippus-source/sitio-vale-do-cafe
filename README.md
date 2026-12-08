@@ -50,6 +50,16 @@ Single `40 × 35 m` reinforced-concrete level parameterized by `roomRect()` acro
   - **BOM & Master Inventory (`Lista BOM`)**: 25 technical specification chapters (`src/data/bom.js`).
   - **Aura OS v5.55 (`Aura OS`)**: Local telemetry panel with 4 audit queries (`Rede & OpSec`, `Energia térmica`, `Refúgio`, `Escala 4x3`).
 
+### Engineering Plan (in progress)
+
+> **The 3D model above still shows the old state** (bunker `40 × 35 m`, `21.6 kWp`, thermal batteries). The plan below is being worked out in `plan/` and will reach the model in stages B1–B8. All figures are estimates, not validated by a technician or a geotechnical report.
+
+- **Bunker**: designed for at most `7` people, indefinitely. Plan `48 × 32 m` (rotated 90° on the lot), floor at `-10 m`. Studying a `+20 ± 5%` larger footprint with dimensions ending in 0 or 5: `55 × 35 m` vs `45 × 40 m`, using the fixed-footprint solver (`tools/pack-bunker.py --pegada 55x35`).
+- **Energy** (stages E1–E4 done, E5 gases in progress): loads of `444 kWh/day` electric + `141 kWh/day` thermal; single-pitch 22° north roofs (~`208 kWp`); storage of `300 kWh` LFP outside + `150 kWh` OPzS lead-acid in the bunker + `8 m³` hot water; 3 days of autonomy.
+- **Air**: CO₂ from 7 people limits the bunker air to about 7 days without scrubbing, so a CO₂ scrubber is required (stage E5).
+- **Livestock**: 8 Saanen dairy goats, 6 pigs and 55 birds, feeding 10 residents of the Casa Grande.
+- **Where to read**: `plan/PLANO-MESTRE.md`, `LEIA-ME-RETOMADA.md` and issue #1.
+
 ### Tech Stack
 
 - **3D & Frontend**: Vanilla JavaScript (ES Modules), Three.js `0.128.0`, HTML5, CSS3 (`styles/`), SVG leader overlay.
@@ -164,6 +174,16 @@ Nível único de `40 × 35 m` em concreto armado parametrizado via `roomRect()` 
 - **Gavetas**:
   - **Lista BOM (`BOM e inventário mestre`)**: 25 capítulos do memorial técnico (`src/data/bom.js`).
   - **Aura OS v5.55 (`Aura OS`)**: Painel de telemetria local com 4 consultas (`Rede & OpSec`, `Energia térmica`, `Refúgio`, `Escala 4x3`).
+
+### Plano de Engenharia (em andamento)
+
+> **O modelo 3D acima ainda mostra o estado antigo** (bunker de `40 × 35 m`, `21,6 kWp`, baterias térmicas). O plano abaixo está sendo feito em `plan/` e chega ao modelo nas etapas B1–B8. Todos os números são estimativas, sem validação de técnico nem laudo geotécnico.
+
+- **Bunker**: projetado para no máximo `7` pessoas, por tempo indefinido. Plano `48 × 32 m` (girado 90° no lote), piso a `-10 m`. Em estudo uma pegada `+20 ± 5%` maior, com medidas terminando em 0 ou 5: `55 × 35 m` contra `45 × 40 m`, com o solver de pegada fixa (`tools/pack-bunker.py --pegada 55x35`).
+- **Energia** (etapas E1–E4 feitas, E5 gases em andamento): cargas de `444 kWh/dia` elétricos + `141 kWh/dia` térmicos; telhados de uma água a 22° norte (~`208 kWp`); armazenamento de `300 kWh` LFP externo + `150 kWh` chumbo-ácido OPzS no bunker + `8 m³` de água quente; 3 dias de autonomia.
+- **Ar**: o CO₂ de 7 pessoas limita o ar do bunker em cerca de 7 dias sem depuração, então é preciso depurador de CO₂ (etapa E5).
+- **Rebanho**: 8 cabras Saanen leiteiras, 6 suínos e 55 aves, para os 10 moradores da Casa Grande.
+- **Onde ler**: `plan/PLANO-MESTRE.md`, `LEIA-ME-RETOMADA.md` e a issue #1.
 
 ### Stack Técnica
 

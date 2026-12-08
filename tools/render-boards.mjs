@@ -1,4 +1,4 @@
-// Gera plan/pranchas.html (duas pranchas em SVG) a partir de plan/bunker.json, plan/site.json e plan/arranjos/.
+// Gera plan/pranchas.html (duas pranchas em SVG) a partir de plan/bunker.json, plan/site.json, plan/bunker-opcoes.json e plan/arranjos/.
 import fs from 'node:fs';
 import { conferirBase, conferirOpcao, paraMundo } from './layout-lib.mjs';
 import { conferirLote, bunkerDoLote } from './lote-lib.mjs';
@@ -24,22 +24,77 @@ const GRP = {
   técnica: 'g-tec',
 };
 
-/* ---- prancha 1: opções de encaixe do bunker (plano atual como referência) ---- */
+const NOMES_CURTOS_BUNKER = {
+  mestre: 'Suíte Mestre',
+  pais: 'Pais',
+  irma: 'Irmã',
+  sobrinha: 'Sobrinha',
+  convidado: 'Convidado',
+  estar: 'Estar / Cozinha',
+  cinema: 'Cinema',
+  despensa: 'Despensa',
+  adega: 'Adega',
+  enfermaria: 'Enf.',
+  hidroponia: 'Hidroponia',
+  oficina: 'Oficina',
+  datacenter: 'Datacenter',
+  labs: 'Laboratórios',
+  limpa: 'Sala Limpa',
+  suporte: 'Suporte de Vida',
+  baterias: 'Baterias',
+  agua: 'Água',
+  escada: 'Escada',
+  montacarga: 'Monta-carga',
+  saida2: 'Saída 2',
+  galeria: 'Galeria principal',
+  ramal: 'Ramal',
+};
+
+const NOMES_CURTOS_LOTE = {
+  casa: 'Casa',
+  engenho: 'Engenho',
+  quadras: 'Quadras',
+  nucleo: 'Núcleo',
+  estufa: 'Estufa',
+  pomar: 'Pomar',
+  silvicultura: 'Silv.',
+  bambuzal: 'Bambu',
+  animais: 'Animais',
+  puxadinho: 'Pux.',
+  galpao: 'Galpão',
+  jazida: 'Jazida',
+};
+
+/* ---- prancha 1: somente a planta adotada (60×30 E1) vs referência nominal B0-1 ---- */
 const OPJ = fs.existsSync('plan/bunker-opcoes.json')
   ? lerJson('plan/bunker-opcoes.json')
   : { opcoes: [] };
 const OP = OPJ.opcoes;
+const base = { id: 'atual', nome: 'Nominal B0-1', pegada: B.pegada, salas: B.salas };
+const esc2 = OP.find((o) => o.id === OPJ.escolhida) || base;
+
 const num = new Map(
   [...B.salas].sort((a, b) => a.v - b.v || a.u - b.u).map((r, i) => [r.id, i + 1]),
 );
 const nominal = (id) => B.medidas[id] || (B.extras || {})[id];
-const k = 10;
+
+// Confere todas as opções na régua (sem exibir as descartadas na Prancha 1)
+for (const o of OP) {
+  const r = conferirOpcao(B, o, S, { semMundo: o.id !== OPJ.escolhida });
+  if (r.erros.length) throw new Error(`opção ${o.id} com erro na régua: ${r.erros[0]}`);
+}
+const resEsc = conferirOpcao(B, esc2, S, { semMundo: false });
+const resBase = conferirBase(B, S, { semMundo: true });
+if (resEsc.erros.length) throw new Error('opção escolhida com erro: ' + resEsc.erros[0]);
+if (resBase.erros.length) throw new Error('plano base com erro: ' + resBase.erros[0]);
+
+const k = 14;
 const pad = 26;
 
-function planta(o) {
+function plantaGrande(o) {
   const W = o.pegada.w * k + pad * 2;
   const H = o.pegada.d * k + pad * 2;
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Planta do bunker, opção ${esc(o.nome)}">`;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Planta adotada do bunker, ${esc(o.nome)}">`;
   s += `<rect x="${pad}" y="${pad}" width="${o.pegada.w * k}" height="${o.pegada.d * k}" fill="url(#hatch)" class="foot"/>`;
   for (let m = 0; m <= o.pegada.w; m += 10)
     s += `<text x="${pad + m * k}" y="${pad - 9}" class="tick" text-anchor="middle">${m}</text>`;
@@ -56,11 +111,22 @@ function planta(o) {
       (r.id === 'ramal' ? ' novo' : '') +
       (r.id === 'escada' ? ' escada' : '') +
       (r.id === 'montacarga' ? ' montacarga' : '');
-    s += `<g class="${cls}"><rect x="${x}" y="${y}" width="${w}" height="${d}"/>`;
-    const big = r.w >= 9 && r.d >= 9;
-    s += `<text x="${x + w / 2}" y="${y + d / 2 - (big ? 6 : 0)}" class="num" text-anchor="middle" dominant-baseline="middle">${num.get(r.id)}</text>`;
-    if (big)
-      s += `<text x="${x + w / 2}" y="${y + d / 2 + 13}" class="dim" text-anchor="middle">${f(r.w)}×${f(r.d)}</text>`;
+    const rot = NOMES_CURTOS_BUNKER[r.id] || r.id;
+    const dim = `${f(r.w)}×${f(r.d)}`;
+    const sz =
+      r.w >= 11 && r.d >= 9
+        ? 'lg'
+        : r.w >= 8 && r.d >= 5.5
+          ? 'md'
+          : r.w >= 5 && r.d >= 3.5
+            ? 'sm'
+            : 'xs';
+    s += `<g class="${cls} sz-${sz}"><title>${num.get(r.id)}. ${esc(B.areas[r.id])} — ${dim} m (${f(r.w * r.d)} m²)</title>`;
+    s += `<rect x="${x}" y="${y}" width="${w}" height="${d}"/>`;
+    s += `<text x="${x + 4}" y="${y + 11}" class="r-idx">${num.get(r.id)}</text>`;
+    const dy = sz === 'lg' ? 8 : sz === 'md' ? 7 : 6;
+    s += `<text x="${x + w / 2}" y="${y + d / 2 - dy}" class="r-lbl" text-anchor="middle" dominant-baseline="middle">${esc(rot)}</text>`;
+    s += `<text x="${x + w / 2}" y="${y + d / 2 + dy + 1}" class="r-dim" text-anchor="middle" dominant-baseline="middle">${dim}</text>`;
     s += '</g>';
   }
   return s + '</svg>';
@@ -68,21 +134,10 @@ function planta(o) {
 
 const defs =
   '<svg class="defs" aria-hidden="true"><defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" class="hl"/></pattern></defs></svg>';
-const base = { id: 'atual', nome: 'Plano atual (referência)', pegada: B.pegada, salas: B.salas };
-const cols = [...OP, base];
-const met = cols.map((o) =>
-  o === base
-    ? conferirBase(B, S, { semMundo: true })
-    : conferirOpcao(B, o, S, { semMundo: o.id !== OPJ.escolhida }),
-);
-const bad = met.filter((r) => r.erros.length);
-if (bad.length) throw new Error('opção com erro na régua: ' + bad[0].erros[0]);
-const mt = met.map((r) => r.metricas);
+
+const cols1 = [esc2, base];
+const mt1 = [resEsc.metricas, resBase.metricas];
 const hatch = (o) => o.salas.find((r) => r.id === 'escada');
-const cards = OP.map(
-  (o) =>
-    `<figure class="card${o.id === OPJ.escolhida ? ' escolhida' : ''}"><figcaption><b>${esc(o.nome)}${o.id === OPJ.escolhida ? ' ★ escolhida' : ''}</b><span>${f(o.pegada.w)}×${f(o.pegada.d)} m · ${f(o.pegada.w * o.pegada.d)} m²</span></figcaption>${planta(o)}</figure>`,
-).join('');
 
 const medRows = [
   ['Pegada (m²)', (m) => f(m.pegada.area)],
@@ -97,8 +152,7 @@ const medRows = [
   [
     'Escotilha (x; z em m)',
     (m, o) => {
-      const e = hatch(o);
-      const w = paraMundo(B, o.pegada || B.pegada, e);
+      const w = paraMundo(B, o.pegada, hatch(o));
       return `${f(w.x)}; ${f(w.z)}`;
     },
   ],
@@ -106,14 +160,14 @@ const medRows = [
     'Monta-carga (x; z em m)',
     (m, o) => {
       const mc = o.salas.find((r) => r.id === 'montacarga');
-      if (!mc) return '—';
-      const w = paraMundo(B, o.pegada || B.pegada, mc);
+      const w = paraMundo(B, o.pegada, mc);
       return `${f(w.x)}; ${f(w.z)}`;
     },
   ],
 ]
   .map(
-    ([t, fn]) => `<tr><td>${t}</td>${cols.map((o, i) => `<td>${fn(mt[i], o)}</td>`).join('')}</tr>`,
+    ([t, fn]) =>
+      `<tr><td>${t}</td>${cols1.map((o, i) => `<td>${fn(mt1[i], o)}</td>`).join('')}</tr>`,
   )
   .join('');
 
@@ -121,19 +175,17 @@ const ids = [...num.keys()].sort((a, b) => num.get(a) - num.get(b));
 const rows1 = ids
   .map((id) => {
     const nm = nominal(id);
-    const cel = (o) => {
-      const r = o.salas.find((q) => q.id === id);
-      if (!r) return '<td class="nao">sem</td>';
-      const dif = nm && !((r.w === nm[0] && r.d === nm[1]) || (r.w === nm[1] && r.d === nm[0]));
-      return `<td${dif ? ' class="dif"' : ''}>${f(r.w)}×${f(r.d)}</td>`;
-    };
+    const r = esc2.salas.find((q) => q.id === id);
+    const dif = r && nm && !((r.w === nm[0] && r.d === nm[1]) || (r.w === nm[1] && r.d === nm[0]));
+    const celEsc = r
+      ? `<td${dif ? ' class="dif"' : ''}>${f(r.w)}×${f(r.d)}</td>`
+      : '<td class="nao">sem</td>';
+    const areaCel = r ? f(r.w * r.d) : '0';
     const grupo = B.salas.find((q) => q.id === id).grupo;
-    return `<tr><td>${num.get(id)}</td><td>${esc(B.areas[id])}</td><td><span class="chip ${GRP[grupo]}">${grupo}</span></td><td>${nm ? f(nm[0]) + '×' + f(nm[1]) : ''}</td>${cols.map(cel).join('')}</tr>`;
+    return `<tr><td>${num.get(id)}</td><td>${esc(B.areas[id])}</td><td><span class="chip ${GRP[grupo]}">${grupo}</span></td><td>${nm ? f(nm[0]) + '×' + f(nm[1]) : ''}</td>${celEsc}<td>${areaCel}</td></tr>`;
   })
   .join('');
 
-const heads = cols.map((o) => `<th scope="col">${esc(o.nome)}</th>`).join('');
-const esc2 = OP.find((o) => o.id === OPJ.escolhida) || base;
 const pg = esc2.pegada;
 const bk = bunkerDoLote(B, pg);
 const bunkerCorregoAtual = S.corrego.x1 - (bk.u + bk.w);
@@ -144,11 +196,17 @@ const mcM = salaEsc('montacarga') ? paraMundo(B, pg, salaEsc('montacarga')) : nu
 const batEsc = salaEsc('baterias');
 const supEsc = salaEsc('suporte');
 const ramalEsc = salaEsc('ramal');
-const semRamalNomes = OP.filter((o) => !o.salas.some((r) => r.id === 'ramal')).map((o) => o.nome);
-const comRamalNomes = OP.filter((o) => o.salas.some((r) => r.id === 'ramal')).map((o) => o.nome);
-const vaziosTxt = OP.map((o, i) => `${esc(o.nome)}: ${f(mt[i].vazio)} m²`).join('; ');
 
-/* ---- prancha 2: lote 100×150 m (arranjo M adotado e alternativas S1/S2 do solver) ---- */
+const leg1 = `<ul class="leg">
+<li><span class="chip g-priv">privada</span> quartos</li>
+<li><span class="chip g-conv">convivência</span> estar, cinema, enfermaria</li>
+<li><span class="chip g-arm">armazenagem</span> despensa, adega</li>
+<li><span class="chip g-prod">produção</span> hidroponia, oficina, labs, limpa</li>
+<li><span class="chip g-tec">técnica</span> suporte, baterias, datacenter, água</li>
+<li><span class="chip g-circ">circulação</span> galeria, monta-carga (borda verde), escada (borda roxa), ramal (tracejado)</li>
+</ul>`;
+
+/* ---- prancha 2: lote 100×150 m (S1 + J1 adotado e referências M / S2) ---- */
 const LJ = lerJson('plan/lote-opcoes.json');
 const escLote = LJ.opcoes.find((o) => o.id === LJ.escolhida) ||
   LJ.opcoes[0] || { id: 'plano', nome: 'Plano adotado' };
@@ -159,9 +217,9 @@ const W2 = (L.x2 - L.x1) * k2 + p2 * 2;
 const H2 = (L.z2 - L.z1) * k2 + p2 * 2;
 const NUM = new Map(S.itens.map((i, n) => [i.id, n + 1]));
 
-const opM = {
-  id: escLote.id || 'mestre-22-11',
-  curto: 'M ★',
+const opAdotado = {
+  id: escLote.id || 's1-jazida-j1',
+  curto: 'S1 ★',
   nome: `${escLote.nome} ★ adotado`,
   estrada: S.estrada,
   bunker: { x: bk.u, z: bk.v, w: bk.w, d: bk.d },
@@ -169,10 +227,10 @@ const opM = {
   montacarga: mcM,
   itens: S.itens,
 };
-const candidatos = [opM];
-for (const [curtoId, arq] of [
-  ['S1', 'plan/arranjos/mestre-22-11-solver-viagens.json'],
-  ['S2', 'plan/arranjos/mestre-22-11-solver-vazio.json'],
+const candidatos = [opAdotado];
+for (const [curtoId, rotulo, arq] of [
+  ['M', 'M · Referência de 22/11', 'plan/arranjos/mestre-22-11-ajustado.json'],
+  ['S2', 'S2 · Solver, maior espaço livre', 'plan/arranjos/mestre-22-11-solver-vazio.json'],
 ]) {
   if (!fs.existsSync(arq)) continue;
   const a = lerJson(arq);
@@ -180,7 +238,7 @@ for (const [curtoId, arq] of [
     ...a,
     bunker: { x: bk.u, z: bk.v, w: bk.w, d: bk.d },
   }).erros;
-  candidatos.push({ ...a, id: curtoId, curto: curtoId, compatibilidade: compat });
+  candidatos.push({ ...a, id: curtoId, curto: curtoId, nome: rotulo, compatibilidade: compat });
 }
 
 const met2 = candidatos.map((o) => {
@@ -236,7 +294,8 @@ function lotePlanta(o, cam, vazio) {
     }
   }
   for (const it of o.itens) {
-    t += `<g class="item t-${it.tipo}"><rect x="${X(it.x)}" y="${Z(it.z)}" width="${it.w * k2}" height="${it.d * k2}"/>`;
+    t += `<g class="item t-${it.tipo}"><title>${NUM.get(it.id)}. ${esc(S.nomes[it.id])} (${f(it.w)}×${f(it.d)} m)</title>`;
+    t += `<rect x="${X(it.x)}" y="${Z(it.z)}" width="${it.w * k2}" height="${it.d * k2}"/>`;
     if (it.id === 'quadras' && S.quadras_internas) {
       const q = S.quadras_internas;
       const aligned = Math.abs(it.w - (2 * q.cada[0] + q.vao)) < 1e-6;
@@ -246,10 +305,20 @@ function lotePlanta(o, cam, vazio) {
         for (const iz of [0, 1])
           t += `<rect x="${X(it.x + ix * (qw + q.vao))}" y="${Z(it.z + iz * (qd + q.vao))}" width="${qw * k2}" height="${qd * k2}" class="sub"/>`;
     }
+    const cx = X(it.x) + (it.w * k2) / 2;
+    const cy = Z(it.z) + (it.d * k2) / 2;
+    const nomeC = NOMES_CURTOS_LOTE[it.id] || it.id;
+    const estreito = it.w < 10;
     const big = it.w >= 15 && it.d >= 15;
-    t += `<text x="${X(it.x) + (it.w * k2) / 2}" y="${Z(it.z) + (it.d * k2) / 2 - (big ? 5 : 0)}" class="num" text-anchor="middle" dominant-baseline="middle">${NUM.get(it.id)}</text>`;
-    if (big)
-      t += `<text x="${X(it.x) + (it.w * k2) / 2}" y="${Z(it.z) + (it.d * k2) / 2 + 10}" class="dim" text-anchor="middle">${f(it.w)}×${f(it.d)}</text>`;
+    if (estreito) {
+      t += `<text x="${cx}" y="${cy - 5}" class="num sm-lote" text-anchor="middle" dominant-baseline="middle">${NUM.get(it.id)}</text>`;
+      t += `<text x="${cx}" y="${cy + 6}" class="dim sm-lote" text-anchor="middle" dominant-baseline="middle">${esc(nomeC)}</text>`;
+    } else {
+      const md = it.w <= 15 ? ' md-lote' : '';
+      t += `<text x="${cx}" y="${cy - (big ? 6 : 0)}" class="num${md}" text-anchor="middle" dominant-baseline="middle">${NUM.get(it.id)} ${esc(nomeC)}</text>`;
+      if (big)
+        t += `<text x="${cx}" y="${cy + 10}" class="dim${md}" text-anchor="middle">${f(it.w)}×${f(it.d)}</text>`;
+    }
     t += '</g>';
   }
   t += `<rect x="${X(bkO.x)}" y="${Z(bkO.z)}" width="${bkO.w * k2}" height="${bkO.d * k2}" class="bunk"/>`;
@@ -277,7 +346,7 @@ const cards2 = met2
         ? ` · bunker hist. ${f(o.bunker.w)}×${f(o.bunker.d)} (com ${f(bk.w)}×${f(bk.d)} em ${f(bk.u)}; ${f(bk.v)}: conflito — ${esc(o.compatibilidade[0].replace(/^lote: /, ''))})`
         : ` · bunker hist. ${f(o.bunker.w)}×${f(o.bunker.d)} (compatível com ${f(bk.w)}×${f(bk.d)} em ${f(bk.u)}; ${f(bk.v)})`
       : '';
-    return `<figure><figcaption>${esc(o.nome)}${notaCompat}</figcaption>${lotePlanta(o, cam, r.vazio)}</figure>`;
+    return `<figure${o === opAdotado ? ' class="escolhida"' : ''}><figcaption>${esc(o.nome)}${notaCompat}</figcaption>${lotePlanta(o, cam, r.vazio)}</figure>`;
   })
   .join('');
 
@@ -345,7 +414,7 @@ const altHeads = met2
   .map((m) => `<th scope="col">${esc(m.o.curto)}</th>`)
   .join('');
 const envPct = Math.round((mRef.cl.metricas.env / mRef.cl.metricas.lotArea) * 100);
-const tabelaItens = `<table><thead><tr><th scope="col">Nº</th><th scope="col">Item</th><th scope="col">Medida M (m)</th><th scope="col">Área (m²)</th><th scope="col">Posição M (x; z)</th>${altHeads}</tr></thead><tbody>${rowsItens}<tr><td>—</td><td><b>Total do plano (M)</b></td><td>12 itens</td><td><b>${f(S.total_itens)}</b> (env. ${f(mRef.cl.metricas.env)} de ${f(mRef.cl.metricas.lotArea)} m² · ${envPct}%)</td><td>—</td>${met2
+const tabelaItens = `<table><thead><tr><th scope="col">Nº</th><th scope="col">Item</th><th scope="col">Medida S1 (m)</th><th scope="col">Área (m²)</th><th scope="col">Posição S1 (x; z)</th>${altHeads}</tr></thead><tbody>${rowsItens}<tr><td>—</td><td><b>Total do plano (S1)</b></td><td>12 itens</td><td><b>${f(S.total_itens)}</b> (env. ${f(mRef.cl.metricas.env)} de ${f(mRef.cl.metricas.lotArea)} m² · ${envPct}%)</td><td>—</td>${met2
   .slice(1)
   .map((m) => `<td>${f(m.cl.metricas.total)} m²</td>`)
   .join('')}</tr></tbody></table>`;
@@ -428,12 +497,7 @@ const regrasRows = [
 
 const tabelaRegras = `<table class="regras"><thead><tr><th scope="col">Regra</th><th scope="col">Valor atual</th><th scope="col">Origem</th><th scope="col">Estado</th></tr></thead><tbody>${regrasRows}</tbody></table>`;
 
-const escNomeCurto = esc2.nome.replace(/^Variação de /, '');
-const silviAlt = met2
-  .slice(1)
-  .map((m) => m.o.itens.find((i) => i.id === 'silvicultura'))
-  .find(Boolean);
-const silviAltTxt = silviAlt ? `${f(silviAlt.w)}×${f(silviAlt.d)} m` : '';
+const escNomeCurto = esc2.nome;
 const casa = S.itens.find((i) => i.id === 'casa');
 const mcNaCasa =
   mcM &&
@@ -449,16 +513,14 @@ const mcStatusTxt =
     : mcNaCasa
       ? 'sob a Casa Grande'
       : 'ver posição no lote';
-const ramalTxt = ramalEsc
-  ? `Na escolhida (${esc(escNomeCurto)}), mede ${f(ramalEsc.w)}×${f(ramalEsc.d)} m (${f(ramalEsc.w * ramalEsc.d)} m²).${semRamalNomes.length ? ` Some em: ${esc(semRamalNomes.join('; '))}.` : ''}`
-  : `Na escolhida (${esc(escNomeCurto)}), o ramal é dispensado.${comRamalNomes.length ? ` Presente em: ${esc(comRamalNomes.join('; '))}.` : ''}`;
+const jaz = S.itens.find((i) => i.id === 'jazida');
 const balE5 = E5 && E5.balanco_salas_tecnicas;
 const batE4 = E4 && E4.armazenamento_eletrico;
 const tecnicasTxt =
   batEsc && supEsc && balE5 && batE4
     ? `<code>baterias</code> (nº ${num.get('baterias')}): ${f(batEsc.w)}×${f(batEsc.d)} m = ${f(batEsc.w * batEsc.d)} m² para ${f(balE5.sala_baterias.total_m2)} m² demandados (OPzS ${f(batE4.banco_B_OPzS.nominal_kWh)} kWh nominais + ventilação Ex EN IEC 62485-2 + contenção); <code>suporte</code> (nº ${num.get('suporte')}): ${f(supEsc.w)}×${f(supEsc.d)} m = ${f(supEsc.w * supEsc.d)} m² para ${f(balE5.sala_suporte.total_recomendado_m2)}–${f(balE5.sala_suporte.total_maximo_sem_eletrolise_m2)} m² demandados (zeólita 13X + cal sodada + O₂/UTA). LFP (${f(batE4.banco_A_LFP.nominal_kWh)} kWh nominais) e eletrólise H₂/O₂ ficam em abrigos externos; reabrir solver por E5: ${balE5.reabrir_solver_b0_por_e5 ? 'sim' : 'não'}.`
     : `<code>baterias</code> (nº ${num.get('baterias')}): ${batEsc ? `${f(batEsc.w)}×${f(batEsc.d)} m` : '—'}; <code>suporte</code> (nº ${num.get('suporte')}): ${supEsc ? `${f(supEsc.w)}×${f(supEsc.d)} m` : '—'}.`;
-const compatS1S2Txt = met2
+const compatRefsTxt = met2
   .slice(1)
   .map((m) =>
     m.o.compatibilidade && m.o.compatibilidade.length
@@ -493,10 +555,11 @@ main{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
 h1{font-size:22px;margin:0;text-wrap:balance}h2{font-size:16px;margin:0}h3{font-size:13.5px;margin:6px 0 0;color:var(--mut)}
 .sub1{color:var(--mut);margin:4px 0 0}
 section{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:12px}
-.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:start}
-@media (max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
 svg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--line)}
-figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}figcaption{font-size:12.5px;font-weight:600}.grade2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}.leg{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:0;font-size:12px}svg.defs{width:0;height:0;border:0;position:absolute}
+figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}figcaption{font-size:12.5px;font-weight:600}
+figure.escolhida{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px;padding:4px}
+.grade2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:0;font-size:12px}svg.defs{width:0;height:0;border:0;position:absolute}
 .tbl{overflow:auto;max-inline-size:100%;max-block-size:min(620px,80vh)}.tbl:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 table{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px}
 th,td{text-align:left;padding:4px 8px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -507,10 +570,15 @@ td:nth-child(n+3){white-space:nowrap}table.regras td{white-space:normal}th{color
 .g-circ rect,.chip.g-circ{fill:var(--circ);background:var(--circ)}.g-priv rect,.chip.g-priv{fill:var(--priv);background:var(--priv)}
 .g-conv rect,.chip.g-conv{fill:var(--conv);background:var(--conv)}.g-arm rect,.chip.g-arm{fill:var(--arm);background:var(--arm)}
 .g-prod rect,.chip.g-prod{fill:var(--prod);background:var(--prod)}.g-tec rect,.chip.g-tec{fill:var(--tec);background:var(--tec)}
-.novo rect{fill:var(--novo)}.escada rect{stroke:var(--bunk);stroke-width:2.4}.montacarga rect{stroke:var(--acc);stroke-width:2.4}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}.card{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0;padding:4px}.card.escolhida{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}.card figcaption{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.card figcaption span{font:12px var(--mono);color:var(--mut)}
-td.dif{font-weight:600;color:var(--acc)}td.nao,.mut{color:var(--mut)}.card .num{font-size:19px}.card .dim{font-size:12px}
-.num{font:600 15px var(--font);fill:var(--fg)}.dim{font:500 11px var(--mono);fill:var(--fg)}.tick{font:11px var(--mono);fill:var(--mut)}.bunk-lbl{fill:var(--bunk)}
+.novo rect{fill:var(--novo)}.escada rect{stroke:var(--bunk);stroke-width:2.6}.montacarga rect{stroke:var(--acc);stroke-width:2.6}
+.card-unica{margin:0;display:flex;flex-direction:column;gap:8px}.card-unica figcaption{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.card-unica figcaption span{font:12px var(--mono);color:var(--mut)}
+.r-idx{font:600 9px var(--mono);fill:var(--mut)}.r-lbl{font:600 12px var(--font);fill:var(--fg)}.r-dim{font:500 10px var(--mono);fill:var(--fg)}
+.sz-lg .r-lbl{font-size:13px}.sz-lg .r-dim{font-size:10.5px}
+.sz-md .r-lbl{font-size:11.5px}.sz-md .r-dim{font-size:9.5px}
+.sz-sm .r-lbl{font-size:9.5px}.sz-sm .r-dim{font-size:8.5px}
+.sz-xs .r-lbl{font-size:8.5px}.sz-xs .r-dim{font-size:7.8px}
+td.dif{font-weight:600;color:var(--acc)}td.nao,.mut{color:var(--mut)}
+.num{font:600 11.5px var(--font);fill:var(--fg)}.dim{font:500 10px var(--mono);fill:var(--fg)}.md-lote{font-size:9px}.sm-lote{font-size:7.5px}.tick{font:11px var(--mono);fill:var(--mut)}.bunk-lbl{fill:var(--bunk)}
 .hl{stroke:var(--line);stroke-width:1.5}.foot{stroke:var(--mut);stroke-dasharray:4 3;stroke-width:1}
 .lote{fill:none;stroke:var(--fg);stroke-width:2}.estrada{fill:var(--road);opacity:.8}.corrego{fill:var(--creek);opacity:.85}
 .bloco{fill:var(--arvore);opacity:.35;stroke:var(--fg);stroke-width:1.2;stroke-dasharray:6 4}.cam{stroke:#2f8f5b;stroke-width:8;stroke-linecap:round;fill:#2f8f5b;opacity:.75}.atalho{stroke:#d9822b;stroke-width:8;stroke-linecap:round;fill:#d9822b}.porta{fill:var(--fg)}.gate{fill:var(--fg);stroke:var(--bg);stroke-width:2}circle.cam,circle.atalho{stroke:none}
@@ -522,36 +590,36 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}.ask{bo
 </head>
 <body>
 <main>
-<header><h1>Pranchas do Sítio Vale do Café</h1><p class="sub1">Etapa B0 atualizada (B0-6c, 08/12) + Bloco E fechado: bunker adotado (${esc(esc2.nome)}, ${f(pg.w)}×${f(pg.d)} m = ${f(pg.w * pg.d)} m², cota ${f(B.mundo.piso)} m, girado 90° no lote → ${f(bk.w)}×${f(bk.d)} m) e lote adotado (${esc(escLote.nome)}, área útil ${f(S.total_itens)} m² em ${f(L.x2 - L.x1)}×${f(L.z2 - L.z1)} m). Todos os números abaixo vêm dos arquivos do plano e passam nas réguas.</p></header>
-<section><h2>Prancha 1 · Bunker subterrâneo, cota ${f(B.mundo.piso)} m (pé-direito ${f(B.mundo.pe_direito)} m)</h2>
+<header><h1>Pranchas do Sítio Vale do Café</h1><p class="sub1">Etapa B0 atualizada (B0-6e, 08/12) + Bloco E fechado: bunker adotado (${esc(esc2.nome)}, ${f(pg.w)}×${f(pg.d)} m = ${f(pg.w * pg.d)} m², cota ${f(B.mundo.piso)} m, girado 90° no lote → ${f(bk.w)}×${f(bk.d)} m) e lote adotado (${esc(escLote.nome)}, área útil ${f(S.total_itens)} m² em ${f(L.x2 - L.x1)}×${f(L.z2 - L.z1)} m). Todos os números abaixo vêm dos arquivos do plano e passam nas réguas.</p></header>
+<section><h2>Prancha 1 · Bunker subterrâneo adotado, cota ${f(B.mundo.piso)} m (pé-direito ${f(B.mundo.pe_direito)} m)</h2>
 ${defs}
-<p class="sub1">${OP.length} plantas geradas pelo solver (exato, ±1 m, ±2,5 m e pegada fixa). O Mestre escolheu ${esc(esc2.nome)} em 08/12 (B0-6c ★): pegada ${f(pg.w)}×${f(pg.d)} m, girada ${B.mundo.giro ? '90° no sentido horário' : '0°'} no lote (${f(bk.w)}×${f(bk.d)} m em x ${f(bk.u)}…${f(bk.u + bk.w)}, z ${f(bk.v)}…${f(bk.v + bk.d)}, a ${f(bunkerCorregoAtual)} m do córrego, mínimo ${f(B.mundo.distancia_corrego)} m; solto da Casa Grande). O mesmo número é o mesmo ambiente em todas. Todas passam na régua. Célula destacada = medida diferente da nominal.</p>
-<div class="cards">${cards}</div>
-<div class="tbl" tabindex="0" role="region" aria-label="Métricas das opções de planta do bunker"><table><thead><tr><th scope="col">Medida</th>${heads}</tr></thead><tbody>${medRows}</tbody></table></div>
-<div class="tbl" tabindex="0" role="region" aria-label="Medidas dos ambientes do bunker por opção"><table><thead><tr><th scope="col">Nº</th><th scope="col">Ambiente</th><th scope="col">Grupo</th><th scope="col">Nominal</th>${heads}</tr></thead><tbody>${rows1}</tbody></table></div>
-<ul><li><b>Escada de emergência e monta-carga:</b> escada de marinheiro vertical, num poço de ${f(escW)}×${f(escD)} m nominal até uma escotilha no terreno (nº ${num.get('escada')}, borda roxa${escM ? `: x ${f(escM.x)}…${f(escM.x + escM.w)}, z ${f(escM.z)}…${f(escM.z + escM.d)}, ${f(escM.w)}×${f(escM.d)} m` : ''}), fora da Casa Grande (≥ ${f(B.regras.escotilha.fora_da_casa_m)} m) e dos itens do lote (≥ ${f(B.regras.escotilha.fora_de_itens_m)} m), a pelo menos ${f(B.saidas.distancia_min)} m do monta-carga. O acesso principal é o monta-carga (nº ${num.get('montacarga')}, borda verde${mcM ? `: x ${f(mcM.x)}…${f(mcM.x + mcM.w)}, z ${f(mcM.z)}…${f(mcM.z + mcM.d)}, ${f(mcM.w)}×${f(mcM.d)} m — ${mcStatusTxt}` : ''}).</li>
-<li><b>Ramal de serviço (nº ${num.get('ramal')}, tracejado):</b> liga a hidroponia e a água à galeria. ${ramalTxt}</li>
-<li><b>Ruído:</b> nas opções com margem, máquinas ficam coladas em quartos. Decisão do Mestre: resolver com isolamento termoacústico (lã de rocha, cancelamento ativo), então a distância não é critério.</li>
+<p class="sub1">Planta única adotada em 08/12 (ajuste E1 para o lote S1): pegada ${f(pg.w)}×${f(pg.d)} m = ${f(pg.w * pg.d)} m² (${f(mt1[0].vazio)} m² vazio), girada ${B.mundo.giro ? '90° no sentido horário' : '0°'} no lote (${f(bk.w)}×${f(bk.d)} m em x ${f(bk.u)}…${f(bk.u + bk.w)}, z ${f(bk.v)}…${f(bk.v + bk.d)}, a ${f(bunkerCorregoAtual)} m do córrego, mínimo ${f(B.mundo.distancia_corrego)} m). Todos os ambientes têm nome e medida (L×P em m) escritos na planta.</p>
+<figure class="card-unica escolhida"><figcaption><b>${esc(esc2.nome)} ★ adotada (E1)</b><span>${f(pg.w)}×${f(pg.d)} m · ${f(pg.w * pg.d)} m² · sobra ${f(mt1[0].vazio)} m²</span></figcaption>${plantaGrande(esc2)}</figure>
+${leg1}
+<div class="tbl" tabindex="0" role="region" aria-label="Métricas da planta adotada do bunker"><table><thead><tr><th scope="col">Medida</th><th scope="col">Adotada 60×30</th><th scope="col">Nominal B0-1</th></tr></thead><tbody>${medRows}</tbody></table></div>
+<div class="tbl" tabindex="0" role="region" aria-label="Medidas dos 23 ambientes do bunker"><table><thead><tr><th scope="col">Nº</th><th scope="col">Ambiente</th><th scope="col">Grupo</th><th scope="col">Nominal</th><th scope="col">Adotada 60×30</th><th scope="col">Área (m²)</th></tr></thead><tbody>${rows1}</tbody></table></div>
+<ul><li><b>Escada de emergência (E1) e monta-carga:</b> escada de marinheiro vertical até a escotilha no gramado livre ao sul (nº ${num.get('escada')}, borda roxa${escM ? `: x ${f(escM.x)}…${f(escM.x + escM.w)}, z ${f(escM.z)}…${f(escM.z + escM.d)}, ${f(escM.w)}×${f(escM.d)} m` : ''}), fora da Casa Grande (≥ ${f(B.regras.escotilha.fora_da_casa_m)} m) e dos itens do lote (≥ ${f(B.regras.escotilha.fora_de_itens_m)} m), a ${fmt(mt1[0].saidas)} m do monta-carga (mín. ${f(B.saidas.distancia_min)} m). O acesso principal é o monta-carga (nº ${num.get('montacarga')}, borda verde${mcM ? `: x ${f(mcM.x)}…${f(mcM.x + mcM.w)}, z ${f(mcM.z)}…${f(mcM.z + mcM.d)}, ${f(mcM.w)}×${f(mcM.d)} m — ${mcStatusTxt}` : ''}).</li>
+<li><b>Ramal de serviço (nº ${num.get('ramal')}, tracejado):</b> liga a galeria principal (u 5…47,5) ao poço da escada (${ramalEsc ? `${f(ramalEsc.w)}×${f(ramalEsc.d)} m` : '—'}).</li>
 <li><b>Salas técnicas (Bloco E fechado, E2–E5):</b> ${tecnicasTxt}</li>
-<li><b>Vazios:</b> pegada hachurada atrás das salas (${vaziosTxt}).</li></ul></section>
-<section><h2>Prancha 2 · Lote ${f(L.x2 - L.x1)}×${f(L.z2 - L.z1)} m: arranjo adotado (M ★) e alternativas do solver (S1, S2)</h2>
+<li><b>Vazios e conforto:</b> ${f(mt1[0].vazio)} m² de sobra; ${mt1[0].acesso.direto} de ${mt1[0].acesso.ambientes} acessos diretos na circulação; ruído entre máquinas e quartos tratado com isolamento termoacústico.</li></ul></section>
+<section><h2>Prancha 2 · Lote ${f(L.x2 - L.x1)}×${f(L.z2 - L.z1)} m: arranjo adotado (S1 ★ + J1) e referências (M, S2)</h2>
 <div class="grade2">${cards2}</div>
 <h3>Métricas comparativas</h3>
 <div class="tbl" tabindex="0" role="region" aria-label="Métricas comparativas dos arranjos do lote">${tabela2}</div>
 <ul class="leg">${legenda2}</ul>
-<h3>Medidas atuais dos 12 itens (M ★ × S1 × S2)</h3>
+<h3>Medidas atuais dos 12 itens (S1 ★ × M × S2)</h3>
 <div class="tbl" tabindex="0" role="region" aria-label="Medidas e posições dos 12 itens do lote">${tabelaItens}</div>
 <h3>Sombra por item no solstício de inverno (9h–15h, de 7 h, lat. ${f(S.orientacao.latitude)})</h3>
 <div class="tbl" tabindex="0" role="region" aria-label="Horas de sombra por item no inverno">${tabelaSombra}</div>
 <h3>Regras do Lote aplicadas nesta prancha</h3>
 <div class="tbl" tabindex="0" role="region" aria-label="Regras do lote aplicadas nesta prancha">${tabelaRegras}</div>
-<ul><li><b>Convenção do desenho:</b> tracejado roxo = projeção do bunker (${f(bk.w)}×${f(bk.d)} m em M, subterrâneo); quadrado roxo = escotilha de emergência; retângulo verde = monta-carga sob a Casa Grande; faixa escura = estrada de ${f(S.estrada.z2 - S.estrada.z1)} m saindo da porteira (leste, x ${f(L.x1)}, z ${f((S.estrada.z1 + S.estrada.z2) / 2)}); faixa azul = córrego (x ${f(S.corrego.x1)}…${f(S.corrego.x2)}, a oeste). Nos desenhos, leste (L) à esquerda, oeste (O) à direita, sul (S) em cima e norte (N) embaixo (x+ = oeste, z+ = norte).</li>
-<li><b>Caminhos e atalhos:</b> linhas verdes = rede de caminhos de menor árvore fora da estrada até a porta de cada item (círculo preto); linhas laranja = atalhos nos pares de maior viagem. Área tracejada verde = maior bloco livre contínuo encontrado no lote.</li>
-<li><b>Comparativo M ★ × S1 × S2:</b> M adota a silvicultura encolhida para ${f(S.medidas.silvicultura[0])}×${f(S.medidas.silvicultura[1])} m (${f(S.total_itens)} m² no plano) e o bunker adotado em B0-6c (${f(bk.w)}×${f(bk.d)} m em x ${f(bk.u)}; z ${f(bk.v)}); S1 e S2 mantêm no card o bunker histórico de 22/11 e regeram o restante${silviAltTxt ? ` mantendo silvicultura em ${silviAltTxt}` : ''} (compatibilidade com ${f(bk.w)}×${f(bk.d)} em ${f(bk.u)}; ${f(bk.v)} — ${compatS1S2Txt}).</li>
+<ul><li><b>Convenção do desenho:</b> tracejado roxo = projeção do bunker (${f(bk.w)}×${f(bk.d)} m em S1 ★, subterrâneo); quadrado roxo = escotilha de emergência no gramado sul; retângulo verde = monta-carga sob a Casa Grande; faixa escura = estrada de ${f(S.estrada.z2 - S.estrada.z1)} m saindo da porteira (leste, x ${f(L.x1)}, z ${f((S.estrada.z1 + S.estrada.z2) / 2)}); faixa azul = córrego (x ${f(S.corrego.x1)}…${f(S.corrego.x2)}, a oeste). Nos desenhos, leste (L) à esquerda, oeste (O) à direita, sul (S) em cima e norte (N) embaixo (x+ = oeste, z+ = norte).</li>
+<li><b>Jazida J1 em S1 ★:</b> deslocada para x ${f(jaz.x)}…${f(jaz.x + jaz.w)}, z ${f(jaz.z)}…${f(jaz.z + jaz.d)} (a ${f(S.corrego.x1 - (jaz.x + jaz.w))} m do córrego e ${f(jaz.z - (bk.v + bk.d))} m ao norte do bunker), eliminando a sobreposição sem perder a faixa do córrego.</li>
+<li><b>Caminhos e referências (M, S2):</b> linhas verdes = rede de caminhos fora da estrada até a porta de cada item (círculo preto); área tracejada verde = maior bloco livre contínuo. M e S2 exibem no card seus bunkers históricos de 22/11 (compatibilidade com ${f(bk.w)}×${f(bk.d)} em ${f(bk.u)}; ${f(bk.v)} — ${compatRefsTxt}).</li>
 <li>Terra da escavação (~6.000 m³ no plano B0): o Mestre disse tanto faz (descartar ou morro oco com torre).</li>
 </ul></section>
-<section class="ask"><h2>Estado da Etapa B0 + Bloco E e pontos abertos</h2><ul><li><b>Etapa B0 atualizada (B0-6c, 08/12) + Bloco E fechado (E1–E5):</b> bunker ${esc(escNomeCurto)} (${f(pg.w)}×${f(pg.d)} m = ${f(pg.w * pg.d)} m², girado ${B.mundo.giro ? '90°' : '0°'} em x ${f(bk.u)}, z ${f(bk.v)} → ${f(bk.w)}×${f(bk.d)} m) e lote <b>M</b> adotados em <code>plan/bunker.json</code>, <code>plan/bunker-opcoes.json</code> e <code>plan/site.json</code>; energia, armazenamento (${batE4 ? `${f(batE4.banco_A_LFP.nominal_kWh)} kWh LFP externo + ${f(batE4.banco_B_OPzS.nominal_kWh)} kWh OPzS` : 'E4'}) e gases/depuração (E5) fechados sem reabrir o solver.</li>
-<li><b>Pontos abertos antes de obra / próximos passos:</b> (1) decidir eventual troca de <b>M ★</b> para <b>S2</b> (compatível com ${f(bk.w)}×${f(bk.d)}); (2) confirmar a norma municipal de odor (hoje ${f(S.regras.animais_longe_da_casa)} m pela IN 11/2025 SC), a faixa do córrego no CAR (hoje ${f(S.corrego_dist)} m contra ${f(B.mundo.distancia_corrego)} m do bunker e 5 m da Lei 12.651 art. 61-A) e laudo geotécnico na cota ${f(B.mundo.piso)} m; (3) próximo passo no modelo 3D: <b>Etapa B1</b> (casca, cotas e circulação do bunker ${f(pg.w)}×${f(pg.d)} m).</li></ul></section>
+<section class="ask"><h2>Estado da Etapa B0 + Bloco E e pontos abertos</h2><ul><li><b>Etapa B0 atualizada (B0-6e, 08/12) + Bloco E fechado (E1–E5):</b> lote <b>S1 + J1</b> (${f(S.total_itens)} m², silvicultura ${f(S.medidas.silvicultura[0])}×${f(S.medidas.silvicultura[1])} m = ${f(S.areas_plano.silvicultura)} m², jazida em x ${f(jaz.x)}…${f(jaz.x + jaz.w)}, z ${f(jaz.z)}…${f(jaz.z + jaz.d)}) e bunker ${esc(escNomeCurto)} + E1 (${f(pg.w)}×${f(pg.d)} m = ${f(pg.w * pg.d)} m², girado ${B.mundo.giro ? '90°' : '0°'} em x ${f(bk.u)}, z ${f(bk.v)} → ${f(bk.w)}×${f(bk.d)} m, <code>baterias</code>/<code>suporte</code> ${batEsc ? f(batEsc.w * batEsc.d) : '144'} m² cada) adotados em <code>plan/site.json</code>, <code>plan/lote-opcoes.json</code>, <code>plan/bunker.json</code> e <code>plan/bunker-opcoes.json</code>.</li>
+<li><b>Pontos abertos antes de obra / próximo passo:</b> (1) confirmar norma municipal de odor (hoje ${f(S.regras.animais_longe_da_casa)} m pela IN 11/2025 SC), faixa do córrego no CAR (hoje ${f(S.corrego_dist)} m contra ${f(B.mundo.distancia_corrego)} m do bunker e 5 m da Lei 12.651 art. 61-A) e laudo geotécnico na cota ${f(B.mundo.piso)} m; (2) próximo passo no modelo 3D: <b>Etapa B1</b> (casca, cotas e circulação do bunker ${f(pg.w)}×${f(pg.d)} m).</li></ul></section>
 </main>
 </body>
 </html>

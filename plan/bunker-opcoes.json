@@ -667,9 +667,9 @@
         {
           "id": "enfermaria",
           "u": 0.0,
-          "v": 13.5,
-          "w": 7.5,
-          "d": 4.5,
+          "v": 22.5,
+          "w": 3.5,
+          "d": 7.5,
           "grupo": "convivência"
         },
         {
@@ -694,7 +694,8 @@
           "v": 21.5,
           "w": 11.0,
           "d": 8.5,
-          "grupo": "técnica"
+          "grupo": "técnica",
+          "acesso": ["suporte"]
         },
         {
           "id": "labs",
@@ -715,17 +716,17 @@
         },
         {
           "id": "suporte",
-          "u": 12.5,
+          "u": 15.5,
           "v": 18.0,
-          "w": 12.5,
+          "w": 12.0,
           "d": 12.0,
           "grupo": "técnica"
         },
         {
           "id": "baterias",
-          "u": 0.0,
+          "u": 3.5,
           "v": 18.0,
-          "w": 12.5,
+          "w": 12.0,
           "d": 12.0,
           "grupo": "técnica"
         },
@@ -740,10 +741,10 @@
         },
         {
           "id": "escada",
-          "u": 25.0,
-          "v": 28.0,
-          "w": 2.5,
-          "d": 2.0,
+          "u": 0.0,
+          "v": 18.0,
+          "w": 3.5,
+          "d": 4.5,
           "grupo": "circulação"
         },
         {
@@ -764,18 +765,18 @@
         },
         {
           "id": "galeria",
-          "u": 7.5,
+          "u": 5.0,
           "v": 13.5,
-          "w": 40.0,
+          "w": 42.5,
           "d": 4.5,
           "grupo": "circulação"
         },
         {
           "id": "ramal",
-          "u": 25.0,
-          "v": 18.0,
-          "w": 2.5,
-          "d": 10.0,
+          "u": 0.0,
+          "v": 13.5,
+          "w": 5.0,
+          "d": 4.5,
           "grupo": "circulação"
         }
       ],
@@ -783,12 +784,12 @@
         "area_pegada": 1800.0,
         "area_ocupada": 1800.0,
         "sobra": 0.0,
-        "caminhada_media": 23.7,
-        "caminhada_max": 45.2,
-        "ambiente_mais_longe": "baterias",
+        "caminhada_media": 24.0,
+        "caminhada_max": 52.0,
+        "ambiente_mais_longe": "enfermaria",
         "maior_lado": 17.5,
-        "passagens": 3,
-        "galeria": [40.0, 4.5],
+        "passagens": 4,
+        "galeria": [42.5, 4.5],
         "crescimento_m2": {
           "mestre": 0.0,
           "pais": 15.0,
@@ -799,19 +800,19 @@
           "cinema": -10.0,
           "despensa": 0.0,
           "adega": 36.2,
-          "enfermaria": 8.8,
+          "enfermaria": 1.2,
           "hidroponia": 8.0,
           "oficina": -10.0,
           "datacenter": -6.5,
           "labs": 3.8,
           "limpa": 6.2,
-          "suporte": 50.0,
-          "baterias": 50.0,
+          "suporte": 44.0,
+          "baterias": 44.0,
           "agua": 18.8,
-          "escada": 1.0,
+          "escada": 11.8,
           "montacarga": -1.0,
           "saida2": -5.0,
-          "galeria": -20.0
+          "galeria": -8.8
         }
       }
     }

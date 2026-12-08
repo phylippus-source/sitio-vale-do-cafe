@@ -376,7 +376,7 @@
       "planejado_nominal_m2": 100,
       "fixa_45x40_m2": 90,
       "fixa_55x35_m2": 106.25,
-      "fixa_60x30_m2": 150,
+      "fixa_60x30_m2": 144,
       "itens_m2": {
         "uta_hepa_carvao_qbrn": 12,
         "depurador_zeolita_e_cal_sodada": 8,
@@ -395,7 +395,7 @@
       "planejado_nominal_m2": 100,
       "fixa_45x40_m2": 90,
       "fixa_55x35_m2": 131.25,
-      "fixa_60x30_m2": 150,
+      "fixa_60x30_m2": 144,
       "ocupado_e4_m2": 42,
       "acrescimo_e5_m2": {
         "plenum_duto_Ex_exaustores_painel": 4,

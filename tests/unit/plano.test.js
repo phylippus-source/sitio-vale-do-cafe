@@ -1,4 +1,4 @@
-// O plano adotado hoje (arranjo M do Mestre, escolhido em 23/11): lote, bunker girado e opção de bunker escolhida.
+// O plano adotado hoje (S1 + jazida J1 + bunker 60×30 E1, 08/12): lote, bunker girado e opção de bunker escolhida.
 import fs from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import { conferirLote, bunkerDoLote, AVISO_CASA } from '../../tools/lote-lib.mjs';
@@ -9,22 +9,23 @@ const S = ler('plan/site.json');
 const B = ler('plan/bunker.json');
 const OJ = ler('plan/bunker-opcoes.json');
 const esc = OJ.opcoes.find((o) => o.id === OJ.escolhida);
-const M = ler('plan/arranjos/mestre-22-11-ajustado.json');
+const S1 = ler('plan/arranjos/mestre-22-11-solver-viagens.json');
 
-describe('plano adotado (arranjo M)', () => {
-  it('itens, estrada e medidas vêm do arranjo M', () => {
-    for (const it of M.itens)
-      expect(S.itens.find((i) => i.id === it.id)).toMatchObject({
-        x: it.x,
-        z: it.z,
-        w: it.w,
-        d: it.d,
-      });
-    expect(S.estrada).toEqual(M.estrada);
-    expect(S.medidas.silvicultura).toEqual([20, 27.5]);
+describe('plano adotado (S1 + J1 e 60×30 E1)', () => {
+  it('itens, estrada e medidas vêm de S1 + jazida J1 (x 19..39, z 16.5..41.5)', () => {
+    for (const it of S1.itens) {
+      const esperado =
+        it.id === 'jazida'
+          ? { x: 19, z: 16.5, w: 20, d: 25 }
+          : { x: it.x, z: it.z, w: it.w, d: it.d };
+      expect(S.itens.find((i) => i.id === it.id)).toMatchObject(esperado);
+    }
+    expect(S.estrada).toEqual(S1.estrada);
+    expect(S.medidas.silvicultura).toEqual([25, 25]);
+    expect(S.total_itens).toBe(7990);
   });
 
-  it('o bunker adotado (fixa-60x30) tem projeção (−5, −44, 30×60), passa no mundo e mantém monta-carga na Casa Grande', () => {
+  it('o bunker adotado (fixa-60x30 E1) tem projeção (−5, −44, 30×60), passa no mundo e mantém monta-carga na Casa Grande', () => {
     expect(esc.id).toBe('fixa-60x30');
     expect(esc.pegada).toEqual({ w: 60, d: 30 });
     expect(bunkerDoLote(B, esc.pegada)).toEqual({ u: -5, v: -44, w: 30, d: 60 });
@@ -48,7 +49,7 @@ describe('plano adotado (arranjo M)', () => {
       esc.pegada,
       esc.salas.find((s) => s.id === 'escada'),
     );
-    expect(escada).toEqual({ x: -5, z: -19, w: 2, d: 2.5 });
+    expect(escada).toEqual({ x: 2.5, z: -44, w: 4.5, d: 3.5 });
   });
 
   it('a régua do lote só avisa que a casa está fora do bunker', () => {

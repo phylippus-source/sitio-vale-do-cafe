@@ -218,10 +218,10 @@
         "fonte": "UnB / cálculo derivado"
       }
     },
-    "area_silvicultura_m2": 550,
+    "area_silvicultura_m2": 625,
     "area_bambuzal_m2": 625,
     "rendimento_termico": 0.7,
-    "obs": "550 m² de silvicultura (~0,055 ha) + 625 m² de bambuzal (~0,0625 ha): conta direta da ordem de ~17,4 kWh térmicos/dia sustentáveis (reserva auxiliar vs térmico de 141 kWh/dia)."
+    "obs": "625 m² de silvicultura (~0,0625 ha) + 625 m² de bambuzal (~0,0625 ha): conta direta da ordem de ~18,2 kWh térmicos/dia sustentáveis (reserva auxiliar vs térmico de 141 kWh/dia)."
   },
   "calor_do_solo": {
     "temperatura_c": 21.9,

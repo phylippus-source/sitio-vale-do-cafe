@@ -1,10 +1,10 @@
 {
-  "escolhida": "mestre-22-11",
+  "escolhida": "s1-jazida-j1",
   "opcoes": [
     {
-      "id": "mestre-22-11",
-      "nome": "M · Arranjo do Mestre de 22/11",
-      "etapa": "B0-6: escolhido pelo Mestre em 23/11; as outras opções (solver e variantes da estrada) ficam no histórico do git",
+      "id": "s1-jazida-j1",
+      "nome": "S1 · Viagens + sombra (jazida J1, 08/12)",
+      "etapa": "B0-6e: S1 adotado pelo Mestre em 08/12 com jazida em z 16,5 (4 m do córrego, 0,5 m abaixo do bunker 60×30)",
       "estrada": {
         "x1": -50,
         "x2": 43,
@@ -34,46 +34,38 @@
         },
         {
           "id": "quadras",
-          "x": -48.0,
-          "z": 18.0,
+          "x": -46.0,
+          "z": 14.5,
           "w": 65,
           "d": 55,
           "tipo": "lavoura"
         },
         {
           "id": "nucleo",
-          "x": -11.0,
-          "z": -73.0,
-          "w": 25,
-          "d": 30,
+          "x": -30.0,
+          "z": -29.5,
+          "w": 30,
+          "d": 25,
           "tipo": "lavoura"
         },
         {
           "id": "estufa",
-          "x": -11.0,
-          "z": -41.0,
-          "w": 7.5,
-          "d": 20,
+          "x": -33.0,
+          "z": 4.5,
+          "w": 20,
+          "d": 7.5,
           "tipo": "predio"
         },
         {
           "id": "pomar",
-          "x": -38.0,
-          "z": -73.0,
+          "x": -36.0,
+          "z": -69.5,
           "w": 25,
           "d": 40,
           "tipo": "arvore"
         },
         {
           "id": "silvicultura",
-          "x": 19.0,
-          "z": 16.5,
-          "w": 20,
-          "d": 27.5,
-          "tipo": "arvore"
-        },
-        {
-          "id": "bambuzal",
           "x": 14.0,
           "z": -73.0,
           "w": 25,
@@ -81,9 +73,17 @@
           "tipo": "arvore"
         },
         {
+          "id": "bambuzal",
+          "x": -11.0,
+          "z": -73.0,
+          "w": 25,
+          "d": 25,
+          "tipo": "arvore"
+        },
+        {
           "id": "animais",
-          "x": -28.0,
-          "z": -31.0,
+          "x": -48.0,
+          "z": -24.5,
           "w": 15,
           "d": 15,
           "tipo": "predio"
@@ -100,7 +100,7 @@
         },
         {
           "id": "galpao",
-          "x": 6.0,
+          "x": 8.0,
           "z": 4.5,
           "w": 15,
           "d": 10,
@@ -109,7 +109,7 @@
         {
           "id": "jazida",
           "x": 19.0,
-          "z": 46.0,
+          "z": 16.5,
           "w": 20,
           "d": 25,
           "tipo": "escavacao"

@@ -88,8 +88,8 @@ Carga metabólica (`7 pessoas`, NASA OCHMO-TB-002): **`2,45 m³/dia` CO₂** (`1
 
 | Sala | Ocupação E4 + E5 detalhada | Total ocupado | Nominal (`10×10`) | `45×40` | `55×35` | **`60×30` (escolhida)** | Veredito |
 |---|---|---:|---:|---:|---:|---:|---|
-| **`suporte`** | UTA HEPA/carvão (`12`) + depurador zeólita/cal (`8`) + estoque cal `30 d` (`2`; `90 d` = `5`) + O₂ `30 d` (`3`; `90 d` = `8`) + concentrador/desumid. (`8`) + quadros/circulação (`18`) | **`51 m²`** (máx. sem eletrólise: **`59 m²`**) | `100 m²` | `90 m²` | `106,25 m²` | **`150 m²`** | **Cabe em todas** (folga `91–99 m²` na `60×30`) |
-| **`baterias`** | Banco B OPzS (`32`) + prateleira seca (`10`) + plenum/duto Ex/exaustores (`4`) + contenção ácida/lava-olhos (`4`) | **`50 m²`** | `100 m²` | `90 m²` | `131,25 m²` | **`150 m²`** | **Cabe em todas** (folga `100 m²` na `60×30`) |
+| **`suporte`** | UTA HEPA/carvão (`12`) + depurador zeólita/cal (`8`) + estoque cal `30 d` (`2`; `90 d` = `5`) + O₂ `30 d` (`3`; `90 d` = `8`) + concentrador/desumid. (`8`) + quadros/circulação (`18`) | **`51 m²`** (máx. sem eletrólise: **`59 m²`**) | `100 m²` | `90 m²` | `106,25 m²` | **`144 m²`** | **Cabe em todas** (folga `85–93 m²` na `60×30`) |
+| **`baterias`** | Banco B OPzS (`32`) + prateleira seca (`10`) + plenum/duto Ex/exaustores (`4`) + contenção ácida/lava-olhos (`4`) | **`50 m²`** | `100 m²` | `90 m²` | `131,25 m²` | **`144 m²`** | **Cabe em todas** (folga `94 m²` na `60×30`) |
 
 - **Abrigos externos no lote (todos fora do bunker):** LFP (`15 m²`), módulo eletrólise + rack H₂ (`15 m²`), biogás (`25 m²` dentro da zona de animais) e telheiro de gasogênio (`15 m²`).
 

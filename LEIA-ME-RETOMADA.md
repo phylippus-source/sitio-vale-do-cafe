@@ -60,3 +60,6 @@ Lista de gases em plan/E5a-gases.md e plan/energia-gases.json. CO₂ limita o ar
 
 ## Bunker 60×30 (08/12/2026)
 Mestre quer **60×30** (1.800 m², +17%; W=60 em z, D=30 em x após o giro). `plan/bunker-fixa/60x30.json` gerado (150 s, viável, 0 erros na régua com plano temporário): caminhada média 23,7 m, máx 45,2 m (baterias), 3 passagens, galeria 40×4,5 reta. Área extra foi para suporte de vida (+50 m²), baterias (+50) e adega (+36). Falta: B0-6c (régua do lote com giro: ocupa z −35..+25, x −5..+25), aprovar e atualizar `plan/bunker.json`/`site.json`, só então reabrir B0 e prancha (pedir permissão).
+
+## Medição de bytes (08/12/2026)
+`node tools/medir-bundle.mjs [--top 40]` mede bytes por pasta/arquivo (rolldown, pré-minificador final). Achado: `src/main.js` expõe `THREE: THREE` no gancho `?debug`, o que impede o corte de código do three.js: bundle 728.932 B (gzip 196.988, brotli 161.717); sem esse gancho 648.171 B (gzip 175.030). Nosso código sozinho: 131.515 B (gzip 48.709). Correção ainda NÃO aplicada (os testes usam `window.THREE` via `__sitio`; precisa de flag de build só para o debug).

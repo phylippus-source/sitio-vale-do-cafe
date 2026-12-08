@@ -30,7 +30,7 @@ Em 23/11/2026 as etapas T1, A1, A2 e B0 estão concluídas: o Mestre escolheu o 
 - T1 — Rede de testes reforçada (último commit: 3b1c33e)
 - A1 — Renomeação em inglês (último commit: 5c7f8b5)
 - A2 — Divisão do mundo em módulos (Marco 1) (último commit: d70644f)
-- B0 — Pranchas de projeto, com aprovação do Mestre (concluída em 23/11; atualizada em 08/12 B0-6e: lote `S1 + J1` = `7.990 m²` e bunker `fixa-60x30 (E1)` = `1.800 m²` girado 90° em `x −5, z −44`)
+- B0 — Pranchas de projeto, com aprovação do Mestre (concluída em 23/11; atualizada em 08/12 B0-6f: lote `S1 + J1 + C2` = `7.990 m²` a `5 m` do córrego, bunker `fixa-60x30 (E1)` = `1.800 m²` girado 90° em `x −5, z −44` e dossiê pré-obra `plan/pre-obra-normas-geotecnia.md`)
 - B1 — Bunker: casca, cotas e circulação
 - B2 — Bunker: ala privada
 - B3 — Bunker: convivência e armazenagem
@@ -231,7 +231,7 @@ Nenhuma decisão bloqueia a T1 nem o Bloco A. Se o Mestre não responder, vale o
 | 4 | Publicação intermediária | v14 ao fim do Bloco B (Marco 2); a v15 é a versão final | B8 |
 | 5 | Backup fora do ambiente de trabalho | arquivo enviado ao Mestre em cada marco; GitHub privado é opcional | T1 |
 
-Fora do modelo, antes de qualquer obra real: laudo geotécnico (lençol freático perto de −10 m), cálculo estrutural da laje-jardim e do bunker, e validação das estimativas [E] com um técnico (rebanho de 10 a 12 cabras e 6 suínos, biogás de 1 a 2 m³ por dia, ≈ 13 kWp de painéis).
+Fora do modelo, antes de qualquer obra real (detalhes e Termo de Referência em `plan/pre-obra-normas-geotecnia.md`): campanha geotécnica com `8` furos mistos + `2` piezômetros Casagrande (lençol freático perto de −10 m), validação documental CAR/pré-2008 e FMP INCRA (`2 ha`) na compra da área, cálculo estrutural da laje-jardim e do bunker, e validação das estimativas [E] com técnico (rebanho de 10 a 12 cabras e 6 suínos, biogás de 1 a 2 m³ por dia, ≈ 13 kWp de painéis).
 
 ## 8. Riscos e salvaguardas
 

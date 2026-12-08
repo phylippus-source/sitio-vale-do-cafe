@@ -1,4 +1,4 @@
-// O plano adotado hoje (S1 + jazida J1 + bunker 60×30 E1, 08/12): lote, bunker girado e opção de bunker escolhida.
+// O plano adotado hoje (S1 + J1 + C2 + bunker 60×30 E1, 08/12): lote a 5 m do córrego, bunker girado e opção de bunker escolhida.
 import fs from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import { conferirLote, bunkerDoLote, AVISO_CASA } from '../../tools/lote-lib.mjs';
@@ -10,19 +10,36 @@ const B = ler('plan/bunker.json');
 const OJ = ler('plan/bunker-opcoes.json');
 const esc = OJ.opcoes.find((o) => o.id === OJ.escolhida);
 const S1 = ler('plan/arranjos/mestre-22-11-solver-viagens.json');
+const POS_C2 = {
+  casa: { x: 6, z: -29.5 },
+  engenho: { x: 18, z: 4.5 },
+  quadras: { x: -47, z: 14.5 },
+  nucleo: { x: -30, z: -29.5 },
+  estufa: { x: -33, z: 4.5 },
+  pomar: { x: -37, z: -69.5 },
+  silvicultura: { x: 13, z: -73 },
+  bambuzal: { x: -12, z: -73 },
+  animais: { x: -48, z: -24.5 },
+  puxadinho: { x: 31, z: -29.5 },
+  galpao: { x: 3, z: 4.5 },
+  jazida: { x: 18, z: 16.5 },
+};
 
-describe('plano adotado (S1 + J1 e 60×30 E1)', () => {
-  it('itens, estrada e medidas vêm de S1 + jazida J1 (x 19..39, z 16.5..41.5)', () => {
+describe('plano adotado (S1 + J1 + C2 e 60×30 E1)', () => {
+  it('itens, estrada e recuo C2 (5 m do córrego para todos os 12 itens, engenho sem encosta)', () => {
+    expect(S.corrego_dist).toBe(5);
+    expect(S.regras.animais_longe_da_casa).toBe(20);
     for (const it of S1.itens) {
-      const esperado =
-        it.id === 'jazida'
-          ? { x: 19, z: 16.5, w: 20, d: 25 }
-          : { x: it.x, z: it.z, w: it.w, d: it.d };
-      expect(S.itens.find((i) => i.id === it.id)).toMatchObject(esperado);
+      const atual = S.itens.find((i) => i.id === it.id);
+      expect(atual).toMatchObject({ ...POS_C2[it.id], w: it.w, d: it.d });
+      expect(S.corrego.x1 - (atual.x + atual.w)).toBeGreaterThanOrEqual(5);
     }
+    expect(S.itens.find((i) => i.id === 'engenho').encosta).toBeUndefined();
     expect(S.estrada).toEqual(S1.estrada);
     expect(S.medidas.silvicultura).toEqual([25, 25]);
     expect(S.total_itens).toBe(7990);
+    const r = conferirLote(S, bunkerDoLote(B, esc.pegada));
+    expect(r.metricas.dist.animaisCasa).toBeCloseTo(39, 1);
   });
 
   it('o bunker adotado (fixa-60x30 E1) tem projeção (−5, −44, 30×60), passa no mundo e mantém monta-carga na Casa Grande', () => {

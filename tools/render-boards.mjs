@@ -229,33 +229,53 @@ const opAdotado = {
 };
 const candidatos = [opAdotado];
 for (const [curtoId, rotulo, arq] of [
-  ['M', 'M · Referência de 22/11', 'plan/arranjos/mestre-22-11-ajustado.json'],
-  ['S2', 'S2 · Solver, maior espaço livre', 'plan/arranjos/mestre-22-11-solver-vazio.json'],
+  ['M', 'M · Referência de 22/11 (córrego 4 m)', 'plan/arranjos/mestre-22-11-ajustado.json'],
+  [
+    'S2',
+    'S2 · Solver 22/11, maior espaço livre (córrego 4 m)',
+    'plan/arranjos/mestre-22-11-solver-vazio.json',
+  ],
 ]) {
   if (!fs.existsSync(arq)) continue;
   const a = lerJson(arq);
   const compat = avaliarArranjo({
     ...a,
+    corrego_dist: 4,
     bunker: { x: bk.u, z: bk.v, w: bk.w, d: bk.d },
   }).erros;
-  candidatos.push({ ...a, id: curtoId, curto: curtoId, nome: rotulo, compatibilidade: compat });
+  candidatos.push({
+    ...a,
+    corrego_dist: 4,
+    id: curtoId,
+    curto: curtoId,
+    nome: rotulo,
+    compatibilidade: compat,
+  });
 }
 
 const met2 = candidatos.map((o) => {
   const r = avaliarArranjo(o);
   if (r.erros.length) throw new Error(`lote ${o.curto} com erro na régua: ${r.erros[0]}`);
-  const S2 = { ...S, itens: o.itens, estrada: o.estrada, ...sobreMedidas(S, o) };
+  const S2 = {
+    ...S,
+    ...(o.corrego_dist !== undefined ? { corrego_dist: o.corrego_dist } : {}),
+    itens: o.itens,
+    estrada: o.estrada,
+    ...sobreMedidas(S, o),
+  };
   const cl = conferirLote(S2, { u: o.bunker.x, v: o.bunker.z, w: o.bunker.w, d: o.bunker.d });
   const cam = tracarCaminhos(S, { itens: o.itens, estrada: o.estrada });
   const zmin = Math.min(...o.itens.map((i) => i.z));
   const zmax = Math.max(...o.itens.map((i) => i.z + i.d));
   const bunkerCorrego = S.corrego.x1 - (o.bunker.x + o.bunker.w);
+  const minCorrego = Math.min(...o.itens.map((i) => S.corrego.x1 - (i.x + i.w)));
   return {
     o,
     r,
     cl,
     cam,
     bunkerCorrego,
+    minCorrego,
     fundos: zmin - L.z1,
     frente: L.z2 - zmax,
   };
@@ -320,6 +340,12 @@ function lotePlanta(o, cam, vazio) {
         t += `<text x="${cx}" y="${cy + 10}" class="dim${md}" text-anchor="middle">${f(it.w)}×${f(it.d)}</text>`;
     }
     t += '</g>';
+    if (it.id === 'engenho' && !(it.encosta || []).includes('corrego')) {
+      const wx = X(it.x + it.w);
+      const cx = X(C.x1);
+      const cy = Z(it.z + it.d / 2);
+      t += `<g class="bicame"><title>Roda d'água e bicame de adução/retorno (5 m, baixo impacto Art. 3º X "e")</title><circle cx="${wx}" cy="${cy}" r="${Math.max(4, k2)}"/><line x1="${wx}" y1="${cy - 3}" x2="${cx}" y2="${cy - 3}"/><line x1="${wx}" y1="${cy + 3}" x2="${cx}" y2="${cy + 3}"/></g>`;
+    }
   }
   t += `<rect x="${X(bkO.x)}" y="${Z(bkO.z)}" width="${bkO.w * k2}" height="${bkO.d * k2}" class="bunk"/>`;
   t += `<text x="${X(bkO.x) + 4}" y="${Z(bkO.z) + 12}" class="tick bunk-lbl">bunker ${f(bkO.w)}×${f(bkO.d)}</text>`;
@@ -361,9 +387,10 @@ const linhas2 = [
   ],
   ['Sombra no núcleo, inverno 9h–15h (h · meta 0 h)', (x) => fmt(x.r.sombraItens.nucleo.horas, 1)],
   [
-    `Animais–casa (m · mín. ${f(S.regras.animais_longe_da_casa)} m, IN 11/2025 SC)`,
+    `Animais–casa (m · mín. ${f(S.regras.animais_longe_da_casa)} m, trava RJ/SC)`,
     (x) => fmt(x.cl.metricas.dist.animaisCasa, 1),
   ],
+  ['Recuo mín. ao córrego (m · meta 5 m C2)', (x) => fmt(x.minCorrego, 1)],
   [`Bunker–córrego (m · mín. ${f(B.mundo.distancia_corrego)} m)`, (x) => fmt(x.bunkerCorrego, 1)],
   [
     'Maior bloco livre contínuo (m² · L×P)',
@@ -439,7 +466,7 @@ const tabelaSombra = `<table><thead><tr><th scope="col">Nº</th><th scope="col">
 const regrasRows = [
   [
     'Divisas e estrada',
-    `${f(S.margem)} m (engenho encosta no córrego)`,
+    `${f(S.margem)} m (todos os 12 itens recuados; engenho a ${f(S.corrego_dist)} m do córrego)`,
     'Chute / Mestre',
     'Ligada',
   ],
@@ -451,8 +478,8 @@ const regrasRows = [
   ],
   [
     'Córrego',
-    `${f(S.corrego_dist)} m (Lei 12.651 art. 61-A pede 5 m até 1 mód. fiscal — confirmar CAR)`,
-    'Mestre (lei: 5 m)',
+    `${f(S.corrego_dist)} m para todos os 12 itens (C2 · Lei 12.651 art. 61-A § 1º ≤ 1 MF consolidado; roda d'água via bicame baixo impacto art. 3º X "e")`,
+    'Mestre + Lei 12.651/2012',
     'Ligada',
   ],
   [
@@ -463,8 +490,8 @@ const regrasRows = [
   ],
   [
     'Animais longe da casa (odor)',
-    `≥ ${f(S.regras.animais_longe_da_casa)} m`,
-    'Fonte (IN 11/2025 IMA-SC; confirmar municipal)',
+    `≥ ${f(S.regras.animais_longe_da_casa)} m (${fmt(mRef.cl.metricas.dist.animaisCasa, 0)} m em S1)`,
+    'Mestre (ref. IN 11/2025 SC; RJ NOP-INEA-46 PPIM Desprezível)',
     'Ligada',
   ],
   ['Casa Grande sobre o bunker', 'Bunker solto da casa', 'Mestre', 'Desligada (só aviso)'],
@@ -580,7 +607,7 @@ td:nth-child(n+3){white-space:nowrap}table.regras td{white-space:normal}th{color
 td.dif{font-weight:600;color:var(--acc)}td.nao,.mut{color:var(--mut)}
 .num{font:600 11.5px var(--font);fill:var(--fg)}.dim{font:500 10px var(--mono);fill:var(--fg)}.md-lote{font-size:9px}.sm-lote{font-size:7.5px}.tick{font:11px var(--mono);fill:var(--mut)}.bunk-lbl{fill:var(--bunk)}
 .hl{stroke:var(--line);stroke-width:1.5}.foot{stroke:var(--mut);stroke-dasharray:4 3;stroke-width:1}
-.lote{fill:none;stroke:var(--fg);stroke-width:2}.estrada{fill:var(--road);opacity:.8}.corrego{fill:var(--creek);opacity:.85}
+.lote{fill:none;stroke:var(--fg);stroke-width:2}.estrada{fill:var(--road);opacity:.8}.corrego{fill:var(--creek);opacity:.85}.bicame line,.bicame circle{stroke:var(--creek);stroke-width:2;fill:none}
 .bloco{fill:var(--arvore);opacity:.35;stroke:var(--fg);stroke-width:1.2;stroke-dasharray:6 4}.cam{stroke:#2f8f5b;stroke-width:8;stroke-linecap:round;fill:#2f8f5b;opacity:.75}.atalho{stroke:#d9822b;stroke-width:8;stroke-linecap:round;fill:#d9822b}.porta{fill:var(--fg)}.gate{fill:var(--fg);stroke:var(--bg);stroke-width:2}circle.cam,circle.atalho{stroke:none}
 .bunk{fill:none;stroke:var(--bunk);stroke-width:2;stroke-dasharray:8 5}.esc-lote{fill:var(--bunk);stroke:var(--fg);stroke-width:1.2}.mc-lote{fill:var(--acc);stroke:var(--fg);stroke-width:1.2}
 .item rect{stroke:var(--fg);stroke-width:1.2}.t-predio rect{fill:var(--predio)}.t-lavoura rect{fill:var(--lavoura)}.t-arvore rect{fill:var(--arvore)}.t-escavacao rect{fill:var(--escav)}
@@ -590,7 +617,7 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}.ask{bo
 </head>
 <body>
 <main>
-<header><h1>Pranchas do Sítio Vale do Café</h1><p class="sub1">Etapa B0 atualizada (B0-6e, 08/12) + Bloco E fechado: bunker adotado (${esc(esc2.nome)}, ${f(pg.w)}×${f(pg.d)} m = ${f(pg.w * pg.d)} m², cota ${f(B.mundo.piso)} m, girado 90° no lote → ${f(bk.w)}×${f(bk.d)} m) e lote adotado (${esc(escLote.nome)}, área útil ${f(S.total_itens)} m² em ${f(L.x2 - L.x1)}×${f(L.z2 - L.z1)} m). Todos os números abaixo vêm dos arquivos do plano e passam nas réguas.</p></header>
+<header><h1>Pranchas do Sítio Vale do Café</h1><p class="sub1">Etapa B0 concluída (B0-6f, 08/12) + Bloco E fechado: bunker adotado (${esc(esc2.nome)}, ${f(pg.w)}×${f(pg.d)} m = ${f(pg.w * pg.d)} m², cota ${f(B.mundo.piso)} m, girado 90° no lote → ${f(bk.w)}×${f(bk.d)} m) e lote adotado (${esc(escLote.nome)}, área útil ${f(S.total_itens)} m² em ${f(L.x2 - L.x1)}×${f(L.z2 - L.z1)} m). Todos os números abaixo vêm dos arquivos do plano e passam nas réguas.</p></header>
 <section><h2>Prancha 1 · Bunker subterrâneo adotado, cota ${f(B.mundo.piso)} m (pé-direito ${f(B.mundo.pe_direito)} m)</h2>
 ${defs}
 <p class="sub1">Planta única adotada em 08/12 (ajuste E1 para o lote S1): pegada ${f(pg.w)}×${f(pg.d)} m = ${f(pg.w * pg.d)} m² (${f(mt1[0].vazio)} m² vazio), girada ${B.mundo.giro ? '90° no sentido horário' : '0°'} no lote (${f(bk.w)}×${f(bk.d)} m em x ${f(bk.u)}…${f(bk.u + bk.w)}, z ${f(bk.v)}…${f(bk.v + bk.d)}, a ${f(bunkerCorregoAtual)} m do córrego, mínimo ${f(B.mundo.distancia_corrego)} m). Todos os ambientes têm nome e medida (L×P em m) escritos na planta.</p>
@@ -602,7 +629,7 @@ ${leg1}
 <li><b>Ramal de serviço (nº ${num.get('ramal')}, tracejado):</b> liga a galeria principal (u 5…47,5) ao poço da escada (${ramalEsc ? `${f(ramalEsc.w)}×${f(ramalEsc.d)} m` : '—'}).</li>
 <li><b>Salas técnicas (Bloco E fechado, E2–E5):</b> ${tecnicasTxt}</li>
 <li><b>Vazios e conforto:</b> ${f(mt1[0].vazio)} m² de sobra; ${mt1[0].acesso.direto} de ${mt1[0].acesso.ambientes} acessos diretos na circulação; ruído entre máquinas e quartos tratado com isolamento termoacústico.</li></ul></section>
-<section><h2>Prancha 2 · Lote ${f(L.x2 - L.x1)}×${f(L.z2 - L.z1)} m: arranjo adotado (S1 ★ + J1) e referências (M, S2)</h2>
+<section><h2>Prancha 2 · Lote ${f(L.x2 - L.x1)}×${f(L.z2 - L.z1)} m: arranjo adotado (S1 ★ + J1 + C2) e referências (M, S2)</h2>
 <div class="grade2">${cards2}</div>
 <h3>Métricas comparativas</h3>
 <div class="tbl" tabindex="0" role="region" aria-label="Métricas comparativas dos arranjos do lote">${tabela2}</div>
@@ -613,13 +640,14 @@ ${leg1}
 <div class="tbl" tabindex="0" role="region" aria-label="Horas de sombra por item no inverno">${tabelaSombra}</div>
 <h3>Regras do Lote aplicadas nesta prancha</h3>
 <div class="tbl" tabindex="0" role="region" aria-label="Regras do lote aplicadas nesta prancha">${tabelaRegras}</div>
-<ul><li><b>Convenção do desenho:</b> tracejado roxo = projeção do bunker (${f(bk.w)}×${f(bk.d)} m em S1 ★, subterrâneo); quadrado roxo = escotilha de emergência no gramado sul; retângulo verde = monta-carga sob a Casa Grande; faixa escura = estrada de ${f(S.estrada.z2 - S.estrada.z1)} m saindo da porteira (leste, x ${f(L.x1)}, z ${f((S.estrada.z1 + S.estrada.z2) / 2)}); faixa azul = córrego (x ${f(S.corrego.x1)}…${f(S.corrego.x2)}, a oeste). Nos desenhos, leste (L) à esquerda, oeste (O) à direita, sul (S) em cima e norte (N) embaixo (x+ = oeste, z+ = norte).</li>
+<ul><li><b>Convenção do desenho:</b> tracejado roxo = projeção do bunker (${f(bk.w)}×${f(bk.d)} m em S1 ★, subterrâneo); quadrado roxo = escotilha de emergência no gramado sul; retângulo verde = monta-carga sob a Casa Grande; faixa escura = estrada de ${f(S.estrada.z2 - S.estrada.z1)} m saindo da porteira (leste, x ${f(L.x1)}, z ${f((S.estrada.z1 + S.estrada.z2) / 2)}); faixa azul = córrego (x ${f(S.corrego.x1)}…${f(S.corrego.x2)}, a oeste); círculo/linhas azuis no engenho = roda d'água com bicame e canal de fuga (${f(S.corrego_dist)} m). Nos desenhos, leste (L) à esquerda, oeste (O) à direita, sul (S) em cima e norte (N) embaixo (x+ = oeste, z+ = norte).</li>
+<li><b>Recuo C2 (${f(S.corrego_dist)} m do córrego) e Engenho com roda d'água:</b> todos os 12 itens ficam a ≥ ${f(S.corrego_dist)} m da margem (alinhados ao bunker e à Lei 12.651/2012 art. 61-A § 1º para ≤ 1 MF consolidado); o <code>engenho</code> recua para x 18…38, z 4,5…14,5 mantendo a roda d'água na fachada oeste alimentada por bicame elevado de 5 m + canal de fuga (baixo impacto, Art. 3º X "e"). Em compra no Vale do Café, observar FMP INCRA de 2 ha e o roteiro de restauro em <code>plan/pre-obra-normas-geotecnia.md</code>.</li>
 <li><b>Jazida J1 em S1 ★:</b> deslocada para x ${f(jaz.x)}…${f(jaz.x + jaz.w)}, z ${f(jaz.z)}…${f(jaz.z + jaz.d)} (a ${f(S.corrego.x1 - (jaz.x + jaz.w))} m do córrego e ${f(jaz.z - (bk.v + bk.d))} m ao norte do bunker), eliminando a sobreposição sem perder a faixa do córrego.</li>
-<li><b>Caminhos e referências (M, S2):</b> linhas verdes = rede de caminhos fora da estrada até a porta de cada item (círculo preto); área tracejada verde = maior bloco livre contínuo. M e S2 exibem no card seus bunkers históricos de 22/11 (compatibilidade com ${f(bk.w)}×${f(bk.d)} em ${f(bk.u)}; ${f(bk.v)} — ${compatRefsTxt}).</li>
+<li><b>Caminhos e referências (M, S2):</b> linhas verdes = rede de caminhos fora da estrada até a porta de cada item (círculo preto); área tracejada verde = maior bloco livre contínuo. M e S2 exibem seus bunkers e recuos históricos de 22/11 (4 m do córrego; compatibilidade com ${f(bk.w)}×${f(bk.d)} em ${f(bk.u)}; ${f(bk.v)} — ${compatRefsTxt}).</li>
 <li>Terra da escavação (~6.000 m³ no plano B0): o Mestre disse tanto faz (descartar ou morro oco com torre).</li>
 </ul></section>
-<section class="ask"><h2>Estado da Etapa B0 + Bloco E e pontos abertos</h2><ul><li><b>Etapa B0 atualizada (B0-6e, 08/12) + Bloco E fechado (E1–E5):</b> lote <b>S1 + J1</b> (${f(S.total_itens)} m², silvicultura ${f(S.medidas.silvicultura[0])}×${f(S.medidas.silvicultura[1])} m = ${f(S.areas_plano.silvicultura)} m², jazida em x ${f(jaz.x)}…${f(jaz.x + jaz.w)}, z ${f(jaz.z)}…${f(jaz.z + jaz.d)}) e bunker ${esc(escNomeCurto)} + E1 (${f(pg.w)}×${f(pg.d)} m = ${f(pg.w * pg.d)} m², girado ${B.mundo.giro ? '90°' : '0°'} em x ${f(bk.u)}, z ${f(bk.v)} → ${f(bk.w)}×${f(bk.d)} m, <code>baterias</code>/<code>suporte</code> ${batEsc ? f(batEsc.w * batEsc.d) : '144'} m² cada) adotados em <code>plan/site.json</code>, <code>plan/lote-opcoes.json</code>, <code>plan/bunker.json</code> e <code>plan/bunker-opcoes.json</code>.</li>
-<li><b>Pontos abertos antes de obra / próximo passo:</b> (1) confirmar norma municipal de odor (hoje ${f(S.regras.animais_longe_da_casa)} m pela IN 11/2025 SC), faixa do córrego no CAR (hoje ${f(S.corrego_dist)} m contra ${f(B.mundo.distancia_corrego)} m do bunker e 5 m da Lei 12.651 art. 61-A) e laudo geotécnico na cota ${f(B.mundo.piso)} m; (2) próximo passo no modelo 3D: <b>Etapa B1</b> (casca, cotas e circulação do bunker ${f(pg.w)}×${f(pg.d)} m).</li></ul></section>
+<section class="ask"><h2>Estado da Etapa B0 + Bloco E e próximo passo</h2><ul><li><b>Etapa B0 concluída (B0-6f, 08/12) + Bloco E fechado (E1–E5):</b> lote <b>S1 + J1 + C2</b> (${f(S.total_itens)} m², recuo ${f(S.corrego_dist)} m do córrego em todos os 12 itens, animais a ${fmt(mRef.cl.metricas.dist.animaisCasa, 0)} m da casa para mínimo de ${f(S.regras.animais_longe_da_casa)} m, jazida em x ${f(jaz.x)}…${f(jaz.x + jaz.w)}, z ${f(jaz.z)}…${f(jaz.z + jaz.d)}) e bunker ${esc(escNomeCurto)} + E1 (${f(pg.w)}×${f(pg.d)} m = ${f(pg.w * pg.d)} m², girado ${B.mundo.giro ? '90°' : '0°'} em x ${f(bk.u)}, z ${f(bk.v)} → ${f(bk.w)}×${f(bk.d)} m, <code>baterias</code>/<code>suporte</code> ${batEsc ? f(batEsc.w * batEsc.d) : '144'} m² cada) adotados em <code>plan/site.json</code>, <code>plan/lote-opcoes.json</code>, <code>plan/bunker.json</code> e <code>plan/bunker-opcoes.json</code>.</li>
+<li><b>Pré-obra documentado (<code>plan/pre-obra-normas-geotecnia.md</code>):</b> fechados o enquadramento de odor RJ (<code>NOP-INEA-46 Rev. 7</code> + trava ${f(S.regras.animais_longe_da_casa)} m), o recuo C2 de ${f(S.corrego_dist)} m com roteiro documental de engenho antigo restaurado/roda d'água (INEPAC-RJ + bicame baixo impacto + <code>NOP-INEA-40</code>), o alerta de FMP INCRA (2 ha) e o TR geotécnico na cota ${f(B.mundo.piso)} m (8 furos mistos + 2 piezômetros Casagrande + premissas paramétricas <code>[E]</code>). Restam apenas diligência de matrícula/CAR na compra da área e execução das sondagens antes de obra física; <b>próximo passo no modelo 3D: Etapa B1</b> (casca, cotas e circulação do bunker ${f(pg.w)}×${f(pg.d)} m).</li></ul></section>
 </main>
 </body>
 </html>

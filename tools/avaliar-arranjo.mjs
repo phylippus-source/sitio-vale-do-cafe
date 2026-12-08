@@ -25,7 +25,13 @@ export function sobreMedidas(S, a) {
 
 export function avaliarArranjo(a) {
   const bk = a.bunker;
-  const S2 = { ...S, itens: a.itens, estrada: a.estrada, ...sobreMedidas(S, a) };
+  const S2 = {
+    ...S,
+    ...(a.corrego_dist !== undefined ? { corrego_dist: a.corrego_dist } : {}),
+    itens: a.itens,
+    estrada: a.estrada,
+    ...sobreMedidas(S, a),
+  };
   const r = conferirLote(S2, { u: bk.x, v: bk.z, w: bk.w, d: bk.d });
   const erros = r.erros.filter((e) => !/Casa Grande não está sobre o bunker/.test(e));
   const avisos = r.erros.filter((e) => /Casa Grande não está sobre o bunker/.test(e));

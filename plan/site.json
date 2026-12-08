@@ -11,7 +11,7 @@
   },
   "margem": 2,
   "folga_itens": 0,
-  "corrego_dist": 4,
+  "corrego_dist": 5,
   "folga_reajuste": 2.5,
   "estrada": {
     "x1": -50,
@@ -90,7 +90,7 @@
   },
   "nomes": {
     "casa": "Casa Grande com varanda (25×20 + 25×5)",
-    "engenho": "Engenho",
+    "engenho": "Engenho (roda d'água na face oeste via bicame de 5 m)",
     "quadras": "4 quadras de rotação, 2×2 com vãos de 5 m (cada 30×25)",
     "nucleo": "Núcleo Sisteminha",
     "estufa": "Estufa",
@@ -105,7 +105,7 @@
   "itens": [
     {
       "id": "casa",
-      "x": 7.0,
+      "x": 6.0,
       "z": -29.5,
       "w": 25,
       "d": 25,
@@ -114,19 +114,16 @@
     },
     {
       "id": "engenho",
-      "x": 23.0,
+      "x": 18.0,
       "z": 4.5,
       "w": 20,
       "d": 10,
       "tipo": "predio",
-      "fixo": true,
-      "encosta": [
-        "corrego"
-      ]
+      "fixo": true
     },
     {
       "id": "quadras",
-      "x": -46.0,
+      "x": -47.0,
       "z": 14.5,
       "w": 65,
       "d": 55,
@@ -150,7 +147,7 @@
     },
     {
       "id": "pomar",
-      "x": -36.0,
+      "x": -37.0,
       "z": -69.5,
       "w": 25,
       "d": 40,
@@ -158,7 +155,7 @@
     },
     {
       "id": "silvicultura",
-      "x": 14.0,
+      "x": 13.0,
       "z": -73.0,
       "w": 25,
       "d": 25,
@@ -166,7 +163,7 @@
     },
     {
       "id": "bambuzal",
-      "x": -11.0,
+      "x": -12.0,
       "z": -73.0,
       "w": 25,
       "d": 25,
@@ -182,7 +179,7 @@
     },
     {
       "id": "puxadinho",
-      "x": 32.0,
+      "x": 31.0,
       "z": -29.5,
       "w": 7,
       "d": 20,
@@ -194,7 +191,7 @@
     },
     {
       "id": "galpao",
-      "x": 8.0,
+      "x": 3.0,
       "z": 4.5,
       "w": 15,
       "d": 10,
@@ -202,7 +199,7 @@
     },
     {
       "id": "jazida",
-      "x": 19.0,
+      "x": 18.0,
       "z": 16.5,
       "w": 20,
       "d": 25,
@@ -221,7 +218,7 @@
     "pomar_perto_do_nucleo": null,
     "estufa_perto_do_nucleo": null,
     "animais_perto_do_nucleo": null,
-    "nota": "18/11: o Mestre liberou as regras de proximidade (eram chutes do Claude, null = desligada). animais_longe_da_casa = 20 m, referência IN 11/2025 IMA-SC (depósito de dejetos a 20 m de habitação rural; norma de SC, confirmar a local)."
+    "nota": "18/11: regras de proximidade ao núcleo desligadas (null). 08/12 (B0-6f): animais_longe_da_casa = 20 m mantido como margem técnica (IN 11/2025 IMA-SC; no RJ a NOP-INEA-46 Rev. 7 classifica suínos/caprinos de pequeno porte como PPIM Desprezível e Vassouras/Rio das Flores não fixam cota numérica rural — em S1+C2 a distância efetiva é 39 m). Detalhes em plan/pre-obra-normas-geotecnia.md."
   },
   "orientacao": {
     "x_mais": "oeste",
@@ -306,6 +303,7 @@
     "Puxadinho 7×20 m (pedido do Mestre, 14/11): lado longo de 20 m encostado na parede norte da Casa Grande; a piscina fica colada na parede lateral e na dos fundos; as paredes da casa podem tirar medida da piscina. Faixa de 2 m do puxadinho (z −43 a −41) cai sobre a projeção do bunker: conferir carga e impermeabilização.",
     "Quadras giradas: 30 (x) × 25 (z) cada, para caber entre o pátio da casa e a estrada sem mover a estrada.",
     "Árvores, bambu e escavação ficam fora da projeção do bunker (raízes e escavação sobre 7 m de terra).",
-    "Estimativa [E]: a terra do bunker rende cerca de 6.000 m³ de sobra, sem destino nas pranchas."
+    "Estimativa [E]: a terra do bunker rende cerca de 6.000 m³ de sobra, sem destino nas pranchas.",
+    "B0-6f (08/12): recuo C2 de 5 m do córrego aplicado a todos os 12 itens (alinhado ao bunker e à Lei 12.651/2012 art. 61-A § 1º); engenho em x 18..38 mantendo a roda d'água via bicame elevado de 5 m + canal de fuga (baixo impacto Art. 3º X 'e'). Dossiê pré-obra (normas RJ, restauro do engenho e TR geotécnico −10 m) em plan/pre-obra-normas-geotecnia.md."
   ]
 }

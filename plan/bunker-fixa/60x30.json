@@ -1,0 +1,246 @@
+{
+ "opcoes": [
+  {
+   "id": "fixa-60x30",
+   "nome": "Pegada fixa 60×30 (±2.5 m por ambiente)",
+   "etapa": "B0-6a: pegada fixa, menor sobra, conforto, menor caminhada",
+   "pegada": {
+    "w": 60.0,
+    "d": 30.0
+   },
+   "salas": [
+    {
+     "id": "mestre",
+     "u": 10.0,
+     "v": 4.5,
+     "w": 10.0,
+     "d": 9.0,
+     "grupo": "privada"
+    },
+    {
+     "id": "pais",
+     "u": 37.5,
+     "v": 7.5,
+     "w": 10.0,
+     "d": 6.0,
+     "grupo": "privada"
+    },
+    {
+     "id": "irma",
+     "u": 30.0,
+     "v": 0.0,
+     "w": 6.0,
+     "d": 3.5,
+     "grupo": "privada"
+    },
+    {
+     "id": "sobrinha",
+     "u": 27.5,
+     "v": 18.0,
+     "w": 5.5,
+     "d": 3.5,
+     "grupo": "privada"
+    },
+    {
+     "id": "convidado",
+     "u": 33.0,
+     "v": 18.0,
+     "w": 5.5,
+     "d": 3.5,
+     "grupo": "privada"
+    },
+    {
+     "id": "estar",
+     "u": 47.5,
+     "v": 4.0,
+     "w": 12.5,
+     "d": 16.5,
+     "grupo": "convivência"
+    },
+    {
+     "id": "cinema",
+     "u": 0.0,
+     "v": 4.5,
+     "w": 10.0,
+     "d": 9.0,
+     "grupo": "convivência"
+    },
+    {
+     "id": "despensa",
+     "u": 47.5,
+     "v": 0.0,
+     "w": 12.5,
+     "d": 4.0,
+     "grupo": "armazenagem",
+     "acesso": [
+      "estar"
+     ]
+    },
+    {
+     "id": "adega",
+     "u": 36.0,
+     "v": 0.0,
+     "w": 11.5,
+     "d": 7.5,
+     "grupo": "armazenagem"
+    },
+    {
+     "id": "enfermaria",
+     "u": 0.0,
+     "v": 13.5,
+     "w": 7.5,
+     "d": 4.5,
+     "grupo": "convivência"
+    },
+    {
+     "id": "hidroponia",
+     "u": 38.5,
+     "v": 18.0,
+     "w": 9.0,
+     "d": 12.0,
+     "grupo": "produção"
+    },
+    {
+     "id": "oficina",
+     "u": 20.0,
+     "v": 4.5,
+     "w": 10.0,
+     "d": 9.0,
+     "grupo": "produção"
+    },
+    {
+     "id": "datacenter",
+     "u": 27.5,
+     "v": 21.5,
+     "w": 11.0,
+     "d": 8.5,
+     "grupo": "técnica"
+    },
+    {
+     "id": "labs",
+     "u": 0.0,
+     "v": 0.0,
+     "w": 17.5,
+     "d": 4.5,
+     "grupo": "produção",
+     "acesso": [
+      "limpa"
+     ]
+    },
+    {
+     "id": "limpa",
+     "u": 17.5,
+     "v": 0.0,
+     "w": 12.5,
+     "d": 4.5,
+     "grupo": "produção"
+    },
+    {
+     "id": "suporte",
+     "u": 12.5,
+     "v": 18.0,
+     "w": 12.5,
+     "d": 12.0,
+     "grupo": "técnica"
+    },
+    {
+     "id": "baterias",
+     "u": 0.0,
+     "v": 18.0,
+     "w": 12.5,
+     "d": 12.0,
+     "grupo": "técnica"
+    },
+    {
+     "id": "agua",
+     "u": 47.5,
+     "v": 20.5,
+     "w": 12.5,
+     "d": 9.5,
+     "grupo": "técnica",
+     "acesso": [
+      "hidroponia"
+     ]
+    },
+    {
+     "id": "escada",
+     "u": 25.0,
+     "v": 28.0,
+     "w": 2.5,
+     "d": 2.0,
+     "grupo": "circulação"
+    },
+    {
+     "id": "montacarga",
+     "u": 30.0,
+     "v": 3.5,
+     "w": 6.0,
+     "d": 4.0,
+     "grupo": "circulação"
+    },
+    {
+     "id": "saida2",
+     "u": 30.0,
+     "v": 7.5,
+     "w": 7.5,
+     "d": 6.0,
+     "grupo": "circulação"
+    },
+    {
+     "id": "galeria",
+     "u": 7.5,
+     "v": 13.5,
+     "w": 40.0,
+     "d": 4.5,
+     "grupo": "circulação"
+    },
+    {
+     "id": "ramal",
+     "u": 25.0,
+     "v": 18.0,
+     "w": 2.5,
+     "d": 10.0,
+     "grupo": "circulação"
+    }
+   ],
+   "metricas": {
+    "area_pegada": 1800.0,
+    "area_ocupada": 1800.0,
+    "sobra": 0.0,
+    "caminhada_media": 23.7,
+    "caminhada_max": 45.2,
+    "ambiente_mais_longe": "baterias",
+    "maior_lado": 17.5,
+    "passagens": 3,
+    "galeria": [
+     40.0,
+     4.5
+    ],
+    "crescimento_m2": {
+     "mestre": 0.0,
+     "pais": 15.0,
+     "irma": 3.5,
+     "sobrinha": 1.8,
+     "convidado": 1.8,
+     "estar": -18.8,
+     "cinema": -10.0,
+     "despensa": 0.0,
+     "adega": 36.2,
+     "enfermaria": 8.8,
+     "hidroponia": 8.0,
+     "oficina": -10.0,
+     "datacenter": -6.5,
+     "labs": 3.8,
+     "limpa": 6.2,
+     "suporte": 50.0,
+     "baterias": 50.0,
+     "agua": 18.8,
+     "escada": 1.0,
+     "montacarga": -1.0,
+     "saida2": -5.0,
+     "galeria": -20.0
+    }
+   }
+  }
+ ]
+}

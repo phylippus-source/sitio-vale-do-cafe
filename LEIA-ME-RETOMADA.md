@@ -57,3 +57,6 @@ Lista de gases em plan/E5a-gases.md e plan/energia-gases.json. CO₂ limita o ar
 
 ## B0-6a (25/11/2026)
 `tools/pack-bunker.py --pegada 55x35 [--lado 2.5] --tempo 150 --saida X.json`: modo pegada FIXA (W×D na planta; com giro, W = extensão em z e D em x). Etapas: menor sobra, conforto, menor caminhada do monta-carga; trata o giro na escotilha; casa fora da pegada só aviso. Saídas em `plan/bunker-fixa/` (55x35 e 45x40, ambas 0 erros na régua com plano temporário; a régua oficial ainda não aceita pegada >50×40 nem cenário fixa-*). Próxima B0-6b: comparar e apresentar; B0-6c: régua do lote.
+
+## Bunker 60×30 (08/12/2026)
+Mestre quer **60×30** (1.800 m², +17%; W=60 em z, D=30 em x após o giro). `plan/bunker-fixa/60x30.json` gerado (150 s, viável, 0 erros na régua com plano temporário): caminhada média 23,7 m, máx 45,2 m (baterias), 3 passagens, galeria 40×4,5 reta. Área extra foi para suporte de vida (+50 m²), baterias (+50) e adega (+36). Falta: B0-6c (régua do lote com giro: ocupa z −35..+25, x −5..+25), aprovar e atualizar `plan/bunker.json`/`site.json`, só então reabrir B0 e prancha (pedir permissão).

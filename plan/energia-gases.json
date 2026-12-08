@@ -1,27 +1,47 @@
 {
-  "etapa": "E5a",
-  "data": "2026-11-25",
-  "decisao_mestre": "bunker +20±5% de área, medidas terminando em 0 ou 5; candidatas 45x40, 60x30, 55x35, 50x35",
+  "etapa": "E5 fechada (E5a + E5b + E5c)",
+  "data": "2026-12-08",
+  "decisao_mestre": [
+    "bunker +20±5% de área (25/11/2026), medidas terminando em 0 ou 5; candidatas 45x40, 60x30, 55x35, 50x35",
+    "H2 por eletrólise ENTRA no projeto (08/12/2026), acoplado ao O2 do bunker e com armazenamento estritamente EXTERNO (fora do subsolo)"
+  ],
+  "correcao_e5a": {
+    "descricao": "E5a calculou a corrente máxima de falha OPzS (C/20) sobre 150 kWh (energia útil a 50% DoD), obtendo n*I = 3.750 A·cél e Q = 81 m³/h (fórmula simplificada). Pela EN IEC 62485-2:2018 e plan/energia-armazenamento.json, o banco B tem 300 kWh nominais (C10 = 150.000 cell·Ah a 2 V/cél), dobrando a corrente de falha C/20 para n*I = 7.500 A·cél.",
+    "e5a_n_x_I_errado": 3750.0,
+    "e5b_n_x_C10_corrigido": 150000,
+    "e5b_n_x_I_C20_corrigido": 7500.0
+  },
   "premissas_chute": [
-    "CH4 60%",
-    "pe-direito 3 m",
-    "volume bruto",
+    "CH4 60% no biogás (Embrapa SDoc1961)",
+    "pé-direito do bunker 3 m",
+    "ar do bunker = volume bruto",
     "piso O2 19,5%",
-    "carregador C/20",
-    "cilindro 50 L 200 bar"
+    "carregador OPzS limitado a C/20 em falha",
+    "cilindro padrão 50 L a 200 bar (Z_H2 = 1,13 a 20 °C)",
+    "capacidade prática cal sodada 120 L CO2/kg (densidade aparente 0,90 kg/L)",
+    "eficiência de passe único do depurador de CO2 = 80%",
+    "abrigo externo LFP 5x3x2,6 m (~28 m³ livres internos)"
   ],
   "calculos": {
     "o2": {
       "kg_dia_7": 5.4,
       "m3_dia_7": 4.05,
+      "Nm3_dia_7_cntp": 3.78,
       "m3_dia_7_exercicio": 5.7,
       "m3_3d": 12.2,
       "m3_30d": 122,
       "m3_90d": 365,
+      "cilindros_50L_200bar_30d": 13,
       "cilindros_50L_200bar_90d": 36.5
     },
     "co2": {
       "m3_dia_7": 2.45,
+      "L_h_7": 102.08,
+      "kg_dia_STP": 4.81,
+      "kg_dia_20C": 4.48,
+      "teto_nasa_mmHg": 3.0,
+      "teto_nasa_ppm": 3900,
+      "alvo_selado_ppm": [2000, 2500],
       "48x32x3": {
         "volume_m3": 4608,
         "dias_ate_3mmHg": 6.6
@@ -29,27 +49,383 @@
       "45x40x3": {
         "volume_m3": 5400,
         "dias_ate_3mmHg": 7.8
+      },
+      "55x35x3": {
+        "volume_m3": 5775,
+        "dias_ate_3mmHg": 8.3
+      },
+      "60x30x3": {
+        "volume_m3": 5400,
+        "dias_ate_3mmHg": 7.8
       }
     },
     "biogas": {
       "m3_dia": 1.29,
-      "H2S_g_dia_100ppm": 0.2,
-      "H2S_g_dia_10000ppm": 19.9
+      "H2S_g_dia_100ppm": 0.18,
+      "H2S_g_dia_2000ppm": 3.66,
+      "H2S_g_dia_10000ppm": 18.28
     },
     "h2_opzs": {
-      "n_x_I_A_celulas": 3750.0,
-      "H2_m3_h_pior_caso": 1.69,
-      "ventilacao_m3_h_2pct": 81,
-      "trocas_por_h_sala_300m3": 0.27
+      "n_x_C10_cell_Ah": 150000,
+      "n_x_I_A_cell": 7500.0,
+      "H2_m3_h_pior_caso_0C": 3.15,
+      "H2_m3_h_pior_caso_25C": 3.45,
+      "ventilacao_boost_25C_m3_h": 164.25,
+      "ventilacao_emergencia_C20_m3_h": 410.6
     }
   },
-  "fontes": {
-    "NASA OCHMO-TB-002 RevA": "2023-04-20, consulta 2026-11-25",
-    "industrialmonitordirect": "2026-05-04, consulta 2026-11-25, confianca C",
-    "Embrapa Cap-IV": "ano nao informado (refs ate 2016), consulta 2026-11-25"
+  "h2_opzs_iec62485_2": {
+    "norma": "EN IEC 62485-2:2018 (IEC 62485-2:2010, cláusulas 7.2–7.7, Tabela 1)",
+    "banco_nominal_kWh": 300,
+    "banco_util_kWh": 150,
+    "dod": 0.5,
+    "tensao_celula_V": 2.0,
+    "n_x_C10_cell_Ah": 150000,
+    "formula": "Q = 0.05 * n * Igas * Crt * 1e-3 [m3/h]",
+    "parametros_formula": {
+      "v_diluicao_4pct_LIE": 24,
+      "q_L_Ah_celula": 0.42,
+      "s_fator_seguranca": 5,
+      "teto_concentracao_H2_pct": 0.8,
+      "fator_temperatura_25C": 1.095
+    },
+    "igas_mA_Ah_sb_lt_3pct": {
+      "float": 5,
+      "boost": 20,
+      "nota": "Chumbo ventilado OPzS (antimônio < 3%), curva IU/U"
+    },
+    "Q_float_0C_m3_h": 37.5,
+    "Q_float_25C_m3_h": 41.06,
+    "Q_boost_0C_m3_h": 150.0,
+    "Q_boost_25C_m3_h": 164.25,
+    "Q_boost_aquagen_fg05_0C_m3_h": 75.0,
+    "Q_boost_aquagen_fg05_25C_m3_h": 82.13,
+    "falha_carregador_C20": {
+      "mA_Ah": 50,
+      "n_x_I_A_cell": 7500.0,
+      "H2_0C_m3_h": 3.15,
+      "H2_25C_m3_h": 3.45,
+      "Q_teto_1pct_25C_m3_h": 344.9,
+      "Q_iec_s5_25C_m3_h": 410.6
+    },
+    "exaustao_adotada": {
+      "exaustores": "2x exaustores Ex (zona segura / ATEX-IIc) N+1 de 200 m3/h cada",
+      "vazao_normal_boost_m3_h": 200,
+      "vazao_emergencia_m3_h": 400,
+      "captacao": "Sucção no ponto mais alto do teto da sala baterias para a superfície; tomada de ar baixa oposta",
+      "intertravamento": "Pressostato/fluxostato no duto corta carga boost automaticamente em falha de exaustão",
+      "sensor_H2": {
+        "alarme_10pct_LIE_vol_pct": 0.4,
+        "corte_25pct_LIE_vol_pct": 1.0
+      }
+    },
+    "regra_modo_selado_qbrn": "Durante selagem hermética total (QBRN), proibir carga boost/equalização: operar apenas em descarga ou flutuação <= 2,23 V/cél com plugues recombinadores catalíticos (AquaGen, fg=0,5) e monitoramento contínuo de H2 para evitar exaustão contínua/despressurização."
   },
-  "pendente": [
-    "E5b hidrogenio e biodigestor, gases de falha LFP",
-    "E5c dimensionar depurador CO2, exaustao, volumes"
-  ]
+  "h2_eletrolise": {
+    "status": "APROVADO_EXTERNO",
+    "localizacao": "Abrigo aberto ventilado externo (~10–15 m², FORA do bunker), afastado >= 6–10 m de edificações, tomadas de ar do bunker e abrigo LFP (ISO 22734 / NFPA 2)",
+    "consumo_especifico_kWh_kg_H2": [50, 55],
+    "eficiencia_PCI_pct": 63,
+    "acoplamento_o2_bunker_7p": {
+      "O2_alvo_kg_dia": 5.4,
+      "O2_Nm3_dia_cntp": 3.78,
+      "O2_m3_dia_20C": 4.05,
+      "H2_coproduzido_kg_dia": 0.68,
+      "H2_coproduzido_Nm3_dia_cntp": 7.56,
+      "H2_coproduzido_m3_dia_20C": 8.1,
+      "agua_deionizada_L_dia": 6.08,
+      "agua_90d_L": 547,
+      "pct_reserva_agua_22m3_90d": 2.5,
+      "energia_eletrica_kWh_dia": [35.4, 37.4],
+      "potencia_media_6h_solar_kW": [5.9, 6.2]
+    },
+    "armazenamento_cilindros_50L_200bar": {
+      "fator_compressibilidade_Z_200bar_20C": 1.13,
+      "por_cilindro": {
+        "Nm3": 8.14,
+        "kg_H2": 0.732,
+        "kWh_PCI": 24.4
+      },
+      "rack_12_cilindros": {
+        "cilindros": 12,
+        "kg_H2": 8.78,
+        "kWh_PCI": 293,
+        "kWh_eletrico_FC_50pct": 146,
+        "kWh_eletrico_motor_28pct": 82,
+        "area_externa_m2": 1.5
+      }
+    },
+    "seguranca_normativa": {
+      "normas": ["ISO 22734", "NFPA 2", "ISO 15916"],
+      "barreiras": [
+        "Armazenamento e eletrólise 100% externos — proibido estocar H2 pressurizado dentro do bunker",
+        "Ventilação ascendente natural aberta em cobertura inclinada + alívio vertical alto",
+        "Corta-chama seco, válvula de alívio PRV e manifold de purga com N2",
+        "Sensores cruzados de pureza (H2 em O2 e O2 em H2) contra ruptura de membrana PEM/alcalina",
+        "Detector fixo de H2: alarme 0,4% vol (10% LIE) e corte/ESD 1,0% vol (25% LIE)"
+      ]
+    },
+    "impacto_o2_bunker": "Com eletrolisador alimentado pelo excedente FV (200 kWp), o banco de O2 dentro da sala suporte cai de 37 cilindros (90 d) para 13 cilindros (buffer de 30 d sem energia), mantendo-se a opção de 37 cilindros se desejado."
+  },
+  "biogas": {
+    "m3_dia": 1.29,
+    "origem_m3_dia": {
+      "suinos_6": 0.84,
+      "caprinos_9_adultos": 0.45
+    },
+    "CH4_pct_ref": 60,
+    "CO2_pct": [20, 30],
+    "PCI_kWh_m3": 6.0,
+    "kWh_term_dia": 5.81,
+    "kWh_eletr_dia": 2.17,
+    "H2S_ppm_faixa": [100, 10000],
+    "H2S_g_dia": {
+      "100ppm": 0.18,
+      "2000ppm_tipico": 3.66,
+      "10000ppm_max": 18.28
+    },
+    "H2S_kg_ano": {
+      "100ppm": 0.07,
+      "2000ppm_tipico": 1.33,
+      "10000ppm_max": 6.67
+    },
+    "filtro_H2S": {
+      "arranjo": "2 colunas em série (lead-lag) em PVC DN 150 mm × 1,0 m (~17,7 L por coluna)",
+      "meio_primario": "4–5 kg/coluna de óxido de ferro (Fe2O3) em pellets ou palha de aço oxidada com maravalha",
+      "capacidade_literatura_g_H2S_kg": 212,
+      "capacidade_projeto_g_H2S_kg": [100, 150],
+      "capacidade_coluna_g_H2S": [400, 750],
+      "autonomia_dias_a_2000ppm": [109, 205],
+      "autonomia_dias_a_10000ppm": [22, 41],
+      "regeneracao": "1–2x ao ar livre com aeração controlada (reação exotérmica; perda ~33% por ciclo — SARE/Kilby)",
+      "polimento_opcional_motor": "Leito secundário de carvão ativado impregnado (KI/KOH) para saída < 10 ppm em motogerador"
+    },
+    "acessorios_e_seguranca": {
+      "itens": [
+        "Sifão/dreno de condensado no ponto mais baixo da tubulação",
+        "Selo hidráulico + válvula de alívio calibrada em 10–20 mbar",
+        "Corta-chama antes de fogão/queimador ou motogerador",
+        "Bolsa/gasômetro de 4–5 m³ (autonomia de 3–4 dias) sob cobertura sombreada"
+      ],
+      "localizacao": "100% externo, dentro dos 25 m² já alocados na zona de animais (225 m²)",
+      "NIOSH_IDLH_H2S_ppm": 100,
+      "faixa_explosiva_CH4_pct": [5, 15]
+    }
+  },
+  "gasogenio_co": {
+    "funcao": "Reserva emergencial externa a lenha/bambu (eucalipto + bambu secos ao ar, 15–20% umidade)",
+    "tipo_reator": "Leito fixo contracorrente descendente (downdraft), operando em depressão por sucção do motor",
+    "composicao_downdraft_pct": {
+      "CO": [18, 22],
+      "H2": [15, 20],
+      "CH4": [1, 3],
+      "CO2": [10, 15],
+      "N2": [45, 50]
+    },
+    "pci_MJ_Nm3": [4.5, 5.4],
+    "pci_kWh_Nm3": [1.25, 1.5],
+    "rendimento_Nm3_kg_biomassa_seca": [2.2, 2.5],
+    "limpeza_motor_mg_Nm3": {
+      "poeira_max": 50,
+      "poeira_ideal": 5,
+      "alcatrao_max": 500,
+      "acidos_max": 50,
+      "trem_limpeza": "Ciclone + trocador/resfriador + filtro de serragem/biomassa + filtro fino de papel"
+    },
+    "derating_motor_pct": {
+      "otto_centelha": [-30, -20],
+      "diesel_dual_fuel_80_20": [-20, -15]
+    },
+    "toxicidade_CO": {
+      "NIOSH_IDLH_ppm": 1200,
+      "NIOSH_REL_ppm": 35,
+      "teto_NIOSH_ppm": 200,
+      "concentracao_gas_pobre_ppm": 200000,
+      "fator_acima_IDLH": 167
+    },
+    "regras_seguranca": [
+      "Operação 100% ao ar livre sob telheiro aberto (10–15 m²), nunca em recinto fechado ou no bunker",
+      "Afastado >= 15–20 m das tomadas de ar do bunker e da Casa Grande, sempre a sotavento",
+      "Operação exclusivamente em depressão + flare externo para queima na partida/parada",
+      "Detector eletroquímico de CO obrigatório (alarme 35 ppm / evacuação 200 ppm)",
+      "Caixa selada para condensado ácido com fenóis/alcatrão — proibido descarte no córrego ou horta"
+    ]
+  },
+  "lfp_falha_termica": {
+    "banco_ref": "Banco A LFP (E4): 300 kWh úteis / 375 kWh nominais (DoD 80%, 4 racks de 93,75 kWh)",
+    "tensao_nominal_celula_V": 3.2,
+    "gas_yield_L_Ah": [0.57, 0.8],
+    "gas_yield_outros_abusos_L_Ah": {
+      "sobrecarga": [0.11, 0.68],
+      "penetracao_prego": [0.3, 0.5]
+    },
+    "gas_yield_m3_kWh": [0.178, 0.25],
+    "composicao_100pct_soc": {
+      "H2_pct": [35, 50],
+      "CO2_pct": [15, 30],
+      "CO_pct": [5, 15],
+      "hidrocarbonetos_e_solventes_pct": [10, 25],
+      "LFL_mistura_pct_vol": [6, 8],
+      "nota": "LFP produz menos volume total que NCM (1,8–2,8 L/Ah), porém com fração maior de H2 (~40%), gerando nuvem inflamável de LFL baixo."
+    },
+    "HF_mg_Wh": [20, 200],
+    "POF3_mg_Wh": [15, 22],
+    "NIOSH_IDLH_HF_ppm": 30,
+    "NIOSH_IDLH_HF_mg_m3": 25,
+    "efeito_agua_combate": "Névoa de água eleva o pico instantâneo de emissão de HF em ~+35% sem reduzir o total; uso recomendado é resfriamento externo à distância para conter propagação entre racks, com contenção de água contaminada.",
+    "abrigo_referencia": {
+      "dimensoes_m": [5.0, 3.0, 2.6],
+      "area_m2": 15.0,
+      "volume_livre_estimado_m3": 28.0
+    },
+    "cenarios_banco_A_375kWh": {
+      "modulo_10kWh": {
+        "energia_kWh": 10.0,
+        "gas_m3": [1.78, 2.5],
+        "HF_kg": [0.2, 2.0],
+        "pct_vol_abrigo_28m3": [6.4, 8.9],
+        "supera_25pct_LFL": true,
+        "nota": "1 único módulo de 10 kWh já atinge ~6,4–8,9% do volume livre do abrigo (~1x LFL e >3x o limite de 25% LFL da NFPA 69)."
+      },
+      "rack_93_75kWh": {
+        "energia_kWh": 93.75,
+        "gas_m3": [16.7, 23.44],
+        "HF_kg": [1.88, 18.75]
+      },
+      "banco_375kWh": {
+        "energia_kWh": 375.0,
+        "gas_m3": [66.8, 93.75],
+        "HF_kg": [7.5, 75.0]
+      }
+    },
+    "mitigacao_nfpa": {
+      "normas": ["NFPA 855", "NFPA 68", "NFPA 69", "UL 9540A"],
+      "deteccao_precoce": "Sensores de off-gas pré-fuga térmica (H2/CO/VOC + temperatura por rack) com abertura de contator DC antes do disparo",
+      "ventilacao_NFPA_69": "Exaustão ativa de emergência >= 300–600 m³/h no teto para manter mistura < 25% LFL",
+      "alivio_deflagracao_NFPA_68": "Painéis/teto de alívio com P_stat <= 0,05–0,10 bar voltados para cima/área desimpedida",
+      "separacao_NFPA_855": ">= 0,9 m (3 ft) entre racks ou divisória corta-fogo; mínimo normativo >= 3 m (10 ft) de exposições; adotado no sítio >= 10–15 m da Casa Grande, rotas de fuga e tomadas de ar do bunker",
+      "bunker_proibido": true
+    }
+  },
+  "depuracao_co2_e_ar": {
+    "carga_bunker_7_pessoas": {
+      "CO2_m3_dia": 2.45,
+      "CO2_L_h": 102.08,
+      "CO2_kg_dia_STP": 4.81,
+      "CO2_kg_dia_20C": 4.48,
+      "O2_kg_dia": 5.4,
+      "teto_nasa_ppm": 3900,
+      "alvo_selado_ppm": [2000, 2500]
+    },
+    "modos_ventilacao_bunker": {
+      "normal_filtrado": {
+        "vazao_m3_h": [250, 350],
+        "duto_diametro_mm": [160, 200],
+        "co2_equilibrio_ppm": [760, 830],
+        "cadeia": "Tomada moinho/chaminé -> pré-filtro G4/MERV13 -> HEPA H14 -> carvão ativado"
+      },
+      "qbrn_sobrepressao": {
+        "vazao_m3_h": [50, 70],
+        "pressao_positiva_Pa": [30, 50],
+        "co2_equilibrio_ppm": [1878, 2462],
+        "nota": "Mantém CO2 abaixo do limite NASA sem gastar consumível de cal sodada"
+      },
+      "hermetico_recirculacao": {
+        "vazao_min_2500ppm_eta80_m3_h": 51.0,
+        "vazao_min_2000ppm_eta80_m3_h": 63.8,
+        "vazao_soprador_adotada_m3_h": [80, 120],
+        "potencia_soprador_W": [40, 100]
+      }
+    },
+    "tecnologias_co2": {
+      "primario_regenerativo_zeolita_13X": {
+        "arquitetura": "4 leitos TSA/VSA (2 pré-secadores sílica gel + 2 leitos zeólita 13X de 25–40 kg cada)",
+        "volume_por_leito_L": [40, 60],
+        "potencia_continua_kW": [0.4, 0.8],
+        "cabe_em_suporte_ar_1kW": true,
+        "dessorcao": "Duto fino antirretorno com válvula de retenção descarregando na superfície"
+      },
+      "backup_cal_sodada": {
+        "produto_ref": "Sofnolime 797 / grau submarino (1–2,5 mm, >140 L/kg nominal)",
+        "capacidade_adotada_L_kg": 120,
+        "densidade_aparente_kg_L": 0.9,
+        "validade_fechada_anos": 5,
+        "consumo_kg_dia": 20.42,
+        "estoque_7d": {
+          "kg": 143,
+          "tambores_20kg": 8,
+          "volume_m3": 0.16
+        },
+        "estoque_30d_recomendado": {
+          "kg": 612,
+          "tambores_20kg": 31,
+          "volume_m3": 0.68,
+          "area_rack_m2": 2.0
+        },
+        "estoque_90d_maximo": {
+          "kg": 1838,
+          "tambores_20kg": 92,
+          "volume_m3": 2.04,
+          "area_rack_m2": 5.0
+        }
+      }
+    }
+  },
+  "balanco_salas_tecnicas": {
+    "sala_suporte": {
+      "planejado_nominal_m2": 100,
+      "fixa_45x40_m2": 90,
+      "fixa_55x35_m2": 106.25,
+      "fixa_60x30_m2": 150,
+      "itens_m2": {
+        "uta_hepa_carvao_qbrn": 12,
+        "depurador_zeolita_e_cal_sodada": 8,
+        "estoque_cal_sodada_30d": 2,
+        "estoque_cal_sodada_90d_max": 5,
+        "cilindros_o2_buffer_30d_13un": 3,
+        "cilindros_o2_90d_37un_max": 8,
+        "concentrador_o2_e_desumidificadores": 8,
+        "quadro_sensores_e_circulacao": 18
+      },
+      "total_recomendado_m2": 51,
+      "total_maximo_sem_eletrolise_m2": 59,
+      "cabe_em_todas_plantas": true
+    },
+    "sala_baterias": {
+      "planejado_nominal_m2": 100,
+      "fixa_45x40_m2": 90,
+      "fixa_55x35_m2": 131.25,
+      "fixa_60x30_m2": 150,
+      "ocupado_e4_m2": 42,
+      "acrescimo_e5_m2": {
+        "plenum_duto_Ex_exaustores_painel": 4,
+        "bacia_contencao_acida_neutralizacao_lava_olhos": 4,
+        "total": 8
+      },
+      "total_m2": 50,
+      "cabe_em_todas_plantas": true
+    },
+    "abrigos_externos_lote_m2": {
+      "abrigo_LFP_nfpa": 15,
+      "modulo_eletrolise_H2_rack": 15,
+      "biogas_filtro_e_bolsa_dentro_zona_animais": 25,
+      "telheiro_gasogenio_emergencia": 15
+    },
+    "reabrir_solver_b0_por_e5": false
+  },
+  "fontes": {
+    "EN IEC 62485-2:2018 / IEC 62485-2:2010": "2018-04-09, consulta 2026-12-08, confianca A (Q = 0.05*n*Igas*Crt*1e-3, Sb<3% 5/20 mA/Ah, VRLA 1/8 mA/Ah, fator 25C 1.095)",
+    "HOPPECKE Vented Stationary Manual (AquaGen)": "2023-01, consulta 2026-12-08, confianca A (reducao de 50% em Igas com recombinadores AquaGen)",
+    "NREL/NLR 70380 (PEM & Alkaline Electrolysis)": "2017-11-08, consulta 2026-12-08, confianca A (50-73 kWh/kg H2, medianas 52-53 kWh/kg)",
+    "ISO 22734 / NFPA 2 / ISO 15916": "2019/2023, consulta 2026-12-08, confianca A (ventilacao < 25% LFL = 1% vol, afastamento e seguranca H2)",
+    "Embrapa SDoc1961 / Cap. IV + SARE Kilby": "2016/2018, consulta 2026-11-25 e 2026-12-08, confianca B (H2S 100-10000 ppm, ~20 g S / 100 g Fe2O3, regeneracao -33%/ciclo)",
+    "FAO Forestry Paper 72 + Sridhar/IISc SAE 2005": "1986/2005, consulta 2026-12-08, confianca A (gas pobre downdraft 18-22% CO, 15-20% H2, 4.5-5.4 MJ/Nm3, limites poeira/alcatrao)",
+    "NIOSH IDLH (CDC)": "1995/2014, consulta 2026-12-08, confianca A (CO 1200 ppm, H2S 100 ppm, HF 30 ppm)",
+    "MDPI Batteries 11(7):267 (2025) + Golubkov 2014": "2025-07-16, consulta 2026-12-08, confianca A (LFP 0.57-0.80 L/Ah a 100% SoC, ~40-50% H2, 15-25% CO2)",
+    "Larsson et al., Scientific Reports (PMC5577247)": "2017-08-30, consulta 2026-12-08, confianca A (HF 20-200 mg/Wh, POF3 15-22 mg/Wh, agua +35% pico HF)",
+    "NFPA 855 / NFPA 68 / NFPA 69 / UL 9540A": "2023/2026, consulta 2026-12-08, confianca A (25% LFL, alivio deflagracao, separacao >= 3 ft entre racks e >= 10 ft exposicoes)",
+    "NASA OCHMO-TB-002 Rev A": "2023-04-20, consulta 2026-11-25, confianca A (O2 0.771 kg/p/d, CO2 350 L/p/d, limite 3 mmHg)",
+    "NASA NTRS 20180006342 (CDRA Zeolita 13X/5A)": "2017-07-12, consulta 2026-12-08, confianca A (4-leitos silica gel + zeolita, referencia 0.17 kg/h a 0.25 kW)",
+    "Sofnolime 797 (Molecular Products) + NIOSH 18-098": "2006/2024, consulta 2026-12-08, confianca A (>140 L/kg nominal, 0.9 kg/L, eficiencia util ~50-70% em leito)"
+  }
 }

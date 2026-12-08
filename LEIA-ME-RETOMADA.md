@@ -63,3 +63,12 @@ Mestre quer **60×30** (1.800 m², +17%; W=60 em z, D=30 em x após o giro). `pl
 
 ## Medição de bytes (08/12/2026)
 `node tools/medir-bundle.mjs [--top 40]` mede bytes por pasta/arquivo (rolldown, pré-minificador final). Achado: `src/main.js` expõe `THREE: THREE` no gancho `?debug`, o que impede o corte de código do three.js: bundle 728.932 B (gzip 196.988, brotli 161.717); sem esse gancho 648.171 B (gzip 175.030). Nosso código sozinho: 131.515 B (gzip 48.709). Correção ainda NÃO aplicada (os testes usam `window.THREE` via `__sitio`; precisa de flag de build só para o debug).
+
+## E5 fechada (E5b + E5c, 08/12/2026)
+Fechamento completo em `plan/energia-gases.json` e `plan/E5-painel.md` (suíte unitária em `tests/unit/energia.test.js`):
+- **H₂ OPzS (EN IEC 62485-2:2018):** corrigida E5a de `150` p/ **`300 kWh` nominais** (`150.000 cell·Ah`): `41,1 m³/h` flutuação, `164,3 m³/h` boost (`82,1 m³/h` com AquaGen), `410,6 m³/h` falha C/20 → `2×200 m³/h` Ex (N+1) + intertravamento + proibido boost em modo selado QBRN.
+- **Eletrólise H₂/O₂:** **APROVADA** externa (ISO 22734 / NFPA 2): `5,4 kg O₂/d` gera `0,68 kg H₂/d` (`6,08 L H₂O/d`, `35–37 kWh/d`); rack `12` cil `50 L @ 200 bar` (`8,78 kg`, `293 kWh` PCI) fora do bunker.
+- **Biogás (`1,29 m³/d`) e Gasogênio:** 2 colunas PVC DN150 `Fe₂O₃` (`0,18–18,28 g H₂S/d`), bolsa `4–5 m³`, selo hidráulico + corta-chama. Gasogênio (`18–22% CO` = `167× IDLH`) só ao ar livre em depressão a `≥ 15–20 m` a sotavento.
+- **LFP (`375 kWh` nominais):** `0,57–0,80 L/Ah` (`~40% H₂`), `20–200 mg/Wh HF` (`7,5–75 kg`); `1` módulo `10 kWh` já passa o LFL no abrigo de `28 m³` → NFPA 68 + 69 + 855 (`≥ 10–15 m` das construções/tomadas).
+- **Depuração CO₂ e salas (`reabrir_solver_b0 = false`):** híbrido 4 leitos zeólita 13X (`0,4–0,8 kW`) + backup cal sodada (`20,42 kg/d`; `30 d = 612 kg`); ocupa `51–59 m²` em `suporte` (`90–150 m²`, `60×30 = 150 m²`) e `50 m²` em `baterias` (`90–150 m²`, `60×30 = 150 m²`). **Bloco E concluído.**
+

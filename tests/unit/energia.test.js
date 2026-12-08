@@ -170,3 +170,112 @@ describe('armazenamento de energia (E4)', () => {
     );
   });
 });
+
+describe('gases e suporte de vida (E5)', () => {
+  const ler = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
+
+  it('ventilação OPzS usa os 300 kWh nominais da E4 na fórmula IEC 62485-2 (corrige E5a)', () => {
+    const gases = ler('plan/energia-gases.json');
+    const arm = ler('plan/energia-armazenamento.json');
+    const opzsE4 = arm.armazenamento_eletrico.banco_B_OPzS;
+    const iec = gases.h2_opzs_iec62485_2;
+
+    expect(iec.banco_nominal_kWh).toBe(opzsE4.nominal_kWh);
+    expect(iec.n_x_C10_cell_Ah).toBe((opzsE4.nominal_kWh * 1000) / iec.tensao_celula_V);
+    expect(iec.Q_float_0C_m3_h).toBeCloseTo(0.05 * iec.n_x_C10_cell_Ah * 5 * 1e-3, 2);
+    expect(iec.Q_boost_0C_m3_h).toBeCloseTo(0.05 * iec.n_x_C10_cell_Ah * 20 * 1e-3, 2);
+    expect(iec.Q_boost_aquagen_fg05_0C_m3_h).toBeCloseTo(iec.Q_boost_0C_m3_h * 0.5, 2);
+    expect(iec.Q_boost_25C_m3_h).toBeCloseTo(iec.Q_boost_0C_m3_h * 1.095, 1);
+    expect(iec.falha_carregador_C20.n_x_I_A_cell).toBeCloseTo(iec.n_x_C10_cell_Ah / 20, 1);
+  });
+
+  it('eletrólise externa mantém estequiometria H2/O2/H2O e faixa NREL', () => {
+    const gases = ler('plan/energia-gases.json');
+    const el = gases.h2_eletrolise;
+    const ac = el.acoplamento_o2_bunker_7p;
+
+    expect(el.status).toBe('APROVADO_EXTERNO');
+    expect(ac.H2_coproduzido_kg_dia).toBeCloseTo(ac.O2_alvo_kg_dia * (4.032 / 32.0), 2);
+    expect(ac.agua_deionizada_L_dia).toBeCloseTo(ac.O2_alvo_kg_dia * (36.03 / 32.0), 1);
+    const minKwh = ac.H2_coproduzido_kg_dia * el.consumo_especifico_kWh_kg_H2[0];
+    const maxKwh = ac.H2_coproduzido_kg_dia * el.consumo_especifico_kWh_kg_H2[1];
+    expect(ac.energia_eletrica_kWh_dia[0]).toBeGreaterThanOrEqual(minKwh);
+    expect(ac.energia_eletrica_kWh_dia[0]).toBeLessThanOrEqual(maxKwh);
+    expect(ac.energia_eletrica_kWh_dia[1]).toBeCloseTo(maxKwh, 0);
+  });
+
+  it('falha térmica LFP escala com os 375 kWh nominais e 1 módulo excede 25% LFL no abrigo', () => {
+    const gases = ler('plan/energia-gases.json');
+    const arm = ler('plan/energia-armazenamento.json');
+    const rec = ler('plan/energia-recursos.json');
+    const lfpE4 = arm.armazenamento_eletrico.banco_A_LFP;
+    const lfp = gases.lfp_falha_termica;
+
+    expect(gases.biogas.m3_dia).toBeCloseTo(rec.biogas ? 1.29 : 0, 2);
+    expect(lfp.cenarios_banco_A_375kWh.banco_375kWh.energia_kWh).toBe(lfpE4.nominal_kWh);
+    const ahBanco = (lfpE4.nominal_kWh * 1000) / lfp.tensao_nominal_celula_V;
+    expect(lfp.cenarios_banco_A_375kWh.banco_375kWh.gas_m3[0]).toBeCloseTo(
+      (ahBanco * lfp.gas_yield_L_Ah[0]) / 1000,
+      1,
+    );
+    expect(lfp.cenarios_banco_A_375kWh.banco_375kWh.gas_m3[1]).toBeCloseTo(
+      (ahBanco * lfp.gas_yield_L_Ah[1]) / 1000,
+      1,
+    );
+    expect(lfp.cenarios_banco_A_375kWh.banco_375kWh.HF_kg[0]).toBeCloseTo(
+      (lfpE4.nominal_kWh * lfp.HF_mg_Wh[0]) / 1000,
+      2,
+    );
+    expect(lfp.cenarios_banco_A_375kWh.banco_375kWh.HF_kg[1]).toBeCloseTo(
+      (lfpE4.nominal_kWh * lfp.HF_mg_Wh[1]) / 1000,
+      2,
+    );
+    expect(lfp.cenarios_banco_A_375kWh.modulo_10kWh.supera_25pct_LFL).toBe(true);
+    expect(lfp.mitigacao_nfpa.bunker_proibido).toBe(true);
+  });
+
+  it('depurador de CO2 e acréscimo de segurança cabem em suporte e baterias em todas as plantas', () => {
+    const gases = ler('plan/energia-gases.json');
+    const arm = ler('plan/energia-armazenamento.json');
+    const bunker = ler('plan/bunker.json');
+    const fixa45 = ler('plan/bunker-fixa/45x40.json').opcoes[0].salas;
+    const fixa55 = ler('plan/bunker-fixa/55x35.json').opcoes[0].salas;
+    const fixa60 = ler('plan/bunker-fixa/60x30.json').opcoes[0].salas;
+
+    const areaSala = (lista, id) => {
+      const s = lista.find((x) => x.id === id);
+      return s.w * s.d;
+    };
+
+    const bal = gases.balanco_salas_tecnicas;
+    const supNom = bunker.medidas.suporte[0] * bunker.medidas.suporte[1];
+    const sup45 = areaSala(fixa45, 'suporte');
+    const sup55 = areaSala(fixa55, 'suporte');
+    const sup60 = areaSala(fixa60, 'suporte');
+
+    expect(sup60).toBe(bal.sala_suporte.fixa_60x30_m2);
+    expect(bal.sala_suporte.total_recomendado_m2).toBeLessThanOrEqual(sup45);
+    expect(bal.sala_suporte.total_maximo_sem_eletrolise_m2).toBeLessThanOrEqual(sup45);
+    expect(bal.sala_suporte.total_maximo_sem_eletrolise_m2).toBeLessThanOrEqual(supNom);
+    expect(bal.sala_suporte.total_maximo_sem_eletrolise_m2).toBeLessThanOrEqual(sup55);
+    expect(bal.sala_suporte.total_maximo_sem_eletrolise_m2).toBeLessThanOrEqual(sup60);
+
+    const batNom = bunker.medidas.baterias[0] * bunker.medidas.baterias[1];
+    const bat45 = areaSala(fixa45, 'baterias');
+    const bat55 = areaSala(fixa55, 'baterias');
+    const bat60 = areaSala(fixa60, 'baterias');
+
+    expect(bat60).toBe(bal.sala_baterias.fixa_60x30_m2);
+    expect(bal.sala_baterias.ocupado_e4_m2).toBe(
+      arm.armazenamento_eletrico.veredito_sala_baterias_bunker.area_ocupada_m2,
+    );
+    expect(bal.sala_baterias.total_m2).toBe(
+      bal.sala_baterias.ocupado_e4_m2 + bal.sala_baterias.acrescimo_e5_m2.total,
+    );
+    expect(bal.sala_baterias.total_m2).toBeLessThanOrEqual(bat45);
+    expect(bal.sala_baterias.total_m2).toBeLessThanOrEqual(batNom);
+    expect(bal.sala_baterias.total_m2).toBeLessThanOrEqual(bat55);
+    expect(bal.sala_baterias.total_m2).toBeLessThanOrEqual(bat60);
+    expect(bal.reabrir_solver_b0_por_e5).toBe(false);
+  });
+});

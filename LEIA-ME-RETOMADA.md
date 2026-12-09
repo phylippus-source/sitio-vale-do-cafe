@@ -75,3 +75,6 @@ Fechamento completo em `plan/energia-gases.json` e `plan/E5-painel.md` (suíte u
 
 ## THREE fora do gancho ?debug (08/12/2026)
 Aplicada: `src/main.js` não expõe mais `THREE` em `__sitio` (e perdeu o import sem uso); `tests/harness.js` injeta `tests/three.min.js` só para a matemática do detector coplanar. `dist/index.html` 745.637 → 665.766 B (−79.871 B). Suíte completa: tudo OK exceto golden (visao-geral 0,769%, casa-fachada 0,607%, engenho 0,791%), com os mesmos números antes e depois da mudança (falha antiga, não causada por ela).
+
+## B1 dividida (09/12/2026)
+`plan/B1-partes.md`: B1a (dados 60×30, **feita**: `tools/gerar-bunker-3d.mjs` → `src/data/bunker-plan.js`, teste `tests/unit/bunker-plan.test.js`), B1b casca, B1c circulação, B1d ambientes, B1e 1ª pessoa e imagens. Cuidado: `plan/bunker.json` → `salas` é a planta ANTIGA 50×40; as salas válidas estão em `plan/bunker-opcoes.json` (opção `fixa-60x30`). Risco: depois da B1b o bunker novo fica fora do lugar sob a casa antiga até B5–B7 (decisão pendente do Mestre).

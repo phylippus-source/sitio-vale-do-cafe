@@ -1,9 +1,9 @@
 {
-  "meshes": 196,
-  "tris": 312626,
-  "drawCalls": 162,
-  "bytes": 654720,
-  "loadMs": 8075,
+  "meshes": 201,
+  "tris": 322442,
+  "drawCalls": 166,
+  "bytes": 667514,
+  "loadMs": 8461,
   "errors": 0,
   "warnings": 0
 }

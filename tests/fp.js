@@ -47,7 +47,22 @@ const { open, freeze } = require('./harness');
       room: document.getElementById('fp-hud')?.textContent || '',
     };
 
-    return { startGaleria, endGaleria, hitWall, suite };
+    /* testa entrada pelas portas reais nos 5 quartos privados (Etapa B2) */
+    const enterDoor = (sx, sz, yaw, steps = 20) => {
+      __sitio.fpGo('under');
+      __sitio.walker.x = sx;
+      __sitio.walker.z = sz;
+      return walkSteps(yaw, steps);
+    };
+    const doors = {
+      mestre: enterDoor(9.5, -29.0, -Math.PI / 2, 18),
+      pais: enterDoor(9.5, -1.5, -Math.PI / 2, 18),
+      sobrinha: enterDoor(9.0, -13.75, Math.PI / 2, 18),
+      convidado: enterDoor(9.0, -8.25, Math.PI / 2, 18),
+      irma: enterDoor(23.25, -6.5, 0, 18),
+    };
+
+    return { startGaleria, endGaleria, hitWall, suite, doors };
   });
 
   await browser.close();
@@ -67,10 +82,24 @@ const { open, freeze } = require('./harness');
   if (!report.suite.room.includes('Suíte cyberpunk'))
     bad.push('under2 sala incorreta: ' + report.suite.room);
 
+  const doorChecks = [
+    ['mestre', 'Suíte cyberpunk', (p) => p.x > 12.2],
+    ['pais', 'Suíte dos pais', (p) => p.x > 12.2],
+    ['sobrinha', 'Quarto da sobrinha', (p) => p.x < 6.4],
+    ['convidado', 'Quarto do convidado', (p) => p.x < 6.4],
+    ['irma', 'Quarto da irmã', (p) => p.z < -8.6],
+  ];
+  for (const [id, label, okPos] of doorChecks) {
+    const p = report.doors[id];
+    if (!okPos(p) || !p.room.includes(label)) {
+      bad.push(`porta ${id} bloqueada/incorreta: (${p.x},${p.z}) "${p.room}"`);
+    }
+  }
+
   console.log(
     bad.length
       ? 'FAIL ' + bad.join('; ')
-      : 'OK   primeira pessoa percorre galeria, cruza pórtico e respeita colisões no bunker 60×30',
+      : 'OK   primeira pessoa percorre galeria, cruza pórtico, entra nos 5 quartos privados e respeita colisões',
   );
   process.exit(bad.length ? 1 : 0);
 })();

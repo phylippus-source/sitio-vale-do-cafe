@@ -97,7 +97,7 @@ function addLabWestEquip(rect) {
   const bx = rect.x1 + 0.72;
   const topY = BASE_Y + 0.9;
   addLabBench(bx, -41.15, 4.6);
-  /* UHPLC-MS/MS: torre LC + espectrometro de massas + monitor */
+  /* UHPLC-MS/MS: torre UHPLC + espectrometro de massas + monitor */
   bunkerBatch.addBox(0.54, 0.18, 0.56, K.white, bx, topY, -42.1);
   bunkerBatch.addBox(0.5, 0.18, 0.52, PAL.light.tileGrey, bx, topY + 0.185, -42.1);
   bunkerBatch.addBox(0.54, 0.18, 0.56, K.white, bx, topY + 0.37, -42.1);

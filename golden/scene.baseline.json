@@ -8,16 +8,16 @@
  },
  "snapshots": {
   "inicial": {
-   "total": "9770c650d1424065",
+   "total": "522a6279375f6eff",
    "counts": {
     "nodes": 308,
     "meshes": 196,
-    "verts": 927582,
-    "tris": 309194
+    "verts": 937878,
+    "tris": 312626
    },
    "groups": {
-    "diorama/0/0": "89bb123f3a33297e m2 v360",
-    "diorama/0/1": "de0cd8268e34a7e8 m2 v3696",
+    "diorama/0/0": "55fb8d74245ecac1 m2 v5040",
+    "diorama/0/1": "ccdfa44f802ec081 m2 v9312",
     "diorama/0/2": "27bc39d805c6409d m1 v180",
     "diorama/0/3": "bb77eca8415c82a4 m0 v0",
     "diorama/0/4": "9acc2001bf24efe5 m0 v0",
@@ -32,7 +32,7 @@
     "diorama/0/13": "f47b612c0e32149a m0 v0",
     "diorama/0/14": "1ccc9e65233afcc5 m0 v0",
     "diorama/0/15": "a9da6abc6a9b4c9e m0 v0",
-    "diorama/0": "e88ccae04ba826bc m5 v4236",
+    "diorama/0": "338b7968439427ad m5 v14532",
     "diorama/1/0": "cd9ebd5c6f6fb1b1 m1 v6",
     "diorama/1/1": "48508141884d3921 m1 v6",
     "diorama/1/2": "190c7c2a5421f3ad m2 v365730",
@@ -172,13 +172,13 @@
     "diorama/1/136": "bdcd43071115a089 m0 v0",
     "diorama/1": "3129b0928603f21a m190 v923340",
     "diorama/2": "77654d0fedabed37 m1 v6",
-    "diorama": "b3528c65de50ec90 m196 v927582"
+    "diorama": "cc6fc5ee071e08f2 m196 v937878"
    },
    "meshes": {
-    "diorama/0/0/0": "a811d727e76e26b2 v180 [-6,26|-10.2,-7|-45,17]",
-    "diorama/0/0": "48411318d8daf207 v180 [-6,26|-10.2,-7|-45,17]",
-    "diorama/0/1/0": "34fcf23db54b60a7 v1848 [2.5,21.5|-10,-0.2|-44,3.5]",
-    "diorama/0/1": "7562173882bc94b0 v1848 [2.5,21.5|-10,-0.2|-44,3.5]",
+    "diorama/0/0/0": "e2ace4a72b0472aa v2520 [-6,26|-10.2,-7|-45,17]",
+    "diorama/0/0": "9fb036223c6bd386 v2520 [-6,26|-10.2,-7|-45,17]",
+    "diorama/0/1/0": "aaa2458dc0c5263b v4656 [-5,25|-10,-0.2|-44,16]",
+    "diorama/0/1": "99d5102222bfeb9e v4656 [-5,25|-10,-0.2|-44,16]",
     "diorama/0/2": "fb9d276779cca8ce v180 [7.2,17.2|-7.4,-7.1|-43.8,3.3]",
     "diorama/1/0": "eb59d5a9ae6814b0 v6 [-2.6,2.6|-0.4,0.4|0,0]",
     "diorama/1/1": "3a89969fc60f58f5 v6 [-2.6,2.6|-0.4,0.4|0,0]",
@@ -374,16 +374,16 @@
    }
   },
   "animado": {
-   "total": "ad194dd84f772976",
+   "total": "2d5b82908f315b44",
    "counts": {
     "nodes": 308,
     "meshes": 196,
-    "verts": 927582,
-    "tris": 309194
+    "verts": 937878,
+    "tris": 312626
    },
    "groups": {
-    "diorama/0/0": "89bb123f3a33297e m2 v360",
-    "diorama/0/1": "de0cd8268e34a7e8 m2 v3696",
+    "diorama/0/0": "55fb8d74245ecac1 m2 v5040",
+    "diorama/0/1": "ccdfa44f802ec081 m2 v9312",
     "diorama/0/2": "27bc39d805c6409d m1 v180",
     "diorama/0/3": "bb77eca8415c82a4 m0 v0",
     "diorama/0/4": "9acc2001bf24efe5 m0 v0",
@@ -398,7 +398,7 @@
     "diorama/0/13": "f47b612c0e32149a m0 v0",
     "diorama/0/14": "1ccc9e65233afcc5 m0 v0",
     "diorama/0/15": "a9da6abc6a9b4c9e m0 v0",
-    "diorama/0": "e88ccae04ba826bc m5 v4236",
+    "diorama/0": "338b7968439427ad m5 v14532",
     "diorama/1/0": "cd9ebd5c6f6fb1b1 m1 v6",
     "diorama/1/1": "48508141884d3921 m1 v6",
     "diorama/1/2": "190c7c2a5421f3ad m2 v365730",
@@ -538,13 +538,13 @@
     "diorama/1/136": "bdcd43071115a089 m0 v0",
     "diorama/1": "5c89ff066b377e7d m190 v923340",
     "diorama/2": "77654d0fedabed37 m1 v6",
-    "diorama": "d2a3df48cd8a423f m196 v927582"
+    "diorama": "5903cf3f1799d2be m196 v937878"
    },
    "meshes": {
-    "diorama/0/0/0": "a811d727e76e26b2 v180 [-6,26|-10.2,-7|-45,17]",
-    "diorama/0/0": "48411318d8daf207 v180 [-6,26|-10.2,-7|-45,17]",
-    "diorama/0/1/0": "34fcf23db54b60a7 v1848 [2.5,21.5|-10,-0.2|-44,3.5]",
-    "diorama/0/1": "7562173882bc94b0 v1848 [2.5,21.5|-10,-0.2|-44,3.5]",
+    "diorama/0/0/0": "e2ace4a72b0472aa v2520 [-6,26|-10.2,-7|-45,17]",
+    "diorama/0/0": "9fb036223c6bd386 v2520 [-6,26|-10.2,-7|-45,17]",
+    "diorama/0/1/0": "aaa2458dc0c5263b v4656 [-5,25|-10,-0.2|-44,16]",
+    "diorama/0/1": "99d5102222bfeb9e v4656 [-5,25|-10,-0.2|-44,16]",
     "diorama/0/2": "fb9d276779cca8ce v180 [7.2,17.2|-7.4,-7.1|-43.8,3.3]",
     "diorama/1/0": "eb59d5a9ae6814b0 v6 [-2.6,2.6|-0.4,0.4|0,0]",
     "diorama/1/1": "3a89969fc60f58f5 v6 [-2.6,2.6|-0.4,0.4|0,0]",

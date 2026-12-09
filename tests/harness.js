@@ -107,8 +107,10 @@ async function open({ width = 1200, height = 800, file = targetPath(), virtualCl
   await page.goto('http://local/?debug');
   // com relogio virtual o polling por rAF do Playwright nao rodaria; usa intervalo fixo
   await page.waitForFunction(() => window.__sitio, null, { timeout: 90000, polling: virtualClock ? 100 : 'raf' });
-  await page.evaluate(() => { // three e cena vem do bundle; detectores de teste os usam como globais
-    const d = window.__sitio; window.THREE = d.THREE; window.__scene = d.scene; window.__diorama = d.diorama; window.__hull = d.hull;
+  // o bundle de producao nao expoe o three (corte de codigo); os detectores usam o three.min.js dos testes, so para matematica
+  if (!(await page.evaluate(() => Boolean(window.__sitio.THREE)))) await page.addScriptTag({ content: THREE });
+  await page.evaluate(() => { // a cena vem do bundle; detectores de teste a usam como global
+    const d = window.__sitio; window.THREE = d.THREE || window.THREE; window.__scene = d.scene; window.__diorama = d.diorama; window.__hull = d.hull;
   });
   const loadMs = Date.now() - t0;
   await page.waitForTimeout(settle);

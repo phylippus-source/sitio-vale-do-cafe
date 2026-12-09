@@ -72,3 +72,6 @@ Fechamento completo em `plan/energia-gases.json` e `plan/E5-painel.md` (suíte u
 - **LFP (`375 kWh` nominais):** `0,57–0,80 L/Ah` (`~40% H₂`), `20–200 mg/Wh HF` (`7,5–75 kg`); `1` módulo `10 kWh` já passa o LFL no abrigo de `28 m³` → NFPA 68 + 69 + 855 (`≥ 10–15 m` das construções/tomadas).
 - **Depuração CO₂ e salas (`reabrir_solver_b0 = false`):** híbrido 4 leitos zeólita 13X (`0,4–0,8 kW`) + backup cal sodada (`20,42 kg/d`; `30 d = 612 kg`); ocupa `51–59 m²` em `suporte` (`90–150 m²`, `60×30 = 150 m²`) e `50 m²` em `baterias` (`90–150 m²`, `60×30 = 150 m²`). **Bloco E concluído.**
 
+
+## THREE fora do gancho ?debug (08/12/2026)
+Aplicada: `src/main.js` não expõe mais `THREE` em `__sitio` (e perdeu o import sem uso); `tests/harness.js` injeta `tests/three.min.js` só para a matemática do detector coplanar. `dist/index.html` 745.637 → 665.766 B (−79.871 B). Suíte completa: tudo OK exceto golden (visao-geral 0,769%, casa-fachada 0,607%, engenho 0,791%), com os mesmos números antes e depois da mudança (falha antiga, não causada por ela).

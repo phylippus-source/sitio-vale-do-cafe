@@ -1,4 +1,3 @@
-import * as THREE from 'three';
 import { hullMat } from './core/materials.js';
 import { validateData } from './data/validate.js';
 import { $ } from './app/page.js';
@@ -41,10 +40,10 @@ frame();
 setTimeout(function () {
   focusOn('overview');
 }, 60);
-/* Ganchos de depuração/teste: só existem com ?debug na URL. */
+/* Ganchos de depuração/teste: só existem com ?debug na URL. Sem THREE aqui: expor o namespace inteiro
+   impediria o corte de código não usado do three.js (+81 KB no bundle). Os testes injetam o próprio three.min.js. */
 if (new URLSearchParams(window.location.search).has('debug')) {
   window.__sitio = {
-    THREE: THREE,
     scene: scene,
     diorama: diorama,
     hull: hullMat,

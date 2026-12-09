@@ -21,6 +21,9 @@ import { buildParentsSuite } from './rooms/pais.js';
 import { buildBedrooms } from './rooms/quartos.js';
 import { buildLivingAndCinema } from './rooms/convivencia.js';
 import { buildStorageRooms } from './rooms/armazenagem.js';
+import { buildTechnicalRooms } from './rooms/tecnicas.js';
+import { buildProductionRooms } from './rooms/producao.js';
+import { buildSolarLighting } from './rooms/luz-solar.js';
 
 /* Lotes vazios não viram malha (evita bounding sphere NaN). */
 function buildIfAny(batch, parent, opts) {
@@ -35,6 +38,9 @@ export function buildBunker() {
   buildBedrooms();
   buildLivingAndCinema();
   buildStorageRooms();
+  buildTechnicalRooms();
+  buildProductionRooms();
+  buildSolarLighting();
   buildIfAny(bunkerWallBatch, under);
   buildIfAny(bunkerBatch, under);
   buildIfAny(glowBatch, under, { unlit: true, outline: false });

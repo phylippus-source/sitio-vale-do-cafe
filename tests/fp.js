@@ -64,6 +64,14 @@ const { open, freeze } = require('./harness');
       despensa: enterDoor(19.5, 9.75, -Math.PI / 2, 18),
       adega: enterDoor(19.25, 5.0, 0, 18),
       enfermaria: enterDoor(4.2, -42.25, Math.PI / 2, 18),
+      baterias: enterDoor(9.0, -33.75, Math.PI / 2, 18),
+      suporte: enterDoor(9.0, -22.5, Math.PI / 2, 18),
+      hidroponia: enterDoor(9.0, -1.0, Math.PI / 2, 18),
+      oficina: enterDoor(9.5, -19.0, -Math.PI / 2, 18),
+      datacenter: enterDoor(-0.75, -18.2, Math.PI, 18),
+      agua: enterDoor(-0.25, 2.0, Math.PI, 18),
+      limpa: enterDoor(18.8, -19.0, -Math.PI / 2, 18),
+      labs: enterDoor(22.75, -24.8, 0, 18),
     };
 
     return { startGaleria, endGaleria, hitWall, suite, doors };
@@ -96,6 +104,14 @@ const { open, freeze } = require('./harness');
     ['despensa', 'Despensa', (p) => p.x > 21.6],
     ['adega', 'Adega', (p) => p.z < 2.8],
     ['enfermaria', 'Enfermaria', (p) => p.x < 1.9],
+    ['baterias', 'Baterias', (p) => p.x < 6.4],
+    ['suporte', 'Suporte', (p) => p.x < 6.4],
+    ['hidroponia', 'Hidroponia', (p) => p.x < 6.4],
+    ['oficina', 'Oficina', (p) => p.x > 12.2],
+    ['datacenter', 'Datacenter', (p) => p.z > -15.9],
+    ['agua', 'Água', (p) => p.z > 4.2],
+    ['limpa', 'Sala limpa', (p) => p.x > 21.1],
+    ['labs', 'Laboratórios', (p) => p.z < -27.2],
   ];
   for (const [id, label, okPos] of doorChecks) {
     const p = report.doors[id];
@@ -107,7 +123,7 @@ const { open, freeze } = require('./harness');
   console.log(
     bad.length
       ? 'FAIL ' + bad.join('; ')
-      : 'OK   primeira pessoa percorre galeria, cruza pórtico, entra em B2/B3 e respeita colisões',
+      : 'OK   primeira pessoa percorre galeria, cruza pórtico, entra em B2/B3/B4 e respeita colisões',
   );
   process.exit(bad.length ? 1 : 0);
 })();

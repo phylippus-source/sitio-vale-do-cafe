@@ -7,7 +7,16 @@ const { open, ROOT } = require('./harness');
   const { browser, page, errors, warnings, loadMs } = await open({ file });
   const st = await page.evaluate(() => __sitio.state());
   await browser.close();
-  console.log('SMOKE', JSON.stringify({ loadMs, warnings: warnings.length, animals: st.animals, fish: st.fish, calls: st.calls }));
+  console.log(
+    'SMOKE',
+    JSON.stringify({
+      loadMs,
+      warnings: warnings.length,
+      animals: st.animals,
+      fish: st.fish,
+      calls: st.calls,
+    }),
+  );
   const bad = [];
   if (errors.length) bad.push('erros: ' + errors[0]);
   if (!(st.animals > 0)) bad.push('sem animais');

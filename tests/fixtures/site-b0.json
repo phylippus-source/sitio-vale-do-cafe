@@ -24,54 +24,18 @@
   },
   "total_itens": 7990,
   "medidas": {
-    "casa": [
-      25,
-      25
-    ],
-    "engenho": [
-      20,
-      10
-    ],
-    "quadras": [
-      65,
-      55
-    ],
-    "nucleo": [
-      25,
-      30
-    ],
-    "estufa": [
-      20,
-      7.5
-    ],
-    "animais": [
-      15,
-      15
-    ],
-    "galpao": [
-      10,
-      15
-    ],
-    "puxadinho": [
-      20,
-      7
-    ],
-    "bambuzal": [
-      25,
-      25
-    ],
-    "silvicultura": [
-      25,
-      25
-    ],
-    "jazida": [
-      20,
-      25
-    ],
-    "pomar": [
-      25,
-      40
-    ]
+    "casa": [25, 25],
+    "engenho": [20, 10],
+    "quadras": [65, 55],
+    "nucleo": [25, 30],
+    "estufa": [20, 7.5],
+    "animais": [15, 15],
+    "galpao": [10, 15],
+    "puxadinho": [20, 7],
+    "bambuzal": [25, 25],
+    "silvicultura": [25, 25],
+    "jazida": [20, 25],
+    "pomar": [25, 40]
   },
   "areas_plano": {
     "casa": 625,
@@ -119,9 +83,7 @@
       "d": 10,
       "tipo": "predio",
       "fixo": true,
-      "encosta": [
-        "corrego"
-      ]
+      "encosta": ["corrego"]
     },
     {
       "id": "quadras",
@@ -187,9 +149,7 @@
       "d": 7,
       "tipo": "predio",
       "fixo": true,
-      "colado": [
-        "casa"
-      ]
+      "colado": ["casa"]
     },
     {
       "id": "galpao",
@@ -209,10 +169,7 @@
     }
   ],
   "quadras_internas": {
-    "cada": [
-      30,
-      25
-    ],
+    "cada": [30, 25],
     "vao": 5
   },
   "regras": {

@@ -1,10 +1,10 @@
 /* Cotas verticais (1 unidade = 1 metro). Origens e limites do terreno ficam abaixo. */
 
-export const FLOOR = -8.9;
+export const FLOOR = -10.2; /* laje de piso do bunker; piso acabado a −10 m (B1b) */
 
 export const BFL = FLOOR + 0.2;
 
-export const BWH = 3.6;
+export const BWH = 3.0; /* pé-direito do bunker: topo a −7 m */
 
 export const GF = 1.0;
 
@@ -20,15 +20,14 @@ export const LOT = { x1: -50, x2: 50, z1: -75, z2: 75 };
 /* Córrego que corta a gleba a leste. */
 export const STREAM = { x1: 43, x2: 48 };
 
-/* Bunker (cota externa) e interior útil (descontadas as paredes de 0,6 m). */
-export const BUNKER = { x1: -12, x2: 28, z1: -73, z2: -38, wall: 0.6 };
+/* Bunker 60 × 30 m (opção fixa-60x30, B1b): cota externa = pegada do plano; interior útil descontadas as paredes de 0,6 m
+   (as paredes ficam DENTRO da pegada, por causa da folga de 0,5 m da silvicultura no lote). x+ = oeste, z+ = norte. */
+export const BUNKER = { x1: -5, x2: 25, z1: -44, z2: 16, wall: 0.6 };
 export const BUNKER_INNER = {
-  x1: -11.4,
-  x2: 27.4,
-  z1: -72.4,
-  z2: -38.6,
-  corridorZ1: -55.8,
-  corridorZ2: -53.2,
+  x1: -4.4,
+  x2: 24.4,
+  z1: -43.4,
+  z2: 15.4,
 };
 
 /* Origem das construções de superfície. */

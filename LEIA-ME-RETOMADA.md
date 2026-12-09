@@ -78,3 +78,6 @@ Aplicada: `src/main.js` não expõe mais `THREE` em `__sitio` (e perdeu o import
 
 ## B1 dividida (09/12/2026)
 `plan/B1-partes.md`: B1a (dados 60×30, **feita**: `tools/gerar-bunker-3d.mjs` → `src/data/bunker-plan.js`, teste `tests/unit/bunker-plan.test.js`), B1b casca, B1c circulação, B1d ambientes, B1e 1ª pessoa e imagens. Cuidado: `plan/bunker.json` → `salas` é a planta ANTIGA 50×40; as salas válidas estão em `plan/bunker-opcoes.json` (opção `fixa-60x30`). Risco: depois da B1b o bunker novo fica fora do lugar sob a casa antiga até B5–B7 (decisão pendente do Mestre).
+
+## B1b feita (09/12/2026)
+Casca do bunker 60×30 (`src/world/bunker/shell.js`: laje a −10,2, piso −10, topo −7, paredes 0,6 m dentro da pegada). `BUNKER` = pegada x −5..25, z −44..16. O **interior antigo foi removido** (construtores em `rooms/`, `fixtures.js`, divisórias, corredor, escada, placas): o bunker está vazio até a B1c/B1d; código antigo no git (commit b7a423e ou anterior). Rótulos `u`, pontos de 1ª pessoa e limites usam as salas novas; memorial do bunker (BOM) com áreas novas (texto completo na B8). Hash e métricas regravados; **golden não regravado** (espera revisão do Mestre: corte-100 3,5%, fp-bunker-corredor 58%, fp-suite 61%). Incoerência temporária aceita: bunker fora do lugar sob a casa antiga até B5–B7.

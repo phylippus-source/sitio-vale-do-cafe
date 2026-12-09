@@ -1,3 +1,5 @@
+import { BUNKER_PLAN } from './bunker-plan.js';
+
 /* Cômodos para a 1ª pessoa: [nome, x1, z1, x2, z2, nível] em coordenadas do mundo. */
 
 export const ROOMS = [
@@ -32,22 +34,9 @@ export const ROOMS = [
   ['Bambuzal', -44, -72, -16, -46, 's'],
   ['Silvicultura', 17, -74, 43, -46, 's'],
   ['Estrada', -50, 25.5, 43, 30.5, 's'],
-  ['Suíte cyberpunk do Mestre', -11.4, -72.4, -4.4, -55.8, 'u'],
-  ['Suíte dos pais', -4.4, -72.4, 0.1, -55.8, 'u'],
-  ['Quarto da irmã', 0.1, -72.4, 3.9, -55.8, 'u'],
-  ['Quarto da sobrinha', 3.9, -72.4, 7.1, -55.8, 'u'],
-  ['Quarto do convidado', 7.1, -72.4, 10.1, -55.8, 'u'],
-  ['Datacenter', 10.1, -72.4, 16.1, -55.8, 'u'],
-  ['Laboratórios', 16.1, -72.4, 20, -55.8, 'u'],
-  ['Sala limpa', 20, -72.4, 23, -55.8, 'u'],
-  ['Suporte de vida e baterias', 23, -72.4, 27.4, -55.8, 'u'],
-  ['Corredor do bunker', -11.4, -55.8, 27.4, -53.2, 'u'],
-  ['Estar, jantar e cozinha', -11.4, -53.2, 2.2, -38.6, 'u'],
-  ['Despensa 90 dias', 2.2, -53.2, 5.8, -38.6, 'u'],
-  ['Cinema e jogos', 5.8, -53.2, 12.4, -38.6, 'u'],
-  ['Hidroponia', 12.4, -53.2, 20.4, -38.6, 'u'],
-  ['Oficina maker', 20.4, -53.2, 27.4, -38.6, 'u'],
   ['Sobrado', -12.4, -68, 14.4, -47, 'a'],
+  /* bunker: gerado de plan/bunker-opcoes.json (tools/gerar-bunker-3d.mjs) */
+  ...BUNKER_PLAN.salas.map((s) => [s.nome, s.x1, s.z1, s.x2, s.z2, 'u']),
 ];
 
 /** Retângulo de um cômodo pelo nome: { x1, z1, x2, z2 } em coordenadas do mundo. */

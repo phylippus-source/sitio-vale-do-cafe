@@ -186,11 +186,6 @@
         "kind": "function"
       },
       {
-        "old": "pb",
-        "new": "addBunkerBathroom",
-        "kind": "function"
-      },
-      {
         "old": "pbath",
         "new": "addUpperBathroom"
       },
@@ -203,20 +198,8 @@
         "new": "addPantryItem"
       },
       {
-        "old": "bItem",
-        "new": "addBunkerPantryItem"
-      },
-      {
         "old": "bedU",
         "new": "addUpperBed"
-      },
-      {
-        "old": "bedK",
-        "new": "addBunkerDoubleBed"
-      },
-      {
-        "old": "bedS",
-        "new": "addBunkerSingleBed"
       }
     ],
     "c": [

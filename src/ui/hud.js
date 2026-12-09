@@ -1,9 +1,8 @@
 /* HUD da 1ª pessoa (nome do ambiente) e placas das portas. */
 import * as THREE from 'three';
-import { BFL, GF } from '../config/dimensions.js';
+import { GF } from '../config/dimensions.js';
 import { ROOMS } from '../data/rooms.js';
 import { $ } from '../app/page.js';
-import { under } from '../world/scene.js';
 import { barnG } from '../world/engenho.js';
 import { casaG, casaUp } from '../world/casa/base.js';
 import { walker } from '../app/state.js';
@@ -66,16 +65,3 @@ plaque(casaUp, 'CORREDOR DAS SUÍTES', 0, 3.2, 2.3, 0);
 plaque(casaUp, 'SALA ÍNTIMA', 0, 3.2, -1.2, 0);
 plaque(barnG, 'ENGENHO 1850', -6.0, 4.2, 4.4, Math.PI);
 plaque(barnG, 'OFICINA', 3.0, 4.2, 4.4, Math.PI);
-plaque(under, 'SUÍTE DO MESTRE', -8.2, BFL + 2.9, -55.6, 0);
-plaque(under, 'PAIS', -2.3, BFL + 2.9, -55.6, 0);
-plaque(under, 'IRMÃ', 2.0, BFL + 2.9, -55.6, 0);
-plaque(under, 'SOBRINHA', 5.5, BFL + 2.9, -55.6, 0);
-plaque(under, 'CONVIDADO', 8.6, BFL + 2.9, -55.6, 0);
-plaque(under, 'DATACENTER', 13.1, BFL + 2.9, -55.6, 0);
-plaque(under, 'LABORATÓRIOS', 18.05, BFL + 2.9, -55.6, 0);
-plaque(under, 'SALA LIMPA', 21.5, BFL + 2.9, -55.6, 0);
-plaque(under, 'SUPORTE DE VIDA', 25.2, BFL + 2.9, -55.6, 0);
-plaque(under, 'DESPENSA', 4.0, BFL + 2.9, -53.0, Math.PI);
-plaque(under, 'CINEMA E JOGOS', 9.1, BFL + 2.9, -53.0, Math.PI);
-plaque(under, 'HIDROPONIA', 16.4, BFL + 2.9, -53.0, Math.PI);
-plaque(under, 'OFICINA MAKER', 23.9, BFL + 2.9, -53.0, Math.PI);

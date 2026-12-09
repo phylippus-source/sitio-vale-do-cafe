@@ -55,8 +55,20 @@ const failed = results.filter((r) => !r.ok).map((r) => r.name);
 const skipped = steps.map((s) => s[0]).filter((n) => !results.some((r) => r.name === n));
 
 console.log('\n=== resumo (' + (fast ? 'suite rapida' : 'suite completa') + ') ===');
-results.forEach((r) => console.log('  ' + r.name.padEnd(10) + secs(r.ms).padStart(9) + '  ' + (r.ok ? 'ok' : 'FALHOU')));
+results.forEach((r) =>
+  console.log('  ' + r.name.padEnd(10) + secs(r.ms).padStart(9) + '  ' + (r.ok ? 'ok' : 'FALHOU')),
+);
 if (skipped.length) console.log('  não rodaram: ' + skipped.join(', '));
-console.log('  ' + 'total'.padEnd(10) + secs(total).padStart(9) + '  meta ' + budget + ' s: ' + (total / 1000 <= budget ? 'dentro' : 'ACIMA'));
-console.log(failed.length ? 'FALHOU: ' + failed.join(', ') : skipped.length ? 'INCOMPLETO' : 'TUDO OK');
+console.log(
+  '  ' +
+    'total'.padEnd(10) +
+    secs(total).padStart(9) +
+    '  meta ' +
+    budget +
+    ' s: ' +
+    (total / 1000 <= budget ? 'dentro' : 'ACIMA'),
+);
+console.log(
+  failed.length ? 'FALHOU: ' + failed.join(', ') : skipped.length ? 'INCOMPLETO' : 'TUDO OK',
+);
 process.exit(failed.length || skipped.length ? 1 : 0);

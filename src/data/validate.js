@@ -61,17 +61,13 @@ function checkRooms(problems) {
   });
 }
 
-/* Os cômodos do bunker devem ladrilhar o interior útil, sem folga nem sobreposição. */
+/* Os cômodos do bunker devem ladrilhar a pegada (cota externa), sem folga nem sobreposição; as paredes ficam dentro dela. */
 function checkBunkerTiling(problems) {
-  const inner = (BUNKER_INNER.x2 - BUNKER_INNER.x1) * (BUNKER_INNER.z2 - BUNKER_INNER.z1);
+  const inner = (BUNKER.x2 - BUNKER.x1) * (BUNKER.z2 - BUNKER.z1);
   const total = bunkerRoomsTotal();
   if (Math.abs(total - inner) > 0.5)
     problems.push(
-      'cômodos do bunker somam ' +
-        total.toFixed(1) +
-        ' m², interior tem ' +
-        inner.toFixed(1) +
-        ' m²',
+      'cômodos do bunker somam ' + total.toFixed(1) + ' m², pegada tem ' + inner.toFixed(1) + ' m²',
     );
 }
 

@@ -13,12 +13,19 @@ const { open, skipDraws } = require('./harness');
     let n = 0;
     for (const b of document.querySelectorAll('#sector-grid .btn, .panel .btn, .actions .btn')) {
       if (b.closest('#fp-ui')) continue;
-      b.click(); n++; await wait(120);
+      b.click();
+      n++;
+      await wait(120);
     }
     for (const id of ['#s-xray', '#s-speed', '#s-sun']) {
       const el = document.querySelector(id);
       if (!el) continue;
-      for (const v of [0, 50, 100]) { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); n++; await wait(150); }
+      for (const v of [0, 50, 100]) {
+        el.value = v;
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        n++;
+        await wait(150);
+      }
     }
     return n;
   });
@@ -27,7 +34,11 @@ const { open, skipDraws } = require('./harness');
     const spots = [...document.querySelectorAll('#fp-ui .fp-chips .btn')];
     __sitio.enterFP();
     let n = 0;
-    for (const b of spots) { b.click(); n++; await wait(150); }
+    for (const b of spots) {
+      b.click();
+      n++;
+      await wait(150);
+    }
     __sitio.exitFP();
     return n;
   });

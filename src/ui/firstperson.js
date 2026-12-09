@@ -1,6 +1,6 @@
 /* 1ª pessoa (Orbwalk): colisão, escada, passos, joystick virtual, teclado e olhar livre. */
 import { clamp } from '../core/math.js';
-import { BFL, GF, UF } from '../config/dimensions.js';
+import { BFL, GF, UF, BUNKER_INNER } from '../config/dimensions.js';
 import { FPSPOT } from '../data/fpspots.js';
 import { $ } from '../app/page.js';
 import { camera, colliders } from '../world/scene.js';
@@ -41,7 +41,13 @@ function fpBlocked(x, z, lvl) {
   if (lvl === 's') {
     if (x < -49 || x > 42.4 || z < -73.5 || z > 73.5) return true;
   } else if (lvl === 'u') {
-    if (x < -11.0 || x > 27.0 || z < -72.0 || z > -39.0) return true;
+    if (
+      x < BUNKER_INNER.x1 + 0.4 ||
+      x > BUNKER_INNER.x2 - 0.4 ||
+      z < BUNKER_INNER.z1 + 0.4 ||
+      z > BUNKER_INNER.z2 - 0.4
+    )
+      return true;
   } else if (Math.abs(x - 1) > 13.3 || z + 58 < -10.3 || z + 58 > 12.6) return true;
   return false;
 }

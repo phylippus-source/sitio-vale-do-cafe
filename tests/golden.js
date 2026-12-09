@@ -24,7 +24,8 @@ const FP = [
 ];
 
 function diff(a, b) {
-  const A = PNG.sync.read(fs.readFileSync(a)); const B = PNG.sync.read(fs.readFileSync(b));
+  const A = PNG.sync.read(fs.readFileSync(a));
+  const B = PNG.sync.read(fs.readFileSync(b));
   if (A.width !== B.width || A.height !== B.height) return 100;
   const n = pixelmatch(A.data, B.data, null, A.width, A.height, { threshold: 0.12 });
   return (n / (A.width * A.height)) * 100;
@@ -32,7 +33,8 @@ function diff(a, b) {
 
 (async () => {
   const update = process.argv.includes('--update');
-  fs.mkdirSync(REF, { recursive: true }); fs.mkdirSync(OUT, { recursive: true });
+  fs.mkdirSync(REF, { recursive: true });
+  fs.mkdirSync(OUT, { recursive: true });
   const { browser, page, errors } = await open({ virtualClock: true, settle: 500 });
   await freeze(page, { frames: 40 });
   const shots = [];
@@ -47,18 +49,31 @@ function diff(a, b) {
   }
   await setView(page, { rotY: 0, rotX: 0.5, zoom: 1, f: [0, 0, 0], lift: 0, frames: 40 });
   for (const v of FP) {
-    await page.evaluate(({ spot, yaw }) => { __sitio.enterFP(); __sitio.fpGo(spot); __sitio.walker.yaw = yaw; }, v);
+    await page.evaluate(({ spot, yaw }) => {
+      __sitio.enterFP();
+      __sitio.fpGo(spot);
+      __sitio.walker.yaw = yaw;
+    }, v);
     await settle(page, 20);
     await shoot(v.name);
   }
   await browser.close();
-  if (update) { console.log('GOLDEN atualizado:', shots.join(', ')); process.exit(errors.length ? 1 : 0); }
-  let fail = errors.length > 0; if (errors.length) console.log('ERROS DE PAGINA', errors);
+  if (update) {
+    console.log('GOLDEN atualizado:', shots.join(', '));
+    process.exit(errors.length ? 1 : 0);
+  }
+  let fail = errors.length > 0;
+  if (errors.length) console.log('ERROS DE PAGINA', errors);
   for (const s of shots) {
     const ref = path.join(REF, s + '.png');
-    if (!fs.existsSync(ref)) { console.log('FALTA referencia', s); fail = true; continue; }
+    if (!fs.existsSync(ref)) {
+      console.log('FALTA referencia', s);
+      fail = true;
+      continue;
+    }
     const pct = diff(ref, path.join(OUT, s + '.png'));
-    const ok = pct <= TOLERANCE_PCT; if (!ok) fail = true;
+    const ok = pct <= TOLERANCE_PCT;
+    if (!ok) fail = true;
     console.log((ok ? 'OK   ' : 'FAIL ') + s + ' diff ' + pct.toFixed(3) + '%');
   }
   process.exit(fail ? 1 : 0);

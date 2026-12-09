@@ -73,12 +73,6 @@ describe('config/dimensions', () => {
     expect(insideLot(BUNKER.x2, BUNKER.z2)).toBe(true);
   });
 
-  it('o corredor do bunker fica entre as paredes do interior', () => {
-    expect(BUNKER_INNER.corridorZ1).toBeLessThan(BUNKER_INNER.corridorZ2);
-    expect(BUNKER_INNER.corridorZ1).toBeGreaterThan(BUNKER_INNER.z1);
-    expect(BUNKER_INNER.corridorZ2).toBeLessThan(BUNKER_INNER.z2);
-  });
-
   it('as origens da casa e do engenho ficam dentro da gleba', () => {
     expect(insideLot(CASA_ORIGIN.x, CASA_ORIGIN.z)).toBe(true);
     expect(insideLot(BARN_ORIGIN.x, BARN_ORIGIN.z)).toBe(true);

@@ -480,7 +480,7 @@ export const BOM = [
       ['Estrada de cascalho', '148 m de eixo × 5 m · 740 m²'],
       [
         'Bunker',
-        '1 nível de 40 × 35 m = 1.400 m². Mestre 116, pais 75, irmã 63, sobrinha 53, convidado 50, estar 199, despensa 53, cinema 96, hidroponia 117, oficina 102 m², datacenter 100, laboratórios 65, sala limpa 50, suporte 73 m²',
+        '1 nível de 60 × 30 m = 1.800 m². Mestre 90, pais 60, irmã 21, sobrinha 19, convidado 19, estar 206, despensa 50, cinema 90, hidroponia 108, oficina 90, adega 86, enfermaria 26, datacenter 94, laboratórios 79, sala limpa 56, suporte 144, baterias 144, água 119 m² (B1b: texto a reescrever na B8)',
       ],
       ['Fosso do subsolo', '24 × 31 m · 744 m² · 110 m'],
     ],

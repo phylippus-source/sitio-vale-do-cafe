@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { ROOMS } from '../../src/data/rooms.js';
 import { bunkerRoomAreas, bunkerRoomsTotal, AREA_LABELS } from '../../src/data/areas.js';
-import { BUNKER_INNER } from '../../src/config/dimensions.js';
+import { BUNKER } from '../../src/config/dimensions.js';
 
 const under = ROOMS.filter((r) => r[5] === 'u');
 const rectArea = ([, x1, z1, x2, z2]) => (x2 - x1) * (z2 - z1);
@@ -15,8 +15,8 @@ describe('data/areas', () => {
   });
 
   it('a área de um cômodo é largura × profundidade, com uma casa decimal', () => {
-    expect(bunkerRoomAreas()['Suíte cyberpunk do Mestre']).toBe(116.2);
-    expect(bunkerRoomAreas()['Despensa 90 dias']).toBe(52.6);
+    expect(bunkerRoomAreas()['Suíte cyberpunk do Mestre']).toBe(90);
+    expect(bunkerRoomAreas()['Despensa 90 dias']).toBe(50);
   });
 
   it('o total é a soma das áreas dos cômodos', () => {
@@ -29,8 +29,8 @@ describe('data/areas', () => {
     Object.keys(AREA_LABELS).forEach((room) => expect(areas[room], room).toBeGreaterThan(0));
   });
 
-  it('os cômodos do bunker ladrilham o interior útil, sem folga', () => {
-    const inner = (BUNKER_INNER.x2 - BUNKER_INNER.x1) * (BUNKER_INNER.z2 - BUNKER_INNER.z1);
+  it('os cômodos do bunker ladrilham a pegada (cota externa), sem folga', () => {
+    const inner = (BUNKER.x2 - BUNKER.x1) * (BUNKER.z2 - BUNKER.z1);
     expect(Math.abs(bunkerRoomsTotal() - inner)).toBeLessThan(0.5);
   });
 

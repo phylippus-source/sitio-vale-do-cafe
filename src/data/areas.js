@@ -29,8 +29,12 @@ export const AREA_LABELS = {
   'Cinema e jogos': 'cinema',
   Hidroponia: 'hidroponia',
   'Oficina maker': 'oficina',
+  'Adega e queijaria': 'adega',
+  Enfermaria: 'enfermaria',
   Datacenter: 'datacenter',
   Laboratórios: 'laboratórios',
   'Sala limpa': 'sala limpa',
-  'Suporte de vida e baterias': 'suporte',
+  'Suporte de vida': 'suporte',
+  Baterias: 'baterias',
+  Água: 'água',
 };

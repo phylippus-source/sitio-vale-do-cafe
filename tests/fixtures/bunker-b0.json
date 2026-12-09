@@ -1,6 +1,13 @@
 {
   "titulo": "Planta do bunker (cota −10 m)",
-  "mundo": { "x0": -12, "z0": -73, "piso": -10, "pe_direito": 3, "distancia_corrego": 5, "nota": "u vai para +x e v para +z; x = x0 + u, z = z0 + v. Tudo em metros." },
+  "mundo": {
+    "x0": -12,
+    "z0": -73,
+    "piso": -10,
+    "pe_direito": 3,
+    "distancia_corrego": 5,
+    "nota": "u vai para +x e v para +z; x = x0 + u, z = z0 + v. Tudo em metros."
+  },
   "pegada": { "w": 50, "d": 40 },
   "total_util": 1641.5,
   "areas": {
@@ -29,11 +36,28 @@
     "ramal": "Ramal de serviço (novo, a aprovar)"
   },
   "medidas": {
-    "mestre": [10, 9], "pais": [9, 5], "irma": [3.5, 5], "sobrinha": [3.5, 5], "convidado": [3.5, 5],
-    "estar": [15, 15], "cinema": [10, 10], "despensa": [5, 10], "adega": [5, 10], "enfermaria": [5, 5],
-    "hidroponia": [10, 10], "oficina": [10, 10], "datacenter": [10, 10], "labs": [5, 15], "limpa": [5, 10],
-    "suporte": [10, 10], "baterias": [10, 10], "agua": [10, 10],
-    "escada": [2, 2], "montacarga": [5, 5], "saida2": [5, 10], "galeria": [40, 5]
+    "mestre": [10, 9],
+    "pais": [9, 5],
+    "irma": [3.5, 5],
+    "sobrinha": [3.5, 5],
+    "convidado": [3.5, 5],
+    "estar": [15, 15],
+    "cinema": [10, 10],
+    "despensa": [5, 10],
+    "adega": [5, 10],
+    "enfermaria": [5, 5],
+    "hidroponia": [10, 10],
+    "oficina": [10, 10],
+    "datacenter": [10, 10],
+    "labs": [5, 15],
+    "limpa": [5, 10],
+    "suporte": [10, 10],
+    "baterias": [10, 10],
+    "agua": [10, 10],
+    "escada": [2, 2],
+    "montacarga": [5, 5],
+    "saida2": [5, 10],
+    "galeria": [40, 5]
   },
   "extras": { "ramal": [5, 13] },
   "circulacao": ["galeria", "montacarga", "escada", "saida2", "ramal"],
@@ -49,14 +73,26 @@
     "lado_min": { "ambiente": 3, "circulacao": 4, "por_id": { "escada": 2 } },
     "giro": true,
     "ramal": { "opcional": true, "lado_curto": [2.5, 5], "lado_longo": [5, 15] },
-    "pegada_max": { "w": 50, "d": 40, "nota": "limites do lote atual: córrego (x ≤ 38) e jazida (z ≤ −33)" }
+    "pegada_max": {
+      "w": 50,
+      "d": 40,
+      "nota": "limites do lote atual: córrego (x ≤ 38) e jazida (z ≤ −33)"
+    }
   },
   "acesso_por": {
-    "mestre": ["estar"], "pais": ["estar"], "irma": ["estar"], "sobrinha": ["estar"], "convidado": ["estar"],
-    "enfermaria": ["estar"], "cinema": ["estar"],
-    "despensa": ["estar", "adega"], "adega": ["estar", "despensa"],
-    "hidroponia": ["estar", "despensa", "labs", "agua"], "agua": ["hidroponia", "suporte", "oficina", "baterias"],
-    "labs": ["oficina", "hidroponia", "limpa"], "limpa": ["labs", "oficina"],
+    "mestre": ["estar"],
+    "pais": ["estar"],
+    "irma": ["estar"],
+    "sobrinha": ["estar"],
+    "convidado": ["estar"],
+    "enfermaria": ["estar"],
+    "cinema": ["estar"],
+    "despensa": ["estar", "adega"],
+    "adega": ["estar", "despensa"],
+    "hidroponia": ["estar", "despensa", "labs", "agua"],
+    "agua": ["hidroponia", "suporte", "oficina", "baterias"],
+    "labs": ["oficina", "hidroponia", "limpa"],
+    "limpa": ["labs", "oficina"],
     "oficina": ["suporte", "labs", "baterias", "datacenter"],
     "suporte": ["oficina", "baterias", "agua", "datacenter"],
     "baterias": ["suporte", "oficina", "datacenter", "agua"],
@@ -78,7 +114,10 @@
     { "a": "oficina", "b": "montacarga", "peso": 1 },
     { "a": "cinema", "b": "estar", "peso": 1 }
   ],
-  "ruido": { "fontes": ["oficina", "datacenter", "suporte"], "sensiveis": ["mestre", "pais", "irma", "sobrinha", "convidado"] },
+  "ruido": {
+    "fontes": ["oficina", "datacenter", "suporte"],
+    "sensiveis": ["mestre", "pais", "irma", "sobrinha", "convidado"]
+  },
   "notas_regua": [
     "Afinidade: vale quando as bordas dos dois ambientes se tocam em 1 m ou mais; peso de 1 a 3.",
     "Ruído: distância entre a fonte e o quarto mais próximo; quanto maior, melhor.",
@@ -103,17 +142,65 @@
     { "id": "estar", "u": 5, "v": 20, "w": 15, "d": 15, "grupo": "convivência" },
     { "id": "cinema", "u": 20, "v": 20, "w": 10, "d": 10, "grupo": "convivência" },
     { "id": "enfermaria", "u": 0, "v": 10, "w": 5, "d": 5, "grupo": "convivência" },
-    { "id": "despensa", "u": 0, "v": 20, "w": 5, "d": 10, "grupo": "armazenagem", "acesso": ["montacarga"] },
-    { "id": "adega", "u": 0, "v": 30, "w": 5, "d": 10, "grupo": "armazenagem", "acesso": ["estar"] },
+    {
+      "id": "despensa",
+      "u": 0,
+      "v": 20,
+      "w": 5,
+      "d": 10,
+      "grupo": "armazenagem",
+      "acesso": ["montacarga"]
+    },
+    {
+      "id": "adega",
+      "u": 0,
+      "v": 30,
+      "w": 5,
+      "d": 10,
+      "grupo": "armazenagem",
+      "acesso": ["estar"]
+    },
 
-    { "id": "hidroponia", "u": 25, "v": 0, "w": 10, "d": 10, "grupo": "produção", "acesso": ["ramal"] },
-    { "id": "agua", "u": 15, "v": 0, "w": 10, "d": 10, "grupo": "técnica", "acesso": ["hidroponia"] },
+    {
+      "id": "hidroponia",
+      "u": 25,
+      "v": 0,
+      "w": 10,
+      "d": 10,
+      "grupo": "produção",
+      "acesso": ["ramal"]
+    },
+    {
+      "id": "agua",
+      "u": 15,
+      "v": 0,
+      "w": 10,
+      "d": 10,
+      "grupo": "técnica",
+      "acesso": ["hidroponia"]
+    },
     { "id": "oficina", "u": 30, "v": 20, "w": 10, "d": 10, "grupo": "produção" },
     { "id": "labs", "u": 40, "v": 0, "w": 5, "d": 15, "grupo": "produção" },
     { "id": "limpa", "u": 45, "v": 0, "w": 5, "d": 10, "grupo": "produção", "acesso": ["labs"] },
 
     { "id": "suporte", "u": 40, "v": 20, "w": 10, "d": 10, "grupo": "técnica" },
-    { "id": "baterias", "u": 40, "v": 30, "w": 10, "d": 10, "grupo": "técnica", "acesso": ["suporte"] },
-    { "id": "datacenter", "u": 30, "v": 30, "w": 10, "d": 10, "grupo": "técnica", "acesso": ["oficina", "baterias"] }
+    {
+      "id": "baterias",
+      "u": 40,
+      "v": 30,
+      "w": 10,
+      "d": 10,
+      "grupo": "técnica",
+      "acesso": ["suporte"]
+    },
+    {
+      "id": "datacenter",
+      "u": 30,
+      "v": 30,
+      "w": 10,
+      "d": 10,
+      "grupo": "técnica",
+      "acesso": ["oficina", "baterias"]
+    }
   ]
 }

@@ -14,13 +14,15 @@ import {
   ledBatchB,
   ledBatchC,
 } from './shell.js';
+import { buildCirculation } from './circulation.js';
 
-/* Até a B1d só a casca tem geometria; lotes vazios não viram malha (evita bounding sphere NaN). */
+/* Até a B1d só casca + circulação têm geometria; lotes vazios não viram malha (evita bounding sphere NaN). */
 function buildIfAny(batch, parent, opts) {
   return batch.pos.length > 0 ? batch.build(parent, opts) : null;
 }
 
 export function buildBunker() {
+  buildCirculation();
   buildIfAny(bunkerWallBatch, under);
   buildIfAny(bunkerBatch, under);
   buildIfAny(glowBatch, under, { unlit: true, outline: false });

@@ -20,14 +20,14 @@ export const LOT = { x1: -50, x2: 50, z1: -75, z2: 75 };
 /* Córrego que corta a gleba a leste. */
 export const STREAM = { x1: 43, x2: 48 };
 
-/* Bunker 60 × 30 m (opção fixa-60x30, B1b): cota externa = pegada do plano; interior útil descontadas as paredes de 0,6 m
-   (as paredes ficam DENTRO da pegada, por causa da folga de 0,5 m da silvicultura no lote). x+ = oeste, z+ = norte. */
-export const BUNKER = { x1: -5, x2: 25, z1: -44, z2: 16, wall: 0.6 };
+/* Bunker 60 × 30 m internos (opção fixa-60x30 + casca Opção 4 de 1,0 m crescendo para fora, B1c):
+   BUNKER_INNER = 30 × 60 m = 1.800 m² livres; BUNKER = cota externa 32 × 62 m = 1.984 m². x+ = oeste, z+ = norte. */
+export const BUNKER = { x1: -6, x2: 26, z1: -45, z2: 17, wall: 1.0 };
 export const BUNKER_INNER = {
-  x1: -4.4,
-  x2: 24.4,
-  z1: -43.4,
-  z2: 15.4,
+  x1: -5,
+  x2: 25,
+  z1: -44,
+  z2: 16,
 };
 
 /* Origem das construções de superfície. */

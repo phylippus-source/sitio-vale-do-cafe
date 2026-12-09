@@ -56,14 +56,17 @@ function checkRooms(problems) {
   ROOMS.forEach(([name, x1, z1, x2, z2, lvl]) => {
     if (!(x1 < x2 && z1 < z2)) problems.push('cômodo ' + name + ': área vazia ou invertida');
     if (!LEVELS.includes(lvl)) problems.push('cômodo ' + name + ': nível inválido ' + lvl);
-    if (lvl === 'u' && (x1 < BUNKER.x1 || x2 > BUNKER.x2 || z1 < BUNKER.z1 || z2 > BUNKER.z2))
+    if (
+      lvl === 'u' &&
+      (x1 < BUNKER_INNER.x1 || x2 > BUNKER_INNER.x2 || z1 < BUNKER_INNER.z1 || z2 > BUNKER_INNER.z2)
+    )
       problems.push('cômodo ' + name + ' fora do bunker');
   });
 }
 
-/* Os cômodos do bunker devem ladrilhar a pegada (cota externa), sem folga nem sobreposição; as paredes ficam dentro dela. */
+/* Os cômodos do bunker devem ladrilhar o interior livre (BUNKER_INNER = 30 × 60 m), sem folga nem sobreposição. */
 function checkBunkerTiling(problems) {
-  const inner = (BUNKER.x2 - BUNKER.x1) * (BUNKER.z2 - BUNKER.z1);
+  const inner = (BUNKER_INNER.x2 - BUNKER_INNER.x1) * (BUNKER_INNER.z2 - BUNKER_INNER.z1);
   const total = bunkerRoomsTotal();
   if (Math.abs(total - inner) > 0.5)
     problems.push(

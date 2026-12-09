@@ -6,7 +6,7 @@ import { K, PAL } from '../../config/palette.js';
 import { surface, addCollider } from '../scene.js';
 import { wall } from '../casa/base.js';
 
-/* ================= BUNKER · UM NÍVEL · 60 × 30 m = 1.800 m² · piso a −10 m · topo a −7 m (B1b) · fora do lugar sob a casa antiga até B5–B7 ================= */
+/* ================= BUNKER · UM NÍVEL · 60 × 30 m INTERNOS (62 × 32 m externos, casca Opção 4 de 1,0 m) · piso −10 m · topo −7 m ================= */
 export let bunkCapMesh = null;
 export const capMat = toonMat.clone();
 export const FL = BFL;
@@ -27,7 +27,7 @@ export const WALLC = 0xc4cad0,
   NEON = 0xff2bd6,
   CY = PAL.neon.cyan,
   GRN = PAL.neon.mint;
-/* limites: pegada = cota externa; paredes de 0,6 m ficam dentro dela */
+/* limites: cota externa = 62 × 32 m (paredes de 1,0 m crescem para fora dos 60 × 30 m internos) */
 export const CX = (BUNKER.x1 + BUNKER.x2) / 2,
   CZ = (BUNKER.z1 + BUNKER.z2) / 2,
   BW = BUNKER.x2 - BUNKER.x1,
@@ -65,7 +65,7 @@ export function doorGap(c, w) {
   return [c - w / 2, c + w / 2, 0, 2.5];
 }
 
-/* ---------- casca (B1b): laje de piso, paredes externas, cobertura ---------- */
+/* ---------- casca (B1b + Opção 4 em B1c): laje de piso, paredes externas 1,0 m para fora, cobertura 1,0 m ---------- */
 const WT = BUNKER.wall;
 bunkerWallBatch.addBox(BW, 0.2, BD, 0xb8c0c7, CX, FLOOR, CZ);
 bunkerWallBatch.addBox(WT, WB, BD, WALLC, BUNKER.x1 + WT / 2, FL, CZ);
@@ -76,10 +76,11 @@ addCollider(BUNKER.x1 - 0.2, BUNKER.z1 - 0.2, BUNKER.x1 + WT, BUNKER.z2 + 0.2, '
 addCollider(BUNKER.x2 - WT, BUNKER.z1 - 0.2, BUNKER.x2 + 0.2, BUNKER.z2 + 0.2, 'u');
 addCollider(BUNKER.x1 - 0.2, BUNKER.z1 - 0.2, BUNKER.x2 + 0.2, BUNKER.z1 + WT, 'u');
 addCollider(BUNKER.x1 - 0.2, BUNKER.z2 - WT, BUNKER.x2 + 0.2, BUNKER.z2 + 0.2, 'u');
-/* cobertura (laje + terra + grama): vira vidro com a abertura do corte */
+/* cobertura (laje + pacote interno 1,0 m + terra + grama): vira vidro com a abertura do corte */
 const SLAB_Y = FL + WB;
-const SLAB_TOP = SLAB_Y + 0.8;
-capBatch.addBox(BW, 0.8, BD, 0xaab2b9, CX, SLAB_Y, CZ);
+const SLAB_TH = 1.0;
+const SLAB_TOP = SLAB_Y + SLAB_TH;
+capBatch.addBox(BW, SLAB_TH, BD, 0xaab2b9, CX, SLAB_Y, CZ);
 [
   [-10, -2.4, 0x946037],
   [-2.4, -0.4, 0x6e4527],

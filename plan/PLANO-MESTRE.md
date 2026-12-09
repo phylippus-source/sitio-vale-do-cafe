@@ -31,20 +31,20 @@ Em 23/11/2026 as etapas T1, A1, A2 e B0 estão concluídas: o Mestre escolheu o 
 - A1 — Renomeação em inglês (último commit: 5c7f8b5)
 - A2 — Divisão do mundo em módulos (Marco 1) (último commit: d70644f)
 - B0 — Pranchas de projeto, com aprovação do Mestre (concluída em 23/11; atualizada em 08/12 B0-6f: lote `S1 + J1 + C2` = `7.990 m²` a `5 m` do córrego, bunker `fixa-60x30 (E1)` = `1.800 m²` girado 90° em `x −5, z −44` e dossiê pré-obra `plan/pre-obra-normas-geotecnia.md`)
-- B1 — Bunker: casca, cotas e circulação
-- B2 — Bunker: ala privada
-- B3 — Bunker: convivência e armazenagem
-- B4 — Bunker: técnico, produção e luz solar
-- B5 — Casa Grande e sobrado
-- B6 — Lotes de produção
-- B7 — Zona de animais e infraestrutura
-- B8 — Textos, BOM e publicação da v14 (Marco 2)
-- C0 — Paleta enxuta: unificar cores próximas e mover as 296 cores soltas para a paleta (com aprovação do Mestre)
-- C1 — Sistemas
-- C2 — Interface
-- C3 — Robustez
-- D1 — Qualidade final
-- D2 — Entrega da versão final v15 (Marco 3)
+- B1 — Bunker: casca, cotas e circulação (`B1a–B1c` feitas; `B1d` e `B1e` → **Agente único · Neon `medium`** ou Hydrogen `high`)
+- B2 — Bunker: ala privada (**Swarm** `share`: Neon `medium` orch + Hydrogen `medium` slaves; ou **Solo · Neon `medium`**)
+- B3 — Bunker: convivência e armazenagem (**Solo · Hydrogen `high`** ou Neon `medium`; revisão BOM no **Sonnet 5.5 Free**)
+- B4 — Bunker: técnico, produção e luz solar (**Swarm**: Neon `high` orch + 3× Hydrogen `high` slaves)
+- B5 — Casa Grande e sobrado (**Solo · Neon `medium`** ou Hydrogen `high`)
+- B6 — Lotes de produção (**Swarm**: Neon `medium` orch + 3× Hydrogen `high` slaves)
+- B7 — Zona de animais e infraestrutura (**Solo · Neon `high`** — cascata por gravidade)
+- B8 — Textos, BOM e publicação da v14 (Marco 2) (**Swarm**: Neon `medium` orch + Hydrogen `medium` slaves + **Sonnet 5.5 Free** p/ texto pt-BR)
+- C0 — Paleta enxuta: unificar cores próximas e mover as cores soltas para a paleta (**Swarm**: Neon `medium` orch + 3–4× Hydrogen `medium` slaves + Neon `low` distância)
+- C1 — Sistemas (**Swarm**: Neon `high` orch + 3× Neon `medium` slaves)
+- C2 — Interface (**Solo · Hydrogen `high`** ou Neon `medium` / **Sonnet 5.5 Free** p/ `dom.js`)
+- C3 — Robustez (**Solo · Hydrogen `high`** ou Neon `medium`)
+- D1 — Qualidade final (**Solo · Neon `high`** + subagente `browser` `flash`)
+- D2 — Entrega da versão final v15 (Marco 3) (**Solo · Hydrogen `medium`** ou Neon `low` + **Sonnet 5.5 Free** p/ notas)
 
 Bloco E (energia, entre a B0 e a B1; seção 5): E1 feita em 14/11 (cargas e planilha; commits 565bf2b, 9d9123e e bc3eda2). E2 recursos (`plan/energia-recursos.json`) feita em 23/11, E3 geração (`plan/E3-painel.md`, rebanho aprovado + NASA POWER diária 2005–2024) feita em 24/11, E4 armazenamento (`plan/energia-armazenamento.json`, `plan/E4-painel.md`; sala 10×10 mantida sem reabrir B0) concluída em 24/11 e E5 gases/depuração (`plan/energia-gases.json`, `plan/E5-painel.md`; OPzS IEC 62485-2, eletrólise H₂/O₂ externa, biogás/gasogênio, falha LFP e depurador CO₂) concluída em 08/12 (Bloco E fechado); pesquisa base em `plan/armazenamento-pesquisa.json` e `plan/referencias/`. Em outra janela, abrir primeiro o LEIA-ME-RETOMADA.md do repositório.
 
@@ -107,35 +107,37 @@ Cada linha é uma etapa. Esforço: P pequeno, M médio, G grande. Toda etapa ter
 
 O visual muda neste bloco. Cada etapa regrava imagens e hash depois da revisão. As medidas completas estão na seção 6.
 
-| Etapa | Faz | Testes ao fim | Aceite |
-|---|---|---|---|
-| B0 (P) | Duas pranchas desenhadas com todas as medidas: planta do bunker (−10 m) e implantação do lote. Um script confere a soma das áreas e as sobreposições. | Script de layout sobre os dados das pranchas. | O Mestre aprova as duas pranchas. Nenhum código de produção muda. |
-| B1 (G) | Bunker: piso −10 m, pé-direito 3 m, topo −7 m; pegada 60×30 (opção `fixa-60x30`, x −5..25, z −44..16, 23 salas em `src/data/bunker-plan.js`); partes B1a–B1e em `plan/B1-partes.md`; escavação, laje e corte; galeria de 5 m; escadaria, monta-carga e saída 2. Todos os ambientes viram volumes com parede, porta e piso, sem mobília. | Rápida + layout; 1ª pessoa percorre a galeria; imagens do corte regravadas. | Ambientes ocupam a pegada (±0,5 m²); a escada chega à superfície; metas de desempenho mantidas. |
-| B2 (M) | Ala privada: suíte do Mestre 10×9, pais 9×5, três quartos de 3,5×5 com banheiro 3×2, cama de casal e guarda-roupa (convidado com beliche). | Rápida + layout; 1ª pessoa entra em cada quarto; uma imagem nova por tipo de quarto. | Áreas dos textos iguais à geometria. |
-| B3 (M) | Convivência e armazenagem: estar, jantar e cozinha 15×15 com fogão de indução; cinema 10×10; despensa 5×10 (estoque para 12); adega e queijaria 5×10; enfermaria 5×5. | Rápida + layout; imagens novas. | Despensa dimensionada para 12 pessoas por 90 dias. |
-| B4 (G) | Técnico e produção: suporte de vida, baterias e água (10×10 cada); hidroponia 10×10 em 3 níveis; datacenter; laboratórios 5×15; sala limpa 5×10; oficina. Tubos de luz com heliostat (estar, cozinha, quartos) e fibra nos corredores. | Rápida + layout (cada tubo liga a superfície a um cômodo); imagens novas. | 3 níveis de hidroponia visíveis; baterias em compartimento próprio. |
-| B5 (M) | Casa Grande e sobrado 25×20: térreo, sobrado, varanda 25×5 e colisões. | Rápida; 1ª pessoa no térreo e no sobrado; imagens. | Textos da casa iguais à geometria (resolve a divergência atual: texto 24×19, modelo 26×20). |
-| B6 (M) | Lotes de produção: quadras 4×(25×30); núcleo Sisteminha 25×30; estufa 7,5×20 com bancadas em níveis; pomar; bambuzal 25×25 (touceiras a 6 m); silvicultura 25×25 (eucalipto 3×2 m); jazida 20×25; engenho 20×10. | Rápida + layout + árvores (distância mínima por espécie); imagens. | Nenhuma sobreposição; margens entre lotes definidas na B0. |
-| B7 (G) | Zona de animais e infraestrutura: caprinos e suínos em 2 terraços de aterro (aprisco ripado 5×5, pocilga); biodigestor enterrado 10×5; tanques de peixe; galinheiro 5×5 sobre minhocário, com 4 piquetes de 10×10; galpão técnico 10×15 com laje-jardim; painéis nos telhados. | Rápida + layout + cotas (cada degrau da cascata fica abaixo do anterior); imagens. | Cascata por gravidade: o dejeto desce do aprisco ao biodigestor e ao tanque. |
-| B8 (M) | Textos, BOM e fechamento: números do BOM gerados dos dados; capítulos 10 a 12 (energia, água e telecom) reescritos para o novo projeto; setores, câmeras e rótulos; fontes e marca "estimativa". Publica a v14 no mesmo link. | Completa; metas de desempenho; validação cruzada texto × geometria. | Nenhum número digitado em texto; 0 erros de validação; v14 no ar (Marco 2). |
+| Etapa | Faz | Testes ao fim | Aceite | Modelo / Modalidade |
+|---|---|---|---|---|
+| B0 (P) | Duas pranchas desenhadas com todas as medidas: planta do bunker (−10 m) e implantação do lote. Um script confere a soma das áreas e as sobreposições. | Script de layout sobre os dados das pranchas. | O Mestre aprova as duas pranchas. Nenhum código de produção muda. | **Concluída** (B0-6f, 08/12) |
+| B1 (G) | Bunker: piso −10 m, pé-direito 3 m, topo −7 m; pegada 60×30 (opção `fixa-60x30`, x −5..25, z −44..16, 23 salas em `src/data/bunker-plan.js`); partes B1a–B1e em `plan/B1-partes.md`; escavação, laje e corte; galeria de 5 m; escadaria, monta-carga e saída 2. Todos os ambientes viram volumes com parede, porta e piso, sem mobília. | Rápida + layout; 1ª pessoa percorre a galeria; imagens do corte regravadas. | Ambientes ocupam a pegada (±0,5 m²); a escada chega à superfície; metas de desempenho mantidas. | `B1a–B1c` feitas · `B1d–B1e`: **Solo · Neon `medium`** *(ou Hydrogen `high`)* |
+| B2 (M) | Ala privada: suíte do Mestre 10×9, pais 9×5, três quartos de 3,5×5 com banheiro 3×2, cama de casal e guarda-roupa (convidado com beliche). | Rápida + layout; 1ª pessoa entra em cada quarto; uma imagem nova por tipo de quarto. | Áreas dos textos iguais à geometria. | **Swarm (`share`):** Neon `medium` orch + Hydrogen `medium` slaves *(ou Solo Neon `medium`)* |
+| B3 (M) | Convivência e armazenagem: estar, jantar e cozinha 15×15 com fogão de indução; cinema 10×10; despensa 5×10 (estoque para 12); adega e queijaria 5×10; enfermaria 5×5. | Rápida + layout; imagens novas. | Despensa dimensionada para 12 pessoas por 90 dias. | **Solo · Hydrogen `high`** *(ou Neon `medium`; BOM/texto no Sonnet 5.5 Free)* |
+| B4 (G) | Técnico e produção: suporte de vida, baterias e água (10×10 cada); hidroponia 10×10 em 3 níveis; datacenter; laboratórios 5×15; sala limpa 5×10; oficina. Tubos de luz com heliostat (estar, cozinha, quartos) e fibra nos corredores. | Rápida + layout (cada tubo liga a superfície a um cômodo); imagens novas. | 3 níveis de hidroponia visíveis; baterias em compartimento próprio. | **Swarm:** **Neon `high`** (orch) + **3× Hydrogen `high`** (slaves) |
+| B5 (M) | Casa Grande e sobrado 25×20: térreo, sobrado, varanda 25×5 e colisões. | Rápida; 1ª pessoa no térreo e no sobrado; imagens. | Textos da casa iguais à geometria (resolve a divergência atual: texto 24×19, modelo 26×20). | **Solo · Neon `medium`** *(ou Hydrogen `high`)* |
+| B6 (M) | Lotes de produção: quadras 4×(25×30); núcleo Sisteminha 25×30; estufa 7,5×20 com bancadas em níveis; pomar; bambuzal 25×25 (touceiras a 6 m); silvicultura 25×25 (eucalipto 3×2 m); jazida 20×25; engenho 20×10. | Rápida + layout + árvores (distância mínima por espécie); imagens. | Nenhuma sobreposição; margens entre lotes definidas na B0. | **Swarm:** **Neon `medium`** (orch) + **3× Hydrogen `high`** (slaves) |
+| B7 (G) | Zona de animais e infraestrutura: caprinos e suínos em 2 terraços de aterro (aprisco ripado 5×5, pocilga); biodigestor enterrado 10×5; tanques de peixe; galinheiro 5×5 sobre minhocário, com 4 piquetes de 10×10; galpão técnico 10×15 com laje-jardim; painéis nos telhados. | Rápida + layout + cotas (cada degrau da cascata fica abaixo do anterior); imagens. | Cascata por gravidade: o dejeto desce do aprisco ao biodigestor e ao tanque. | **Solo · Neon `high`** *(cálculo rígido de cotas/declive)* |
+| B8 (M) | Textos, BOM e fechamento: números do BOM gerados dos dados; capítulos 10 a 12 (energia, água e telecom) reescritos para o novo projeto; setores, câmeras e rótulos; fontes e marca "estimativa". Publica a v14 no mesmo link. | Completa; metas de desempenho; validação cruzada texto × geometria. | Nenhum número digitado em texto; 0 erros de validação; v14 no ar (Marco 2). | **Swarm:** **Neon `medium`** (orch) + **Hydrogen `medium`** (slaves) + **Sonnet 5.5 Free** (texto pt-BR) |
 
 ### Bloco C — sistemas, interface e robustez
 
 Exceto na C0 (cores unificadas, com imagens de referência regravadas só após aprovação), o visual volta a ficar congelado: hash e imagens idênticos ao fim de cada etapa.
 
-| Etapa | Faz | Testes ao fim | Aceite |
-|---|---|---|---|
-| C0 (G) | Paleta enxuta, em 4 passos: (1) inventário das 281 cores hoje espalhadas (116 na paleta, 170 soltas); (2) agrupar as parecidas por distância de cor e propor a lista reduzida, com amostras lado a lado, para o Mestre aprovar; (3) aplicar o mapa antigo → novo; (4) mover tudo para config/palette.js e trancar com regra de lint (sem cor 0x fora da paleta). Meta: bem menos cores, sem mudar o desenho. | Rápida em cada passo; completa no fim. Hash e imagens de referência mudam de propósito: regravo só depois do OK do Mestre, com antes e depois lado a lado. | Nenhuma cor 0x fora de config/palette.js; total de cores bem menor, no tamanho aprovado; nenhuma peça troca de cor de forma visível sem aprovação; 0 avisos de lint. |
-| C1 (G) | Sistemas: câmera, `computeCutaway`, 1ª pessoa, `frame()` dividido em passos curtos, animais, água, sol e qualidade gráfica; `subView` vira `viewState`. | Rápida depois de cada sistema; completa no fim, com interação e 1ª pessoa. | Nenhuma função acima de 80 linhas; hash e imagens idênticos; metas de desempenho mantidas. |
-| C2 (M) | Interface: sem `innerHTML` com dados, módulo `dom.js`, atributos aria e uso pelo teclado. | Rápida + varredura de `innerHTML`; interação só com teclado (Tab, Enter, Esc). | Zero `innerHTML` com dados; todo botão e slider alcançável pelo teclado. |
-| C3 (M) | Robustez: sem WebGL, `localStorage` com try/catch, perda de contexto e dados inválidos. | Fumaça com 4 falhas simuladas: sem WebGL, armazenamento bloqueado, contexto perdido, dado inválido. | Cada falha mostra mensagem em português; nunca tela em branco. |
+| Etapa | Faz | Testes ao fim | Aceite | Modelo / Modalidade |
+|---|---|---|---|---|
+| C0 (G) | Paleta enxuta, em 4 passos: (1) inventário das 281 cores hoje espalhadas (116 na paleta, 170 soltas); (2) agrupar as parecidas por distância de cor e propor a lista reduzida, com amostras lado a lado, para o Mestre aprovar; (3) aplicar o mapa antigo → novo; (4) mover tudo para config/palette.js e trancar com regra de lint (sem cor 0x fora da paleta). Meta: bem menos cores, sem mudar o desenho. | Rápida em cada passo; completa no fim. Hash e imagens de referência mudam de propósito: regravo só depois do OK do Mestre, com antes e depois lado a lado. | Nenhuma cor 0x fora de config/palette.js; total de cores bem menor, no tamanho aprovado; nenhuma peça troca de cor de forma visível sem aprovação; 0 avisos de lint. | **Swarm:** **Neon `medium`** (orch) + **3–4× Hydrogen `medium`** (slaves por pasta) + **Neon `low`** (distância perceptual) |
+| C1 (G) | Sistemas: câmera, `computeCutaway`, 1ª pessoa, `frame()` dividido em passos curtos, animais, água, sol e qualidade gráfica; `subView` vira `viewState`. | Rápida depois de cada sistema; completa no fim, com interação e 1ª pessoa. | Nenhuma função acima de 80 linhas; hash e imagens idênticos; metas de desempenho mantidas. | **Swarm:** **Neon `high`** (orch) + **3× Neon `medium`** (slaves p/ manter hash idêntico) |
+| C2 (M) | Interface: sem `innerHTML` com dados, módulo `dom.js`, atributos aria e uso pelo teclado. | Rápida + varredura de `innerHTML`; interação só com teclado (Tab, Enter, Esc). | Zero `innerHTML` com dados; todo botão e slider alcançável pelo teclado. | **Solo · Hydrogen `high`** *(ou Neon `medium`; `dom.js` pode ir no Sonnet 5.5 Free)* |
+| C3 (M) | Robustez: sem WebGL, `localStorage` com try/catch, perda de contexto e dados inválidos. | Fumaça com 4 falhas simuladas: sem WebGL, armazenamento bloqueado, contexto perdido, dado inválido. | Cada falha mostra mensagem em português; nunca tela em branco. | **Solo · Hydrogen `high`** *(ou Neon `medium`)* |
 
 ### Bloco D — qualidade final e entrega
 
-| Etapa | Faz | Testes ao fim | Aceite |
-|---|---|---|---|
-| D1 (M) | Qualidade final: perfil no Moto G52 emulado (≈ 412×915, CPU 4× mais lenta); metas de desempenho calibradas; comparativo antes e depois; README atualizado. | Completa + perfil no celular emulado. | Metas calibradas cumpridas; README com os números finais. |
-| D2 (M) | Entrega: build final; publica a v15 no mesmo link; confere o conteúdo publicado; notas da versão; memória; backup final. | Completa no build final; o HTML publicado é lido de volta e comparado com o build. | v15 no ar e idêntica ao build; backup enviado ao Mestre (Marco 3). |
+| Etapa | Faz | Testes ao fim | Aceite | Modelo / Modalidade |
+|---|---|---|---|---|
+| D1 (M) | Qualidade final: perfil no Moto G52 emulado (≈ 412×915, CPU 4× mais lenta); metas de desempenho calibradas; comparativo antes e depois; README atualizado. | Completa + perfil no celular emulado. | Metas calibradas cumpridas; README com os números finais. | **Solo · Neon `high`** + subagente **`browser` (`flash`)** |
+| D2 (M) | Entrega: build final; publica a v15 no mesmo link; confere o conteúdo publicado; notas da versão; memória; backup final. | Completa no build final; o HTML publicado é lido de volta e comparado com o build. | v15 no ar e idêntica ao build; backup enviado ao Mestre (Marco 3). | **Solo · Hydrogen `medium`** *(ou Neon `low`)* + **Sonnet 5.5 Free** (notas) |
+
+> **Regra de roteamento de modelos (09/12/2026):** Conta Anthropic **Free** dá acesso a **Sonnet 5.5** e Haiku 5.5 (sem Opus/Claude Code) sob janela móvel de 5 h — usar Sonnet 5.5 apenas para revisão de texto/BOM/Docs/scripts isolados. No repositório: evitar `Hydrogen low` em lógica espacial/código; usar **Agente único** em tarefas acopladas (`B1d`, `B1e`, `B5`, `B7`, `D1`) e **`/swarm`** com **Neon** de orchestrator + **Hydrogen** de slaves em tarefas paralelizáveis (`B4`, `B6`, `B8`, `C0`, `C1`).
 
 ### Bloco E — Energia (nova, pedida em 14/11; fica depois da B0 e antes da B1)
 

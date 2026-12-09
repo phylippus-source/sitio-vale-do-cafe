@@ -30,9 +30,9 @@ function addBatente(fixed, dxa, dxb, h) {
   const jamb = 0.06;
   const depth = PART_TH + 0.04;
   const w = dxb - dxa;
-  bunkerBatch.addBox(jamb, h, depth, K.steelD, dxa + jamb / 2, BASE_Y, fixed);
-  bunkerBatch.addBox(jamb, h, depth, K.steelD, dxb - jamb / 2, BASE_Y, fixed);
-  bunkerBatch.addBox(w, jamb, depth, K.steelD, (dxa + dxb) / 2, BASE_Y + h - jamb, fixed);
+  bunkerBatch.addBox(jamb, h - jamb, depth, K.steelD, dxa + jamb / 2 + 0.01, BASE_Y, fixed);
+  bunkerBatch.addBox(jamb, h - jamb, depth, K.steelD, dxb - jamb / 2 - 0.01, BASE_Y, fixed);
+  bunkerBatch.addBox(w, jamb, PART_TH + 0.05, K.steelD, (dxa + dxb) / 2, BASE_Y + h - jamb, fixed);
 }
 
 function addToilet(x, z) {
@@ -120,7 +120,7 @@ function addCloset({ x2, z2 }) {
   );
   addBunkerWallCollider('z', cx1, cz1, cz2, [[dza, dzb, 0, 2.28]], 0.2);
   bunkerBatch.addBox(2.2, 2.2, 0.55, PAL.dark.graphite, cx1 + 1.45, BASE_Y, cz2 - 0.35);
-  neonBatch.addBox(2.1, 0.04, 0.04, CY, cx1 + 1.45, BASE_Y + 2.15, cz2 - 0.63);
+  neonBatch.addBox(2.1, 0.04, 0.04, CY, cx1 + 1.45, BASE_Y + 2.08, cz2 - 0.66);
   bunkerBatch.addBox(0.55, 2.2, 1.6, PAL.dark.navyBlack, cx2 - 0.35, BASE_Y, cz1 + 0.9);
   neonBatch.addBox(0.04, 1.8, 0.04, NEON, cx2 - 0.64, BASE_Y + 0.2, cz1 + 0.9);
   const hangCols = [K.red, K.white, PAL.glass.windowDeep, K.yellow, PAL.neon.cyan];
@@ -175,15 +175,24 @@ function addCocoonBed({ x1, z1 }) {
   bunkerBatch.addCylinder(1.75, 0.28, PAL.dark.void, bx, BASE_Y, bz, 28);
   bunkerBatch.addCylinder(1.55, 0.26, PAL.light.ivory, bx, FL + 0.345, bz, 28);
   neonBatch.addCylinder(1.8, 0.03, NEON, bx, FL + 0.075, bz, 32);
-  bunkerBatch.addCylinder(0.45, 0.16, PAL.flora.violet, bx - 0.5, FL + 0.61, bz - 0.65, 10, 0.45);
-  bunkerBatch.addCylinder(0.45, 0.16, PAL.neon.cyan, bx + 0.25, FL + 0.61, bz - 0.72, 10, 0.45);
+  bunkerBatch.addCylinder(0.36, 0.16, PAL.flora.violet, bx - 0.52, FL + 0.61, bz - 0.65, 10, 0.36);
+  bunkerBatch.addCylinder(0.36, 0.16, PAL.neon.cyan, bx + 0.42, FL + 0.61, bz - 0.72, 10, 0.36);
   bunkerBatch.addCylinder(0.95, 0.06, PAL.dark.slate, bx, FL + 0.61, bz + 0.42, 20, 0.9);
   for (let th = -Math.PI / 2 - 1.05; th <= -Math.PI / 2 + 1.06; th += 0.3) {
     const sx = bx + 1.9 * Math.cos(th);
     const sz = bz + 1.9 * Math.sin(th);
     const ry = Math.atan2(-Math.cos(th), -Math.sin(th));
     bunkerBatch.addBox(0.42, 1.55, 0.1, DARK, sx, BASE_Y, sz, [0, ry, 0]);
-    neonBatch.addBox(0.04, 1.35, 0.04, NEON, sx, FL + 0.16, sz + 0.06, [0, ry, 0]);
+    neonBatch.addBox(
+      0.04,
+      1.35,
+      0.04,
+      NEON,
+      sx - 0.08 * Math.cos(th),
+      FL + 0.16,
+      sz - 0.08 * Math.sin(th),
+      [0, ry, 0],
+    );
   }
   for (let i = 0; i < 16; i++) {
     const a = (i / 16) * Math.PI * 2;

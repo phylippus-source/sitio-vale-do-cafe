@@ -58,9 +58,9 @@ function addBathroom(rect) {
   wall(bunkerWallBatch, 'x', zWall, xMin, xWall, gaps, FL + 0.065, WB - 0.11, BATH_TH, PW, null);
   addBunkerWallCollider('x', zWall, xMin, xWall, gaps, BATH_TH);
 
-  bunkerBatch.addBox(0.06, 2.2, BATH_TH + 0.04, K.woodD, doorLo + 0.03, FLOOR_TOP, zWall);
-  bunkerBatch.addBox(0.06, 2.2, BATH_TH + 0.04, K.woodD, doorHi - 0.03, FLOOR_TOP, zWall);
-  bunkerBatch.addBox(0.9, 0.06, BATH_TH + 0.04, K.woodD, (doorLo + doorHi) / 2, FL + 2.2, zWall);
+  bunkerBatch.addBox(0.06, 2.135, BATH_TH + 0.04, K.woodD, doorLo + 0.04, FLOOR_TOP, zWall);
+  bunkerBatch.addBox(0.06, 2.135, BATH_TH + 0.04, K.woodD, doorHi - 0.04, FLOOR_TOP, zWall);
+  bunkerBatch.addBox(0.9, 0.06, BATH_TH + 0.05, K.woodD, (doorLo + doorHi) / 2, FL + 2.2, zWall);
 
   const floorX1 = xMin + 0.05;
   const floorX2 = xWall - 0.14;
@@ -138,8 +138,8 @@ function addReadingCorner(rect) {
   const az = rz + 0.2;
   bunkerBatch.addBox(0.86, 0.38, 0.82, PAL.fabric.burgundy, ax, OVER_RUG, az);
   bunkerBatch.addBox(0.2, 0.58, 0.82, PAL.fabric.burgundy, ax - 0.34, OVER_RUG + 0.38, az);
-  bunkerBatch.addBox(0.86, 0.24, 0.14, PAL.fabric.burgundy, ax, OVER_RUG + 0.38, az - 0.34);
-  bunkerBatch.addBox(0.86, 0.24, 0.14, PAL.fabric.burgundy, ax, OVER_RUG + 0.38, az + 0.34);
+  bunkerBatch.addBox(0.62, 0.24, 0.14, PAL.fabric.burgundy, ax + 0.12, OVER_RUG + 0.38, az - 0.34);
+  bunkerBatch.addBox(0.62, 0.24, 0.14, PAL.fabric.burgundy, ax + 0.12, OVER_RUG + 0.38, az + 0.34);
 
   const tx = rx + 0.58;
   const tz = rz + 0.28;

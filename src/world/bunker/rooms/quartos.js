@@ -35,7 +35,7 @@ function addSink(x, z, ry) {
   bunkerBatch.addCylinder(0.09, 0.68, K.white, 0, BATH_ITEM_Y, 0, 6);
   bunkerBatch.addBox(0.6, 0.13, 0.44, K.white, 0, BATH_ITEM_Y + 0.69, 0);
   bunkerBatch.addCylinder(0.03, 0.26, K.steel, 0, BATH_ITEM_Y + 0.83, -0.15, 5);
-  bunkerBatch.addBox(0.62, 0.64, 0.04, PAL.glass.iceBlue, 0, BATH_ITEM_Y + 1.24, -0.25);
+  bunkerBatch.addBox(0.62, 0.64, 0.04, PAL.glass.iceBlue, 0, BATH_ITEM_Y + 1.24, -0.2);
   bunkerBatch.setOrigin(0, 0, 0, 0);
 }
 
@@ -49,11 +49,20 @@ function addShower(x, z, sz) {
 function addBathDoorFrame(axis, fixed, center, width) {
   const jamb = 0.06;
   const depth = BATH_TH + 0.03;
+  const jambH = BATH_DOOR_H - jamb - 0.065;
   const half = width / 2;
   if (axis === 'x') {
-    bunkerBatch.addBox(jamb, BATH_DOOR_H - 0.02, depth, K.woodD, center - half, SUB_FLOOR_Y, fixed);
-    bunkerBatch.addBox(jamb, BATH_DOOR_H - 0.02, depth, K.woodD, center + half, SUB_FLOOR_Y, fixed);
-    bunkerBatch.addBox(width, jamb, depth, K.woodD, center, FL + BATH_DOOR_H - jamb, fixed);
+    bunkerBatch.addBox(jamb, jambH, depth, K.woodD, center - half + 0.04, SUB_FLOOR_Y, fixed);
+    bunkerBatch.addBox(jamb, jambH, depth, K.woodD, center + half - 0.04, SUB_FLOOR_Y, fixed);
+    bunkerBatch.addBox(
+      width,
+      jamb,
+      BATH_TH + 0.04,
+      K.woodD,
+      center,
+      FL + BATH_DOOR_H - jamb,
+      fixed,
+    );
   }
 }
 
@@ -112,16 +121,16 @@ function addBunkBed(x, z, ry, blanketColor) {
   addBunkTier(SUB_FLOOR_Y + 1.18, blanketColor);
 
   /* guarda-corpo do nível superior */
-  bunkerBatch.addBox(0.04, 0.05, 1.76, K.woodL, -0.47, SUB_FLOOR_Y + 1.56, 0);
-  bunkerBatch.addBox(0.04, 0.05, 1.76, K.woodL, -0.47, SUB_FLOOR_Y + 1.74, 0);
-  bunkerBatch.addBox(0.04, 0.05, 1.12, K.woodL, 0.47, SUB_FLOOR_Y + 1.62, -0.32);
-  bunkerBatch.addBox(0.88, 0.05, 0.04, K.woodL, 0, SUB_FLOOR_Y + 1.62, 0.92);
+  bunkerBatch.addBox(0.03, 0.05, 1.74, K.woodL, -0.47, SUB_FLOOR_Y + 1.56, 0);
+  bunkerBatch.addBox(0.03, 0.05, 1.74, K.woodL, -0.47, SUB_FLOOR_Y + 1.74, 0);
+  bunkerBatch.addBox(0.03, 0.05, 1.12, K.woodL, 0.47, SUB_FLOOR_Y + 1.62, -0.3);
+  bunkerBatch.addBox(0.84, 0.05, 0.03, K.woodL, 0, SUB_FLOOR_Y + 1.62, 0.92);
 
   /* escada lateral */
-  bunkerBatch.addBox(0.04, 1.5, 0.05, K.woodL, 0.54, SUB_FLOOR_Y, 0.42);
-  bunkerBatch.addBox(0.04, 1.5, 0.05, K.woodL, 0.54, SUB_FLOOR_Y, 0.8);
+  bunkerBatch.addBox(0.03, 1.5, 0.05, K.woodL, 0.57, SUB_FLOOR_Y, 0.42);
+  bunkerBatch.addBox(0.03, 1.5, 0.05, K.woodL, 0.57, SUB_FLOOR_Y, 0.8);
   for (let i = 0; i < 4; i++) {
-    bunkerBatch.addBox(0.05, 0.04, 0.34, K.wood, 0.54, SUB_FLOOR_Y + 0.3 + i * 0.32, 0.61);
+    bunkerBatch.addBox(0.03, 0.04, 0.34, K.wood, 0.57, SUB_FLOOR_Y + 0.3 + i * 0.32, 0.61);
   }
   bunkerBatch.setOrigin(0, 0, 0, 0);
 }
@@ -187,8 +196,8 @@ function buildSisterRoom(rect) {
     doorCenter: rect.x1 + 0.85,
     accentColor: AZB,
   });
-  addDoubleBed(rect.x1 + 2.25, rect.z1 + 3.25, 0, PAL.flora.salmon);
-  addNightstand(rect.x2 - 0.3, rect.z1 + 2.52, 0, PAL.neon.amber);
+  addDoubleBed(rect.x1 + 2.15, rect.z1 + 3.25, 0, PAL.flora.salmon);
+  addNightstand(rect.x2 - 0.3, rect.z1 + 2.6, 0, PAL.neon.amber);
   addWardrobe(rect.x2 - 0.32, rect.z2 - 0.9, -Math.PI / 2, PAL.clay.gold);
   addDeskSet(rect.x1 + 0.48, rect.z2 - 1.15, Math.PI / 2, PAL.flora.purple);
   addRug(rect.x1 + 1.05, rect.z1 + 3.4, 1.0, 1.6, PAL.flora.purple);
@@ -204,9 +213,9 @@ function buildNieceRoom(rect) {
     doorCenter: rect.x1 + 2.45,
     accentColor: PAL.flora.lilac,
   });
-  addDoubleBed(rect.x1 + 0.98, rect.z2 - 1.2, Math.PI, PAL.flora.violet);
-  addNightstand(rect.x1 + 2.02, rect.z2 - 0.44, Math.PI, PAL.neon.magenta);
-  addWardrobe(rect.x1 + 0.48, rect.z1 + 2.75, Math.PI / 2, PAL.neon.magenta);
+  addDoubleBed(rect.x1 + 1.04, rect.z2 - 1.2, Math.PI, PAL.flora.violet);
+  addNightstand(rect.x1 + 2.08, rect.z2 - 0.44, Math.PI, PAL.neon.magenta);
+  addWardrobe(rect.x1 + 0.48, rect.z1 + 2.65, Math.PI / 2, PAL.neon.magenta);
   addDeskSet(rect.x2 - 0.45, rect.z2 - 0.95, -Math.PI / 2, PAL.flora.lilac);
   addRug(rect.x1 + 1.95, rect.z1 + 2.85, 1.4, 1.1, PAL.flora.violet);
 }

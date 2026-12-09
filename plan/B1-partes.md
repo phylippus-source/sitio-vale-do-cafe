@@ -9,7 +9,7 @@ Fonte das medidas: opção escolhida `fixa-60x30` em `plan/bunker-opcoes.json` (
 | **B1b** (feita) | Casca: escavação, laje de piso a −10 m, topo a −7 m, paredes externas, corte (cutaway) e cotas no envelope novo; substitui `BUNKER` e `BUNKER_INNER`                                                                                             | sim          | rápida, hash, imagens do corte                  |
 | **B1c** (feita) | Casca Opção 4 (`1,0 m` crescendo para fora: `32×62 m` externos, `30×60 m` internos livres) + circulação (`src/world/bunker/circulation.js`): galeria `4,5 m`, ramal, poço `2×2` + escada de marinheiro até a escotilha na superfície, monta-carga e saída 2 | sim          | rápida + layout; escada chega à superfície      |
 | **B1d** (feita) | Ambientes como volumes com parede, porta e piso, sem mobília (`src/data/bunker-doors.js`, `src/world/bunker/rooms.js`, `tests/unit/bunker-rooms.test.js`; 22 portas + 1 passagem aberta, 23 salas conexas, 0 novos conflitos coplanares) | sim          | rápida + layout + coplanar                      |
-| **B1e**         | 1ª pessoa percorre a galeria (`ROOMS`, colisão, câmeras, setores), imagens do corte regravadas, metas de desempenho mantidas — **Solo · Neon `medium`** *(ou `high` se falhar colisão)*                                                          | sim          | completa; hash e golden regravados após revisão |
+| **B1e** (feita) | 1ª pessoa percorre a galeria (`ROOMS`, colisão real via `fpStep`, 6 setores 60×30), `golden/ref/` regravado após aprovação visual, suíte completa **TUDO OK** (`144,8 s`, `golden` 6/6 `0.000%`, `coplanar` OK) | sim          | completa; hash e golden regravados após revisão |
 
 ## Decisões adotadas pelo Mestre (09/12/2026)
 

@@ -27,7 +27,7 @@ import { focusOn, setInfo, SECTOR } from './ui/camera.js';
 import './ui/orbit.js';
 import './ui/controls.js';
 import { setDrawer } from './ui/drawers.js';
-import { fpGo, enterFP, exitFP } from './ui/firstperson.js';
+import { fpGo, fpStep, enterFP, exitFP } from './ui/firstperson.js';
 import './ui/lists.js';
 import { frame, adaptiveQuality } from './app/loop.js';
 
@@ -50,6 +50,7 @@ if (new URLSearchParams(window.location.search).has('debug')) {
     viewTarget: viewTarget,
     walker: walker,
     fpGo: fpGo,
+    fpStep: fpStep,
     enterFP: enterFP,
     exitFP: exitFP,
     state: function () {

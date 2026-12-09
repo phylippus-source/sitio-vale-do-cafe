@@ -19,6 +19,6 @@ export const FPSPOT = {
     z: -26,
     yaw: 0,
     lvl: 'u',
-  } /* suíte cyberpunk do Mestre (sala vazia até a B1d) */,
+  } /* suíte cyberpunk do Mestre (volume B1d; mobília na B2) */,
   gate: { x: -46, z: 28, yaw: -Math.PI / 2, lvl: 's' } /* porteira, olhando a estrada */,
 };

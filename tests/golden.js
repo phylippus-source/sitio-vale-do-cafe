@@ -14,13 +14,13 @@ const TOLERANCE_PCT = 0.5; // % maximo de pixels diferentes
 
 const VIEWS = [
   { name: 'visao-geral', rotY: 0.6, rotX: 0.55, zoom: 1.0, f: [0, 0, 0], lift: 0 },
-  { name: 'corte-100', rotY: 0, rotX: 0.9, zoom: 2.4, f: [8, -6, -55], lift: 100 },
+  { name: 'corte-100', rotY: 0, rotX: 0.9, zoom: 1.9, f: [10, -8.5, -14], lift: 100 },
   { name: 'casa-fachada', rotY: 0.2, rotX: 0.35, zoom: 2.6, f: [1, 3, -58], lift: 0 },
   { name: 'engenho', rotY: -0.5, rotX: 0.4, zoom: 2.8, f: [32, 2, -38], lift: 0 },
 ];
 const FP = [
-  { name: 'fp-bunker-corredor', spot: 'under', yaw: -1.57 },
-  { name: 'fp-suite-cyberpunk', spot: 'under2', yaw: 0 },
+  { name: 'fp-bunker-corredor', spot: 'under', yaw: Math.PI },
+  { name: 'fp-suite-cyberpunk', spot: 'under2', yaw: Math.PI / 2 },
 ];
 
 function diff(a, b) {

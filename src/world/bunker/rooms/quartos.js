@@ -127,10 +127,10 @@ function addBunkBed(x, z, ry, blanketColor) {
   bunkerBatch.addBox(0.84, 0.05, 0.03, K.woodL, 0, SUB_FLOOR_Y + 1.62, 0.92);
 
   /* escada lateral */
-  bunkerBatch.addBox(0.03, 1.5, 0.05, K.woodL, 0.57, SUB_FLOOR_Y, 0.42);
-  bunkerBatch.addBox(0.03, 1.5, 0.05, K.woodL, 0.57, SUB_FLOOR_Y, 0.8);
+  bunkerBatch.addBox(0.04, 1.5, 0.05, K.woodL, 0.57, SUB_FLOOR_Y, 0.42);
+  bunkerBatch.addBox(0.04, 1.5, 0.05, K.woodL, 0.57, SUB_FLOOR_Y, 0.8);
   for (let i = 0; i < 4; i++) {
-    bunkerBatch.addBox(0.03, 0.04, 0.34, K.wood, 0.57, SUB_FLOOR_Y + 0.3 + i * 0.32, 0.61);
+    bunkerBatch.addBox(0.02, 0.04, 0.32, K.wood, 0.57, SUB_FLOOR_Y + 0.3 + i * 0.32, 0.61);
   }
   bunkerBatch.setOrigin(0, 0, 0, 0);
 }
@@ -231,7 +231,7 @@ function buildGuestRoom(rect) {
   });
   addBunkBed(rect.x1 + 0.72, rect.z2 - 1.22, Math.PI, PAL.flora.cornflower);
   addNightstand(rect.x1 + 1.62, rect.z2 - 0.44, Math.PI, PAL.neon.cyan);
-  addWardrobe(rect.x1 + 0.48, rect.z1 + 2.75, Math.PI / 2, PAL.clay.gold);
+  addWardrobe(rect.x1 + 0.48, rect.z1 + 2.65, Math.PI / 2, PAL.clay.gold);
   addDeskSet(rect.x2 - 0.45, rect.z2 - 0.95, -Math.PI / 2, PAL.glass.windowDeep);
   addRug(rect.x1 + 1.95, rect.z1 + 2.85, 1.4, 1.1, PAL.fabric.royalBlue);
 }

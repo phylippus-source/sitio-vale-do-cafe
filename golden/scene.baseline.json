@@ -8,7 +8,7 @@
  },
  "snapshots": {
   "inicial": {
-   "total": "278d82bb2fe9b966",
+   "total": "dbeda92b61c62735",
    "counts": {
     "nodes": 313,
     "meshes": 201,
@@ -17,9 +17,9 @@
    },
    "groups": {
     "diorama/0/0": "e0c0726e84267c29 m2 v6480",
-    "diorama/0/1": "7637df214cb05e14 m2 v32760",
-    "diorama/0/2": "17e09740ce8d513e m1 v612",
-    "diorama/0/3": "82e8daf92708b3ab m1 v3468",
+    "diorama/0/1": "0dd58253e5e53c05 m2 v32760",
+    "diorama/0/2": "f4d3ebccb0291842 m1 v612",
+    "diorama/0/3": "6c5cb41ac4a6a9db m1 v3468",
     "diorama/0/4": "1d6ed34a54f796bc m1 v336",
     "diorama/0/5": "4507bb1af9a10567 m1 v108",
     "diorama/0/6": "3e344afb84f1f4b8 m1 v108",
@@ -37,7 +37,7 @@
     "diorama/0/18": "f47b612c0e32149a m0 v0",
     "diorama/0/19": "1ccc9e65233afcc5 m0 v0",
     "diorama/0/20": "a9da6abc6a9b4c9e m0 v0",
-    "diorama/0": "ec27dc47eb14e76a m10 v43980",
+    "diorama/0": "dd365139174c4aa2 m10 v43980",
     "diorama/1/0": "cd9ebd5c6f6fb1b1 m1 v6",
     "diorama/1/1": "48508141884d3921 m1 v6",
     "diorama/1/2": "190c7c2a5421f3ad m2 v365730",
@@ -177,15 +177,15 @@
     "diorama/1/136": "bdcd43071115a089 m0 v0",
     "diorama/1": "3129b0928603f21a m190 v923340",
     "diorama/2": "77654d0fedabed37 m1 v6",
-    "diorama": "60b823445d0c362a m201 v967326"
+    "diorama": "87251a8e50872218 m201 v967326"
    },
    "meshes": {
     "diorama/0/0/0": "22415f8ff21f2da2 v3240 [-6,26|-10.2,-7|-45,17]",
     "diorama/0/0": "e52d4f52dc52999d v3240 [-6,26|-10.2,-7|-45,17]",
-    "diorama/0/1/0": "18db1e7f59369bf8 v16380 [-5,25|-10,-0.2|-44,16]",
-    "diorama/0/1": "7cadcae6cfa93f40 v16380 [-5,25|-10,-0.2|-44,16]",
-    "diorama/0/2": "a1e9344bf891794a v612 [5,24.8|-9.3,-8|-11.6,2]",
-    "diorama/0/3": "f02e74e74cc7b845 v3468 [7.2,20.1|-9.9,-7.1|-43.8,3.3]",
+    "diorama/0/1/0": "117428c7273351a0 v16380 [-5,25|-10,-0.2|-44,16]",
+    "diorama/0/1": "d021c7360e4a8054 v16380 [-5,25|-10,-0.2|-44,16]",
+    "diorama/0/2": "7ab70ccb4e54ad8e v612 [5,24.8|-9.3,-8|-11.6,2]",
+    "diorama/0/3": "9a2e44f55cc4152e v3468 [7.2,20.1|-9.9,-7.1|-43.8,3.3]",
     "diorama/0/4": "df189158c80e4ee9 v336 [12.8,16.4|-9.9,-7.5|-33.7,-30.1]",
     "diorama/0/5": "04f3d1ee3d8dd70f v108 [12.4,12.5|-9.7,-8.6|-24.8,-24.4]",
     "diorama/0/6": "a77e58d9bcf45aed v108 [12.4,12.5|-9.5,-8.4|-24.8,-24.4]",
@@ -384,7 +384,7 @@
    }
   },
   "animado": {
-   "total": "96e8e04c92dca452",
+   "total": "29b4ee8e7a0ef685",
    "counts": {
     "nodes": 313,
     "meshes": 201,
@@ -393,9 +393,9 @@
    },
    "groups": {
     "diorama/0/0": "e0c0726e84267c29 m2 v6480",
-    "diorama/0/1": "7637df214cb05e14 m2 v32760",
-    "diorama/0/2": "17e09740ce8d513e m1 v612",
-    "diorama/0/3": "82e8daf92708b3ab m1 v3468",
+    "diorama/0/1": "0dd58253e5e53c05 m2 v32760",
+    "diorama/0/2": "f4d3ebccb0291842 m1 v612",
+    "diorama/0/3": "6c5cb41ac4a6a9db m1 v3468",
     "diorama/0/4": "1d6ed34a54f796bc m1 v336",
     "diorama/0/5": "4507bb1af9a10567 m1 v108",
     "diorama/0/6": "3e344afb84f1f4b8 m1 v108",
@@ -413,7 +413,7 @@
     "diorama/0/18": "f47b612c0e32149a m0 v0",
     "diorama/0/19": "1ccc9e65233afcc5 m0 v0",
     "diorama/0/20": "a9da6abc6a9b4c9e m0 v0",
-    "diorama/0": "ec27dc47eb14e76a m10 v43980",
+    "diorama/0": "dd365139174c4aa2 m10 v43980",
     "diorama/1/0": "cd9ebd5c6f6fb1b1 m1 v6",
     "diorama/1/1": "48508141884d3921 m1 v6",
     "diorama/1/2": "190c7c2a5421f3ad m2 v365730",
@@ -553,15 +553,15 @@
     "diorama/1/136": "bdcd43071115a089 m0 v0",
     "diorama/1": "5c89ff066b377e7d m190 v923340",
     "diorama/2": "77654d0fedabed37 m1 v6",
-    "diorama": "cd0fd691b2bc6b38 m201 v967326"
+    "diorama": "2d25639f6d394054 m201 v967326"
    },
    "meshes": {
     "diorama/0/0/0": "22415f8ff21f2da2 v3240 [-6,26|-10.2,-7|-45,17]",
     "diorama/0/0": "e52d4f52dc52999d v3240 [-6,26|-10.2,-7|-45,17]",
-    "diorama/0/1/0": "18db1e7f59369bf8 v16380 [-5,25|-10,-0.2|-44,16]",
-    "diorama/0/1": "7cadcae6cfa93f40 v16380 [-5,25|-10,-0.2|-44,16]",
-    "diorama/0/2": "a1e9344bf891794a v612 [5,24.8|-9.3,-8|-11.6,2]",
-    "diorama/0/3": "f02e74e74cc7b845 v3468 [7.2,20.1|-9.9,-7.1|-43.8,3.3]",
+    "diorama/0/1/0": "117428c7273351a0 v16380 [-5,25|-10,-0.2|-44,16]",
+    "diorama/0/1": "d021c7360e4a8054 v16380 [-5,25|-10,-0.2|-44,16]",
+    "diorama/0/2": "7ab70ccb4e54ad8e v612 [5,24.8|-9.3,-8|-11.6,2]",
+    "diorama/0/3": "9a2e44f55cc4152e v3468 [7.2,20.1|-9.9,-7.1|-43.8,3.3]",
     "diorama/0/4": "df189158c80e4ee9 v336 [12.8,16.4|-9.9,-7.5|-33.7,-30.1]",
     "diorama/0/5": "04f3d1ee3d8dd70f v108 [12.4,12.5|-9.7,-8.6|-24.8,-24.4]",
     "diorama/0/6": "a77e58d9bcf45aed v108 [12.4,12.5|-9.5,-8.4|-24.8,-24.4]",

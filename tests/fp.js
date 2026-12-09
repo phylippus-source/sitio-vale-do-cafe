@@ -60,6 +60,10 @@ const { open, freeze } = require('./harness');
       sobrinha: enterDoor(9.0, -13.75, Math.PI / 2, 18),
       convidado: enterDoor(9.0, -8.25, Math.PI / 2, 18),
       irma: enterDoor(23.25, -6.5, 0, 18),
+      cinema: enterDoor(9.5, -36.5, -Math.PI / 2, 18),
+      despensa: enterDoor(19.5, 9.75, -Math.PI / 2, 18),
+      adega: enterDoor(19.25, 5.0, 0, 18),
+      enfermaria: enterDoor(4.2, -42.25, Math.PI / 2, 18),
     };
 
     return { startGaleria, endGaleria, hitWall, suite, doors };
@@ -88,6 +92,10 @@ const { open, freeze } = require('./harness');
     ['sobrinha', 'Quarto da sobrinha', (p) => p.x < 6.4],
     ['convidado', 'Quarto do convidado', (p) => p.x < 6.4],
     ['irma', 'Quarto da irmã', (p) => p.z < -8.6],
+    ['cinema', 'Cinema', (p) => p.x > 12.2],
+    ['despensa', 'Despensa', (p) => p.x > 21.6],
+    ['adega', 'Adega', (p) => p.z < 2.8],
+    ['enfermaria', 'Enfermaria', (p) => p.x < 1.9],
   ];
   for (const [id, label, okPos] of doorChecks) {
     const p = report.doors[id];
@@ -99,7 +107,7 @@ const { open, freeze } = require('./harness');
   console.log(
     bad.length
       ? 'FAIL ' + bad.join('; ')
-      : 'OK   primeira pessoa percorre galeria, cruza pórtico, entra nos 5 quartos privados e respeita colisões',
+      : 'OK   primeira pessoa percorre galeria, cruza pórtico, entra em B2/B3 e respeita colisões',
   );
   process.exit(bad.length ? 1 : 0);
 })();

@@ -1,6 +1,6 @@
 # LEIA-ME — Retomada em janela nova (Sítio Vale do Café)
 
-Atualizado em 19/11/2026. **Leia só este arquivo (≈ 5 min).** O resto fica no repositório e só se abre quando preciso. Histórico e detalhes longos: `plan/HISTORICO.md` (não leia inteiro; use `grep`).
+Atualizado em 09/12/2026 (seções 4 e 5 e blocos finais; o resto é de 19/11). **Leia só este arquivo (≈ 5 min).** O resto fica no repositório e só se abre quando preciso. Histórico e detalhes longos: `plan/HISTORICO.md` (não leia inteiro; use `grep`).
 
 ## 1. Comece assim
 1. Repositório no GitHub: `phylippus-source/sitio-vale-do-cafe` (branch `main`). Em janela nova: ferramenta `add_repo` (access push) e clone raso. **Não peça nem leia bundle `.bundle`**: o GitHub é a cópia.
@@ -17,20 +17,20 @@ Phylippus, **"Mestre Philippe"**, carioca. Português do Brasil, **telegráfico,
 - **Arranjo do Lote** (Artifact interativo): o Mestre **arrasta os itens do lote** (grade de 5 m, ímã, girar 90°) e a régua mostra os erros na hora; depois o solver avalia e sugere correções mínimas. Existe porque ele quer pôr a mão na planta e comparar o arranjo **dele** com o do solver.
 - **Regras do Lote** (Claude Doc): lista as 24 regras da régua e do solver com a origem (Mestre, fonte ou chute) para ele alterar o que quiser.
 
-## 4. Estado atual (23/11/2026, B0 fechada)
-- **Etapa B0 fechada em 23/11.** Bunker: opção ±2,5 m, 48×32 m, piso −10 m, **girado 90°** no lote (`plan/bunker.json` mundo x0 −5, z0 −35, giro 1; só a opção escolhida é cobrada no mundo). **Lote = arranjo M** (opção que o Mestre escolheu), já em `plan/site.json`; `plan/lote-opcoes.json` só tem M. Folga entre itens 0 m, com 0 a 2,5 m para reajustar quando preciso (`folga_reajuste`, sem uso no código). Não mexer mais na página Arranjo do Lote (pedido dele). Pranchas e o Doc Plano Mestre estão desatualizados (opções antigas): perguntar antes de republicar. `pack-bunker.py` não conhece o giro. `npm test`: só o golden falha (já falhava antes). Histórico: o Mestre mandou uma captura da Arranjo do Lote (22/11); ela virou `plan/arranjos/mestre-22-11-ajustado.json` (opção **M**, silvicultura encolhida para 20×27,5 por ordem dele). A partir dele o solver regerou **S1** (menos viagens e sombra) e **S2** (maior espaço livre), ambos com as medidas do plano: `~/venv-sitio/bin/python -I tools/pack-lote.py --base plan/arranjos/mestre-22-11-ajustado.json [--bloco-unico --teto 0] --peso-sombra 5 --saida-arranjo plan/arranjos/X.json` (casa, puxadinho, engenho, bunker e estrada ficam como no arranjo; o resto é regerado).
-- **Decisões de 18/11:** tudo é livre (casa, engenho, puxadinho e o próprio bunker, que ficou **solto da casa**; casa fora do bunker só dá aviso). Regras de proximidade (pomar/estufa/animais perto do núcleo) **desligadas**. Única regra de odor ligada: **animais ≥ 20 m da casa** (IN 11/2025 IMA-SC, referência). Respostas dele às 🧩 (18/11), **aplicadas em 22–23/11**: **folga 0 m entre itens** (`folga_itens`; chute: li "canteiros" como todos os itens), **córrego a 4 m** (`corrego_dist`), **bunker a 5 m do córrego** (`bunker.json`, página e `avaliar-arranjo`). Divisa e estrada seguem a 2 m (`margem`). As 15 opções antigas de `plan/lote-opcoes.json` foram corrigidas pelo corretor; 6 (estrada-oeste, bloco-unico-oeste, espinha-meio, espinha-curta, espinha-meio-bloco, espinha-curta-bloco) **saíram** por não ter solução; o Mestre mandou esquecê-las e usar só o arranjo da captura. Os arranjos de 18/11 saíram da página (não passam na régua nova).
-- **Sol:** as fontes lidas não trazem horas por cultura; a única regra com base é horta/lavoura sem sombra. Estufa, pomar, galpão, casa e piscina só **medem** sombra.
-- **Quer ainda:** mover a estrada e **redimensionar lotes** para um nesting melhor (liberar no solver).
-- A página não salva o arranjo (só a tela). Falta o botão **Exportar/Importar**. As setas na página mostram a fachada/entrada de serviço voltada para a Casa Grande (só desenho; a régua não cobra).
-- Último commit antes desta limpeza: `e01840d`.
+## 4. Estado atual (09/12/2026: B0 e Bloco E fechados)
+- **B0 fechada** (B0-6f, 08/12): lote `S1 + J1 + C2` (7.990 m², 5 m do córrego, roda d'água); bunker **`fixa-60x30`** (1.800 m², +17%, piso −10 m, para 7 pessoas, **girado 90°** em `x0 −5, z0 −44`, ocupa `x −5..+25, z −44..+16`), escotilha E1. Detalhes: seção "Bunker 60×30 e Fechamento B0-6f" abaixo e `plan/bunker.json`, `plan/site.json`.
+- **Bloco E (energia) fechado** (E1–E5): ver seções E3/E4 e "E5 fechada" abaixo; painéis `plan/E3-painel.md`, `E4-painel.md`, `E5-painel.md`. Salas `suporte` e `baterias` cabem na 60×30 sem reabrir o solver.
+- **Pré-obra:** `plan/pre-obra-normas-geotecnia.md` (geotecnia, normas, CAR/FMP). Tudo `[E]` = estimativa, sem validação de técnico.
+- **Bundle:** `dist/index.html` 665.766 B (08/12, THREE fora do gancho). Suíte completa OK, **exceto golden** (falha antiga: visão-geral 0,769%, casa-fachada 0,607%, engenho 0,791%).
+- **Desatualizados em relação ao repositório:** o **modelo 3D** (ainda com bunker 40×35 e 21,6 kWp; etapas B1–B8), os Artifacts (Pranchas, Plano Mestre Doc, Arranjo do Lote) e o README só tem uma seção curta do plano. Republicar artifacts **só com permissão do Mestre**.
+- Decisões ainda válidas: tudo livre no lote (18/11); regras-chute do lote desligadas, só regra de odor ligada; folga 0 m; córrego/bunker conforme `plan/site.json`.
 
 ## 5. Próximos passos (cada um = uma parte, espere o "segue")
-1. **F5** (Médio): botão Exportar/Importar arranjo (JSON) na página; o Mestre cola aqui; `node tools/avaliar-arranjo.mjs arq.json` e `~/venv-sitio/bin/python -I tools/corrigir-arranjo.py ent.json saida.json` (deslocamento mínimo).
-2. (feito em 23/11) parametrização da folga, do córrego e do bunker. Resta decidir o Mestre entre M, S1 e S2.
-3. **F3**: placar ao vivo (viagens, sombra) e comparação com o solver.
-4. Solver com estrada livre e lotes redimensionáveis (nesting).
-5. Fechar B0 (suíte completa, Plano Mestre, memória). Depois **E2–E5** (energia), **B1–B8** (bunker no modelo 3D), **C0–C3** (cores, refino de código), **D1–D2** (desempenho). Plano completo: `plan/PLANO-MESTRE.md` (30 KB, leia por trechos).
+1. **B1–B8:** levar o bunker 60×30 e a energia (telhados 22° norte, salas técnicas) ao modelo 3D; testes após cada parte; esforço Alto.
+2. **C0–C3:** reduzir cores (281 → menos), mover cores soltas para `config/palette.js`, refino de código.
+3. **D1–D2:** desempenho (meta 450 mil triângulos, 220 chamadas, 900 KB; hoje ~665 KB).
+4. Opcionais, só com ordem: piloto de modelos 3D em código (`plan/IDEIA-modelos-3d.md`, Bloco B), crítico por imagem nas capturas, botão Exportar/Importar do Arranjo do Lote (F5), republicar artifacts.
+5. Plano completo: `plan/PLANO-MESTRE.md` (30 KB, leia por trechos).
 
 ## 5.1 Links
 Site 3D https://claude.ai/artifact/HBZQHcLHz1xEStUHcHQ5zN · Pranchas https://claude.ai/artifact/48PHoR5oMZmze8p1qathX4 · Arranjo do Lote https://claude.ai/artifact/1hoCR36qM9WbRw6ZXgVpeg · Plano Mestre (Doc) https://claude.ai/artifact/1VKGNp9HHzdxYZD51jeTES · Regras do Lote (Doc) https://claude.ai/artifact/WuZdzhdSYmUen8AwDSXDEN
@@ -53,7 +53,7 @@ Geração com redundância feita em partes A–F (`plan/E3-painel.md`, issue #1)
 E4 armazenamento fechada (`plan/energia-armazenamento.json`, `plan/E4-painel.md`): `300 kWh` LFP externo + `150 kWh` OPzS no bunker + `8 m³` água (`464 kWh`); sala `10×10 m` mantida sem reabrir B0. Próxima: **E5 (gases)**.
 
 ## E5a (25/11/2026)
-Lista de gases em plan/E5a-gases.md e plan/energia-gases.json. CO₂ limita o ar do bunker em ~7 dias. Bunker pode crescer +20±5% (medidas 0/5). Próxima: E5b (H₂ e biodigestor, falha LFP).
+Lista de gases em plan/E5a-gases.md e plan/energia-gases.json. CO₂ limita o ar do bunker em ~7 dias. Bunker pode crescer +20±5% (medidas 0/5). (Feita; E5b e E5c fecharam em 08/12, ver abaixo; a E5a usou 150 kWh OPzS como nominais e foi corrigida para 300 kWh nominais.)
 
 ## B0-6a (25/11/2026)
 `tools/pack-bunker.py --pegada 55x35 [--lado 2.5] --tempo 150 --saida X.json`: modo pegada FIXA (W×D na planta; com giro, W = extensão em z e D em x). Etapas: menor sobra, conforto, menor caminhada do monta-carga; trata o giro na escotilha; casa fora da pegada só aviso. Saídas em `plan/bunker-fixa/` (55x35 e 45x40, ambas 0 erros na régua com plano temporário; a régua oficial ainda não aceita pegada >50×40 nem cenário fixa-*). Próxima B0-6b: comparar e apresentar; B0-6c: régua do lote.

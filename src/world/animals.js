@@ -5,6 +5,7 @@ import { GX, coneG } from '../core/geometries.js';
 import { Batch } from '../core/Batch.js';
 import { K, PAL } from '../config/palette.js';
 import { surface } from './scene.js';
+import { createFaunaInstance, hasFaunaGlb } from './faunaLoader.js';
 
 /* ================= ANIMAIS EM BAIXO-POLI (porcos, galinhas, cabras) ================= */
 function animalMesh(kind) {
@@ -64,16 +65,42 @@ function animalMesh(kind) {
   return g;
 }
 export const animals = [];
+const proceduralTpl = {
+  pig: animalMesh('pig'),
+  hen: animalMesh('hen'),
+  goat: animalMesh('goat'),
+};
+
+function buildAnimalGroup(kind) {
+  return createFaunaInstance(kind) || proceduralTpl[kind].clone(true);
+}
+
+export function upgradeAnimalsToGlb() {
+  animals.forEach(function (a) {
+    if (!hasFaunaGlb(a.kind)) return;
+    if (a.g && a.g.name === 'fauna_' + a.kind) return;
+    const next = createFaunaInstance(a.kind);
+    if (!next) return;
+    if (a.g) {
+      next.position.copy(a.g.position);
+      next.rotation.copy(a.g.rotation);
+      next.scale.copy(a.g.scale);
+      surface.remove(a.g);
+    }
+    surface.add(next);
+    a.g = next;
+  });
+}
+
 (function () {
-  const tpl = { pig: animalMesh('pig'), hen: animalMesh('hen'), goat: animalMesh('goat') },
-    spec = [
-      ['pig', 4, 1.0],
-      ['hen', 10, 1.0],
-      ['goat', 5, 1.0],
-    ];
+  const spec = [
+    ['pig', 4, 1.0],
+    ['hen', 10, 1.0],
+    ['goat', 5, 1.0],
+  ];
   spec.forEach(function (sp) {
     for (let i = 0; i < sp[1]; i++) {
-      const g = tpl[sp[0]].clone(true);
+      const g = buildAnimalGroup(sp[0]);
       const a = {
         g: g,
         kind: sp[0],

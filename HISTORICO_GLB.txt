@@ -1,0 +1,47 @@
+HISTORICO DE INTEGRACAO GLB - SITIO VALE DO CAFE
+
+1. DECODERS E DEPENDENCIAS
+- Three.js 0.128.0 (npm ci executado na raiz; Vite 8.3.6 + vite-plugin-singlefile).
+- GLTFLoader e DRACOLoader (three/examples/jsm/loaders/) centralizados em src/world/assetLoader.js.
+- Decoders Draco locais em public/draco/ (draco_decoder.js, draco_decoder.wasm, draco_wasm_wrapper.js), configurados via DRACO_PATH = './draco/' e MODELS_BASE = './models/'.
+- assetLoader.js: cache de Promise por URL, conversao PBR/VCol para MeshToonMaterial (3 faixas + vertexColors), contorno cel-shaded (hullMat / hullInstancedMat) e controle de orcamento mobile (650k tris, 230 draw calls).
+
+2. ARQUIVOS CRIADOS E MODIFICADOS
+- src/world/faunaLoader.js (criado): pre-carrega e instancia .glb da fauna com sombras, vertexColors e fallback.
+- src/world/floraLoader.js (criado): pre-carrega e instancia .glb da flora (InstancedMesh, multi-primitiva, sombras, vertexColors).
+- src/world/lote3Loader.js (criado): pre-carrega e instancia .glb do Lote 3A com sombras, vertexColors e fallback.
+- src/world/bees.js (criado): 6 abelhas no apiario (bee.glb + fallback procedural) e upgradeBeesToGlb().
+- src/world/animals.js (modificado): mantem spawns/fallback e adiciona upgradeAnimalsToGlb() para porcos, galinhas e cabras.
+- src/world/fish.js (modificado): mantem spawns/fallback na lagoa e tanques e adiciona upgradeFishToGlb().
+- src/world/flora.js (modificado): coleta posicionamentos deterministicos, aplica compensacao mobile e adiciona upgradeFloraToGlb().
+- src/world/waterwheel.js (modificado): integra waterwheel_rotor.glb e waterwheel_base.glb + laminas de agua animadas nos canais ocos e upgradeWaterwheelToGlb().
+- src/world/windmill.js (modificado): integra windmill_tower.glb e windmill_rotor.glb (alinhado em y=14.04, z=2.41) e upgradeWindmillToGlb().
+- src/world/yard.js (modificado): isola casa Pelton de yardBatch e adiciona upgradeYardToGlb().
+- src/world/sisteminha.js (modificado): isola bateria gravitacional (BATTERY_RAMP, gravityBattery, 2 cabos) e adiciona upgradeSisteminhaToGlb().
+- src/world/animation.js (modificado): adiciona LOTE3_ANIM, tickBees(), tickWheelWater() e tickGravityBattery().
+- src/main.js (modificado): pre-carrega fauna, flora e Lote 3A em paralelo (sem top-level await) e chama os upgrade*ToGlb().
+- tests/unit/fauna-loader.test.js (criado): testes unitarios do faunaLoader.
+- tests/unit/flora-loader.test.js (criado): testes unitarios do floraLoader (multi-primitiva e fallback).
+- tests/unit/lote3-loader.test.js (criado): testes unitarios do lote3Loader.
+
+3. MODELOS .GLB INTEGRADOS E FALLBACKS
+- Lote 1 - Flora (public/models/flora/*.glb -> floraLoader.js -> flora.js / upgradeFloraToGlb()):
+  tree_native_a.glb, tree_native_b.glb, tree_fruit.glb (2 primitivas), tree_eucalyptus.glb, tree_pine.glb, bamboo_giant_clump.glb, bamboo_giant_single_curved.glb, grass_tuft.glb, flower_patch.glb (2 primitivas), rock_a.glb, rock_b.glb, beehive_langstroth.glb.
+- Lote 2 - Fauna (public/models/fauna/*.glb -> faunaLoader.js -> animals.js, fish.js, bees.js):
+  pig.glb, hen.glb, goat.glb (upgradeAnimalsToGlb); fish_koi.glb, fish_silver.glb (upgradeFishToGlb); bee.glb com scale 0.35 (upgradeBeesToGlb).
+- Lote 3A - Infra/Energia (public/models/lote3/*.glb -> lote3Loader.js):
+  waterwheel_rotor.glb e waterwheel_base.glb (waterwheel.js / upgradeWaterwheelToGlb);
+  windmill_tower.glb e windmill_rotor.glb (windmill.js / upgradeWindmillToGlb);
+  pelton_powerhouse.glb (yard.js / upgradeYardToGlb);
+  gravity_battery_frame.glb e gravity_battery_weight.glb (sisteminha.js / upgradeSisteminhaToGlb).
+- Fallback: todos os lotes iniciam sincronamente com geometria procedural (garante funcionamento em file:// e caso algum .glb falhe).
+
+4. ANIMACOES E CONSTANTES NOVAS (src/world/animation.js)
+- LOTE3_ANIM (ritmo realista padrao): waterwheelRadPerSec: 0.35, waterFlowSpeed: 1.2, gravityBatteryHz: 0.025, gravityMinU: 0.14, gravityMaxU: 0.82.
+- Agua da roda d'agua: wheelWaterGroup / wheelWaterPulses em waterwheel.js animados por tickWheelWater(dt, s) na calha, bicame, queda overshot e canal de fuga.
+- Bateria gravitacional: contrapeso desliza na rampa 70.35 deg (BATTERY_RAMP) via tickGravityBattery(t) com 2 cabos de aco dinamicos (x = 35.8 +/- 0.42) atualizados por frame.
+
+5. COMANDOS DE VERIFICACAO
+- Lint: npm run lint
+- Testes unitarios dos loaders: npx vitest run tests/unit/lote3-loader.test.js tests/unit/flora-loader.test.js tests/unit/fauna-loader.test.js tests/unit/asset-loader.test.js
+- Build de producao: npm run build

@@ -5,6 +5,7 @@ import { Batch } from '../core/Batch.js';
 import { BARN_ORIGIN, BARN } from '../config/dimensions.js';
 import { K, AZB, TERRA, PAL } from '../config/palette.js';
 import { surface, addCollider } from './scene.js';
+import { createLote3Instance, hasLote3Glb } from './lote3Loader.js';
 
 /* ================= ENGENHO 1850 · 20 × 10 m ================= */
 export const barnG = new THREE.Group();
@@ -321,4 +322,42 @@ barnInteriorBatch.addBox(0.9, 0.5, 0.6, K.red, 8.6, 0.16, -2.9);
 barnInteriorBatch.addBox(0.9, 0.5, 0.6, K.red, 8.6, 0.66, -2.9);
 barnInteriorBatch.addBox(0.5, 0.12, 0.12, K.steel, 8.6, 1.2, -2.9);
 barnInteriorBatch.build(barnG);
-barnUnlitBatch.build(barnG, { unlit: true, outline: false });
+const barnUnlitG = new THREE.Group();
+barnG.add(barnUnlitG);
+barnUnlitBatch.build(barnUnlitG, { unlit: true, outline: false });
+
+export function upgradeEngenhoGlb() {
+  if (hasLote3Glb('engenho_walls')) {
+    const wallsGlb = createLote3Instance('engenho_walls', { x: 0, y: 0, z: 0 });
+    if (wallsGlb) {
+      barnWalls.clear();
+      barnWalls.add(wallsGlb);
+    }
+  }
+
+  if (hasLote3Glb('engenho_roof_solar')) {
+    const roofGlb = createLote3Instance('engenho_roof_solar', { x: 0, y: 4.442, z: 0 });
+    if (roofGlb) {
+      barnRoofG.clear();
+      barnRoofG.add(roofGlb);
+    }
+  }
+
+  if (hasLote3Glb('engenho_unlit')) {
+    const unlitGlb = createLote3Instance(
+      'engenho_unlit',
+      { x: 0, y: 1.14, z: 0 },
+      { outline: false },
+    );
+    if (unlitGlb) {
+      unlitGlb.traverse((child) => {
+        if (child.isMesh && !child.name.endsWith('_hull')) {
+          child.castShadow = false;
+          child.receiveShadow = false;
+        }
+      });
+      barnUnlitG.clear();
+      barnUnlitG.add(unlitGlb);
+    }
+  }
+}

@@ -1,11 +1,16 @@
 /* Núcleo Sisteminha (30×25), animais/biodigestor (15×15), estufa (20×7,5), quadras (65×55) e jazida (20×25). */
+import * as THREE from 'three';
 import { R, rr } from '../core/random.js';
 import { GX, coneG } from '../core/geometries.js';
+import { Batch } from '../core/Batch.js';
+import { gradTex } from '../core/materials.js';
 import { FLOOR } from '../config/dimensions.js';
 import { K, CW, TERRA, PAL } from '../config/palette.js';
 import { PLOTS } from '../data/crops.js';
 import { TANKS } from '../data/sisteminha.js';
 import { surfaceBatch, pondBatch } from './terrain.js';
+import { surface } from './scene.js';
+import { createLote3Instance, hasLote3Glb } from './lote3Loader.js';
 
 /* ================= NÚCLEO SISTEMINHA EMBRAPA (x -30..0, z -29,5..-4,5) ================= */
 function sisTank(t) {
@@ -374,56 +379,108 @@ surfaceBatch.addBeam([-33.2, 0.35, -12.0], [-29.6, 0.2, -12.0], 0.1, K.blue, 5);
   surfaceBatch.addCylinder(0.14, 2.1, K.steelD, p[0] + 0.8, 0, p[1], 8);
 });
 
-/* ================= BATERIA GRAVITACIONAL (noroeste livre: x 35,8, z 44..72) ================= */
-const gx = 35.8;
-const gz1 = 44;
-const gz2 = 72;
-const gy1 = 15;
-const gy2 = 0.6;
-[gx - 0.9, gx + 0.9].forEach(function (rx) {
-  surfaceBatch.addBeam([rx, gy1, gz1], [rx, gy2, gz2], 0.16, K.steelD, 6);
-});
-for (let sl = 0; sl <= 15; sl++) {
-  const su = sl / 15;
-  surfaceBatch.addBox(
-    2.5,
-    0.2,
-    0.4,
-    K.woodD,
-    gx,
-    gy1 + (gy2 - gy1) * su - 0.3,
-    gz1 + (gz2 - gz1) * su,
+/* ================= BATERIA GRAVITACIONAL EM TRILHO INCLINADO (x 35.8, z 44.0..49.5, 70.35°) ================= */
+export const BATTERY_RAMP = {
+  x: 35.8,
+  y1: 16.0,
+  z1: 44.0,
+  y2: 0.6,
+  z2: 49.5,
+  tiltRad: (70.35 * Math.PI) / 180,
+  normalOffset: 0.95,
+};
+
+let batteryFrameGroup = (function () {
+  const fb = new Batch();
+  const gx = BATTERY_RAMP.x;
+  const gz1 = BATTERY_RAMP.z1;
+  const gz2 = BATTERY_RAMP.z2;
+  const gy1 = BATTERY_RAMP.y1;
+  const gy2 = BATTERY_RAMP.y2;
+  [gx - 0.9, gx + 0.9].forEach(function (rx) {
+    fb.addBeam([rx, gy1, gz1], [rx, gy2, gz2], 0.16, K.steelD, 6);
+  });
+  for (let sl = 0; sl <= 12; sl++) {
+    const su = sl / 12;
+    fb.addBox(2.5, 0.2, 0.35, K.woodD, gx, gy1 + (gy2 - gy1) * su - 0.3, gz1 + (gz2 - gz1) * su);
+  }
+  [
+    [gx - 1.5, gz1 - 0.6],
+    [gx + 1.5, gz1 - 0.6],
+  ].forEach(function (p) {
+    fb.addBeam([p[0], 0, p[1] - 0.5], [p[0], gy1, gz1], 0.22, K.steel, 6);
+  });
+  fb.addBox(3.8, 0.34, 0.4, K.steel, gx, gy1 + 0.1, gz1);
+  fb.addBox(1.6, 1.6, 1.2, K.steelD, gx, gy1 + 0.4, gz1 - 1.3);
+  fb.addCylinder(0.5, 1.8, K.red, gx, gy1 + 0.5, gz1 - 1.3, 8, 0.5, [0, 0, Math.PI / 2]);
+  fb.addBox(2.5, 0.5, 1.6, K.concD, gx, 0, gz2 + 1.0);
+  const g = new THREE.Group();
+  g.name = 'gravity_battery_frame_procedural';
+  fb.build(g);
+  surface.add(g);
+  return g;
+})();
+
+const batteryWeightFallback = (function () {
+  const wb = new Batch();
+  wb.addGeometry(
+    GX.box,
+    K.concD,
+    0,
+    0,
+    0,
+    [2.0, 1.8, 2.4],
+    [Math.atan2(BATTERY_RAMP.y1 - BATTERY_RAMP.y2, BATTERY_RAMP.z2 - BATTERY_RAMP.z1), 0, 0],
   );
+  const g = new THREE.Group();
+  g.name = 'gravity_battery_weight_procedural';
+  wb.build(g);
+  surface.add(g);
+  return g;
+})();
+
+const cableMat = new THREE.MeshToonMaterial({ color: K.black, gradientMap: gradTex });
+const cableGeo = new THREE.CylinderGeometry(0.035, 0.035, 1, 6);
+
+export const gravityBattery = {
+  weightGroup: batteryWeightFallback,
+  cables: [-0.42, 0.42].map(function (dx) {
+    const m = new THREE.Mesh(cableGeo, cableMat);
+    m.name = dx < 0 ? 'gravity_cable_L' : 'gravity_cable_R';
+    surface.add(m);
+    return { m: m, dx: dx };
+  }),
+};
+
+export function upgradeSisteminhaToGlb() {
+  if (
+    hasLote3Glb('gravity_battery_frame') &&
+    batteryFrameGroup.name !== 'lote3_gravity_battery_frame'
+  ) {
+    const nextFrame = createLote3Instance('gravity_battery_frame', {
+      x: BATTERY_RAMP.x,
+      y: 0,
+      z: (BATTERY_RAMP.z1 + BATTERY_RAMP.z2) / 2,
+    });
+    if (nextFrame) {
+      surface.remove(batteryFrameGroup);
+      surface.add(nextFrame);
+      batteryFrameGroup = nextFrame;
+    }
+  }
+  if (
+    hasLote3Glb('gravity_battery_weight') &&
+    gravityBattery.weightGroup.name !== 'lote3_gravity_battery_weight'
+  ) {
+    const nextWeight = createLote3Instance('gravity_battery_weight');
+    if (nextWeight) {
+      nextWeight.position.copy(gravityBattery.weightGroup.position);
+      surface.remove(gravityBattery.weightGroup);
+      surface.add(nextWeight);
+      gravityBattery.weightGroup = nextWeight;
+    }
+  }
 }
-[
-  [gx - 1.5, gz1 - 0.6],
-  [gx + 1.5, gz1 - 0.6],
-].forEach(function (p) {
-  surfaceBatch.addBeam([p[0], 0, p[1] - 0.5], [p[0], gy1, gz1], 0.22, K.steel, 6);
-});
-[
-  [gx - 1.5, gz1 + 3.2],
-  [gx + 1.5, gz1 + 3.2],
-].forEach(function (p) {
-  surfaceBatch.addBeam([p[0], 0, p[1] + 2.4], [p[0], gy1 - 1.2, gz1 + 2.0], 0.16, K.steel, 6);
-});
-surfaceBatch.addBox(3.8, 0.34, 0.4, K.steel, gx, gy1 + 0.1, gz1);
-surfaceBatch.addBox(1.6, 1.6, 1.2, K.steelD, gx, gy1 + 0.4, gz1 - 1.3);
-surfaceBatch.addCylinder(0.5, 1.8, K.red, gx, gy1 + 0.5, gz1 - 1.3, 8, 0.5, [0, 0, Math.PI / 2]);
-const gu = 0.55;
-const gby = gy1 + (gy2 - gy1) * gu + 1.0;
-const gbz = gz1 + (gz2 - gz1) * gu;
-surfaceBatch.addGeometry(
-  GX.box,
-  K.concD,
-  gx,
-  gby,
-  gbz,
-  [2.0, 1.8, 2.4],
-  [Math.atan2(gy1 - gy2, gz2 - gz1), 0, 0],
-);
-surfaceBatch.addBeam([gx, gy1 + 0.3, gz1 + 0.1], [gx, gby + 0.5, gbz - 0.7], 0.07, K.black, 4);
-surfaceBatch.addBox(2.5, 0.5, 1.6, K.concD, gx, 0, gz2 + 1.0);
 
 /* ================= JAZIDA DE ARGILA 20 × 25 m (plan/site.json: x 18..38, z 16,5..41,5) ================= */
 surfaceBatch.addBox(20, 0.1, 25, TERRA, 28, 0, 29);

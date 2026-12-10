@@ -6,6 +6,7 @@ import { Batch } from '../core/Batch.js';
 import { GALPAO } from '../config/dimensions.js';
 import { K, TERRA, PAL } from '../config/palette.js';
 import { surface, addCollider } from './scene.js';
+import { createLote3Instance, hasLote3Glb } from './lote3Loader.js';
 
 /* ================= GALPÃO TÉCNICO COM LAJE-JARDIM E PÁTIO ================= */
 export const yardBatch = new Batch(),
@@ -267,14 +268,34 @@ toolbox(yardBatch, 13.6, 13.2, 0.2, 2);
 yardBatch.addBox(1.4, 2.2, 0.16, K.white, 17.5, 0.2, 11.4);
 yardBatch.addBox(1.3, 0.5, 0.18, K.yellow, 17.5, 1.7, 11.4);
 
-/* casa de força da micro-hidro Pelton (margem do córrego junto ao engenho: x 41,2, z 6,0) */
-yardBatch.addBox(2.8, 2.3, 2.6, K.stone, 41.2, 0, 6.0);
-yardBatch.addBox(3.2, 0.26, 3.0, K.roofD, 41.2, 2.3, 6.0);
-yardBatch.addCylinder(0.6, 1.2, K.copper, 39.6, 0, 6.0, 10);
-yardBatch.addCylinder(0.16, 1.2, K.steelD, 39.6, 1.2, 6.0, 8);
-yardBatch.addBeam([43.5, 2.4, 3.6], [42.0, 1.4, 5.1], 0.26, K.steelD, 8);
-yardBatch.addBox(0.9, 0.7, 0.9, K.steel, 43.2, 2.1, 3.4);
 yardBatch.build(surface);
+
+/* casa de força da micro-hidro Pelton (margem do córrego junto ao engenho: x 41,2, z 6,0) */
+let peltonGroup = (function () {
+  const pb = new Batch();
+  pb.addBox(2.8, 2.3, 2.6, K.stone, 41.2, 0, 6.0);
+  pb.addBox(3.2, 0.26, 3.0, K.roofD, 41.2, 2.3, 6.0);
+  pb.addCylinder(0.6, 1.2, K.copper, 39.6, 0, 6.0, 10);
+  pb.addCylinder(0.16, 1.2, K.steelD, 39.6, 1.2, 6.0, 8);
+  pb.addBeam([43.5, 2.4, 3.6], [42.0, 1.4, 5.1], 0.26, K.steelD, 8);
+  pb.addBox(0.9, 0.7, 0.9, K.steel, 43.2, 2.1, 3.4);
+  const g = new THREE.Group();
+  g.name = 'pelton_powerhouse_procedural';
+  pb.build(g);
+  surface.add(g);
+  return g;
+})();
+
+export function upgradeYardToGlb() {
+  if (hasLote3Glb('pelton_powerhouse') && peltonGroup.name !== 'lote3_pelton_powerhouse') {
+    const nextPelton = createLote3Instance('pelton_powerhouse', { x: 41.2, y: 0, z: 6.0 });
+    if (nextPelton) {
+      surface.remove(peltonGroup);
+      surface.add(nextPelton);
+      peltonGroup = nextPelton;
+    }
+  }
+}
 
 beacons.forEach(function (bc) {
   const m = new THREE.Mesh(

@@ -1,18 +1,94 @@
 /* Animação do mundo: laço de `surface.userData.tick` (roda, rotor, animais, peixes, espuma, balizas e LEDs). */
+import * as THREE from 'three';
 import { rr } from '../core/random.js';
 import { C } from '../core/color.js';
 import { K, PAL } from '../config/palette.js';
 import { surface } from './scene.js';
-import { wheelSpin, WHEEL_POS } from './waterwheel.js';
+import { wheelSpin, WHEEL_POS, wheelWaterGroup, wheelWaterPulses } from './waterwheel.js';
 import { rotor } from './windmill.js';
 import { fishList } from './fish.js';
 import { animals } from './animals.js';
+import { beeList } from './bees.js';
 import { beacons } from './yard.js';
 import { foam, splash } from './foam.js';
+import { BATTERY_RAMP, gravityBattery } from './sisteminha.js';
+
+export const LOTE3_ANIM = {
+  // Roda d'água overshot (Ø 5,0 m): velocidade angular em rad/s (0.35 rad/s ≈ 3,3 RPM)
+  waterwheelRadPerSec: 0.35,
+  // Velocidade do fluxo na calha, bicame, queda livre e canal de fuga (calibrado para acompanhar as pás)
+  waterFlowSpeed: 1.2,
+  // Bateria gravitacional (rampa 70,35°): frequência do ciclo completo sobe-desce (Hz)
+  // 0.025 Hz = 40 segundos por ciclo completo (20 s descendo + 20 s subindo)
+  gravityBatteryHz: 0.025,
+  // Limites do curso do contrapeso na rampa (0.14 = topo, 0.82 = base)
+  gravityMinU: 0.14,
+  gravityMaxU: 0.82,
+};
 
 export const ledGroups = [];
 let splashT = 0;
+let wheelWaterT = 0;
 const SEPARATION = { pig: 1.7, hen: 0.6, goat: 1.3 };
+
+const _UP = new THREE.Vector3(0, 1, 0);
+const _pTop = new THREE.Vector3();
+const _pBot = new THREE.Vector3();
+const _cDir = new THREE.Vector3();
+const _COS_TILT = Math.cos(BATTERY_RAMP.tiltRad);
+const _SIN_TILT = Math.sin(BATTERY_RAMP.tiltRad);
+
+/* bateria gravitacional: contrapeso desliza entre gravityMinU e gravityMaxU com 2 cabos dinâmicos */
+function tickGravityBattery(t) {
+  const wg = gravityBattery.weightGroup;
+  if (!wg) return;
+  const uMid = (LOTE3_ANIM.gravityMinU + LOTE3_ANIM.gravityMaxU) * 0.5;
+  const uAmp = (LOTE3_ANIM.gravityMaxU - LOTE3_ANIM.gravityMinU) * 0.5;
+  const u = uMid + uAmp * Math.sin(t * LOTE3_ANIM.gravityBatteryHz * Math.PI * 2);
+  const wy =
+    BATTERY_RAMP.y1 +
+    (BATTERY_RAMP.y2 - BATTERY_RAMP.y1) * u +
+    _COS_TILT * BATTERY_RAMP.normalOffset;
+  const wz =
+    BATTERY_RAMP.z1 +
+    (BATTERY_RAMP.z2 - BATTERY_RAMP.z1) * u +
+    _SIN_TILT * BATTERY_RAMP.normalOffset;
+  wg.position.set(BATTERY_RAMP.x, wy, wz);
+
+  const eyeY = wy + _SIN_TILT * 1.12;
+  const eyeZ = wz - _COS_TILT * 1.12;
+  const topY = 17.55 + _COS_TILT * 0.41;
+  const topZ = 44.28 + _SIN_TILT * 0.41;
+
+  for (let i = 0; i < gravityBattery.cables.length; i++) {
+    const c = gravityBattery.cables[i];
+    const cx = BATTERY_RAMP.x + c.dx;
+    _pTop.set(cx, topY, topZ);
+    _pBot.set(cx, eyeY, eyeZ);
+    _cDir.subVectors(_pBot, _pTop);
+    const len = _cDir.length();
+    if (len > 1e-4) {
+      c.m.position.copy(_pTop).addScaledVector(_cDir, 0.5);
+      _cDir.divideScalar(len);
+      c.m.quaternion.setFromUnitVectors(_UP, _cDir);
+      c.m.scale.set(1, len, 1);
+    }
+  }
+}
+
+/* fluxo contínuo de água nos canais ocos da roda d'água (.glb) */
+function tickWheelWater(dt, s) {
+  if (!wheelWaterGroup.visible) return;
+  wheelWaterT += dt * LOTE3_ANIM.waterFlowSpeed * (0.4 + s.flow * 1.2) * 0.45;
+  for (let i = 0; i < wheelWaterPulses.length; i++) {
+    const p = wheelWaterPulses[i];
+    const f = (p.phase + wheelWaterT) % 1;
+    const val = p.start + (p.end - p.start) * f;
+    if (p.axis === 'z') p.m.position.set(p.fixedA, p.fixedB, val);
+    else if (p.axis === 'x') p.m.position.set(val, p.fixedA, p.fixedB);
+    else p.m.position.set(p.fixedA, val, p.fixedB);
+  }
+}
 
 /* espuma do córrego */
 function tickFoam(dt, t, s) {
@@ -81,6 +157,19 @@ function tickFish(dt, t) {
   });
 }
 
+/* abelhas orbitando o apiário */
+function tickBees(dt, t) {
+  beeList.forEach(function (be) {
+    be.a += be.sp * dt;
+    const x = be.cx + Math.cos(be.a) * be.r,
+      z = be.cz + Math.sin(be.a * 1.4) * be.r,
+      dx = -Math.sin(be.a) * be.r * (be.sp > 0 ? 1 : -1),
+      dz = Math.cos(be.a * 1.4) * be.r * 1.4 * (be.sp > 0 ? 1 : -1);
+    be.g.position.set(x, be.baseY + Math.sin(t * 7 + be.a * 3) * 0.12, z);
+    be.g.rotation.y = Math.atan2(-dz, dx);
+  });
+}
+
 /* animais passeando */
 function tickAnimals(dt, t) {
   animals.forEach(function (a) {
@@ -137,12 +226,15 @@ function tickLights(t) {
 /* ================= ANIMAÇÃO ================= */
 surface.userData.tick = function (dt, t, s) {
   /* roda d'água e moinho em velocidade constante e suave */
-  const ws = (0.5 + s.flow * 1.6) * 0.8;
+  const ws = LOTE3_ANIM.waterwheelRadPerSec * (0.4 + s.flow * 1.2);
   wheelSpin.rotation.z -= dt * ws;
   rotor.rotation.z += dt * (0.5 + s.wind * 2.0);
   tickFoam(dt, t, s);
   tickSplash(dt, s);
+  tickWheelWater(dt, s);
+  tickGravityBattery(t);
   tickFish(dt, t);
+  tickBees(dt, t);
   tickAnimals(dt, t);
   separateAnimals();
   tickLights(t);

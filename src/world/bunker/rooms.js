@@ -19,24 +19,24 @@ const PART_TH = 0.3;
 const DOOR_H = 2.5;
 
 const ROOM_FLOOR = {
-  mestre: PAL.dark.navyBlack,
+  mestre: PAL.dark.charcoal,
   pais: PAL.wood.oak,
-  irma: PAL.light.linen,
+  irma: PAL.light.cream,
   sobrinha: PAL.light.cream,
-  convidado: PAL.wood.floorBoard,
-  estar: PAL.light.ivory,
+  convidado: K.soil,
+  estar: K.cal,
   cinema: PAL.dark.charcoal,
   enfermaria: K.white,
-  despensa: PAL.light.wheat,
-  adega: PAL.clay.sandGold,
+  despensa: K.sand,
+  adega: K.sand,
   hidroponia: PAL.paint.shutterGreen,
   oficina: K.concD,
   labs: K.ice,
   limpa: K.white,
-  datacenter: PAL.dark.graphite,
+  datacenter: K.black,
   suporte: K.conc,
   baterias: K.steel,
-  agua: PAL.glass.paleBlue,
+  agua: K.glass,
 };
 
 function addDoorFrame(axis, fixed, center, width, style) {
@@ -105,7 +105,7 @@ export function buildBunkerRooms() {
   /* 1. Pisos dos 18 ambientes (circulação já recebe piso em circulation.js); recuo 2 cm evita faces laterais coplanares */
   BUNKER_PLAN.salas.forEach((r) => {
     if (r.grupo === 'circulação') return;
-    const color = ROOM_FLOOR[r.id] ?? PAL.light.tileGrey;
+    const color = ROOM_FLOOR[r.id] ?? K.conc;
     tile(r.x1 + 0.02, r.z1 + 0.02, r.x2 - 0.02, r.z2 - 0.02, color);
   });
 

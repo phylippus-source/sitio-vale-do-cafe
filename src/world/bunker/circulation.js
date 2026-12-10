@@ -1,5 +1,5 @@
 /* Bunker · circulação (B1c): galeria principal, ramal, poço/escada até a escotilha na superfície, monta-carga e saída 2. */
-import { K, PAL } from '../../config/palette.js';
+import { K } from '../../config/palette.js';
 import { BUNKER_PLAN } from '../../data/bunker-plan.js';
 import { bunkerBatch, neonBatch, hatchBatch, FL, WB, NEON, CY, tile } from './shell.js';
 
@@ -9,7 +9,7 @@ function buildCorridor(r, withDucts) {
   const cx = (r.x1 + r.x2) / 2;
   const cz = (r.z1 + r.z2) / 2;
   const dz = r.z2 - r.z1;
-  tile(r.x1, r.z1, r.x2, r.z2, PAL.dark.slate);
+  tile(r.x1, r.z1, r.x2, r.z2, K.black);
   neonBatch.addBox(0.05, 0.05, dz - 0.4, NEON, r.x1 + 0.2, FL + WB - 0.14, cz);
   neonBatch.addBox(0.05, 0.05, dz - 0.4, CY, r.x2 - 0.2, FL + WB - 0.14, cz);
   if (!withDucts) return;
@@ -34,7 +34,7 @@ function buildEmergencyShaft(r) {
   const cz = (r.z1 + r.z2) / 2;
   const topY = -0.15;
   const shaftH = topY - FL;
-  tile(r.x1, r.z1, r.x2, r.z2, PAL.light.tileGrey);
+  tile(r.x1, r.z1, r.x2, r.z2, K.conc);
   bunkerBatch.addBox(2.0, 0.12, 2.0, K.steelD, cx, FL, cz);
   /* 4 pilares do poço 2×2 m subindo até a escotilha na superfície */
   [-0.92, 0.92].forEach((ox) => {
@@ -60,10 +60,10 @@ function buildFreightLift(r) {
   const cz = (r.z1 + r.z2) / 2;
   const topY = -0.4;
   const shaftH = topY - FL;
-  tile(r.x1, r.z1, r.x2, r.z2, PAL.light.tileGrey);
+  tile(r.x1, r.z1, r.x2, r.z2, K.conc);
   /* plataforma do monta-carga + guarda-corpos + 4 guias verticais até o teto/superfície */
   bunkerBatch.addBox(2.6, 0.18, 3.8, K.steelD, cx, FL + 0.06, cz);
-  bunkerBatch.addBox(2.4, 0.04, 3.6, PAL.dark.slate, cx, FL + 0.24, cz);
+  bunkerBatch.addBox(2.4, 0.04, 3.6, K.black, cx, FL + 0.24, cz);
   [-1.25, 1.25].forEach((ox) => {
     [-1.85, 1.85].forEach((oz) => {
       bunkerBatch.addBox(0.14, shaftH, 0.14, K.steel, cx + ox, FL, cz + oz);
@@ -76,7 +76,7 @@ function buildFreightLift(r) {
 
 function buildExitVestibule(r) {
   const cz = (r.z1 + r.z2) / 2;
-  tile(r.x1, r.z1, r.x2, r.z2, PAL.dark.slate);
+  tile(r.x1, r.z1, r.x2, r.z2, K.black);
   /* moldura e folha da porta blindada QBRN no acesso ao monta-carga (face x2) */
   bunkerBatch.addBox(0.28, 2.5, 2.2, K.steelD, r.x2 - 0.14, FL, cz);
   bunkerBatch.addBox(0.14, 2.2, 1.6, K.steel, r.x2 - 0.14, FL + 0.06, cz);

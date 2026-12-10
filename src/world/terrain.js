@@ -4,7 +4,7 @@ import { R, rr } from '../core/random.js';
 import { Batch } from '../core/Batch.js';
 import { slab } from '../core/geometry.js';
 import { FLOOR, LOT, STREAM, BUNKER, ROAD } from '../config/dimensions.js';
-import { K } from '../config/palette.js';
+import { K, PAL } from '../config/palette.js';
 import { STRATA } from '../data/terrain.js';
 import { BLOCK, BCIRC } from '../data/collision.js';
 import { surface } from './scene.js';
@@ -35,7 +35,7 @@ slab(waterBatch, STREAM.x1, LOT.z1, STREAM.x2, LOT.z2, -1.4, 0.85, K.white);
 
 /* linhas de estrato desenhadas e pedras nas faces do corte */
 (function () {
-  const ln = 0x3a2a1b;
+  const ln = PAL.wood.darkWalnut;
   const ys = [-8, -5, -2.4, -0.4];
   function stripX(x1, x2, z, y) {
     surfaceBatch.addBox(x2 - x1, 0.16, 0.07, ln, (x1 + x2) / 2, y - 0.08, z);
@@ -50,7 +50,7 @@ slab(waterBatch, STREAM.x1, LOT.z1, STREAM.x2, LOT.z2, -1.4, 0.85, K.white);
   });
   for (let k = 0; k < 46; k++) {
     const u = R();
-    const col = [0xc9c2b4, 0xa59d8f, 0xd6b48a, 0x7f8a94][k % 4];
+    const col = [K.stoneL, K.stone, K.woodL, K.steelD][k % 4];
     const y = rr(-9.6, -0.9);
     if (u < 0.34) {
       surfaceBatch.addSphere(1, col, rr(-49, 49), y, 75.0, rr(0.45, 1.1), rr(0.3, 0.7), 0.18);
@@ -116,8 +116,8 @@ path(-42, -9.5, -39, -2.5); /* acesso da estrada à zona de animais */
 path(-33, -18, -30, -14); /* passagem animais → núcleo Sisteminha */
 
 /* ---------- estrada de cascalho (plan/site.json: x -50..43, z -2,5..2,5) ---------- */
-const GRV = 0xe6dcc0;
-const RUT = 0xcbb98f;
+const GRV = PAL.light.cream;
+const RUT = K.stone;
 const roadW = ROAD.x2 - ROAD.x1;
 const roadCX = (ROAD.x1 + ROAD.x2) / 2;
 const roadCZ = (ROAD.z1 + ROAD.z2) / 2;
@@ -168,7 +168,7 @@ surfaceBatch.addBox(0.2, 3.0, 0.2, K.woodD, -48.1, 0, roadCZ - 5.4);
 surfaceBatch.addBox(0.6, 0.4, 0.9, K.red, -48.1, 3.0, roadCZ - 5.4);
 surfaceBatch.addBox(0.5, 0.08, 0.7, K.white, -48.1, 3.4, roadCZ - 5.4);
 surfaceBatch.addCylinder(0.09, 4.2, K.steelD, -47.9, 0, roadCZ + 5.2, 6);
-surfaceBatch.addSphere(1, 0xfff1b8, -47.9, 4.4, roadCZ + 5.2, 0.35, 0.35, 0.35);
+surfaceBatch.addSphere(1, PAL.light.warmGlow, -47.9, 4.4, roadCZ + 5.2, 0.35, 0.35, 0.35);
 surfaceBatch.addBox(0.7, 0.1, 0.7, K.black, -47.9, 4.2, roadCZ + 5.2);
 surfaceBatch.addBox(0.7, 1.1, 3.4, K.stone, GX0, 0, roadCZ - 5.3);
 surfaceBatch.addBox(0.7, 1.1, 3.4, K.stone, GX0, 0, roadCZ + 5.4);
@@ -252,6 +252,6 @@ for (let pq = 0; pq < 28; pq++) {
   [-1.7, 2.5, 0.65],
   [2.7, -1.8, 0.55],
 ].forEach(function (l) {
-  surfaceBatch.addCylinder(l[2], 0.04, 0x45b84a, pondX + l[0], 0.3, pondZ + l[1], 10);
+  surfaceBatch.addCylinder(l[2], 0.04, PAL.flora.leafGreen, pondX + l[0], 0.3, pondZ + l[1], 10);
 });
 surfaceBatch.addSphere(1, K.pink, pondX - 2.6, 0.42, pondZ - 1.2, 0.28, 0.24, 0.28);

@@ -5,6 +5,8 @@ import {
   toonMat,
   unlitMat,
   hullMat,
+  hullInstancedMat,
+  isHullMat,
   waterMat,
   pondMat,
 } from '../../src/core/materials.js';
@@ -43,6 +45,15 @@ describe('core/materials', () => {
 
   it('o shader do contorno lê o atributo snormal', () => {
     expect(hullMat.vertexShader).toContain('attribute vec3 snormal');
+  });
+
+  it('hullInstancedMat suporta malhas instanciadas e compartilha uniforms com hullMat', () => {
+    expect(hullInstancedMat.vertexShader).toContain('USE_INSTANCING');
+    expect(hullInstancedMat.vertexShader).toContain('instanceMatrix');
+    expect(hullInstancedMat.uniforms).toBe(hullMat.uniforms);
+    expect(isHullMat(hullMat)).toBe(true);
+    expect(isHullMat(hullInstancedMat)).toBe(true);
+    expect(isHullMat(toonMat)).toBe(false);
   });
 
   it('água e lagoa usam as cores da paleta em espaço linear', () => {

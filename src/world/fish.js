@@ -13,12 +13,12 @@ export const fishList = [];
 (function () {
   const b = new Batch();
   b.addGeometry(coneG(3), K.orange, 0.15, 0.1, 0, [0.28, 0.9, 0.14], [0, 0, -Math.PI / 2]);
-  b.addGeometry(coneG(3), 0xffd9a0, -0.6, 0.1, 0, [0.22, 0.4, 0.1], [0, 0, Math.PI / 2]);
+  b.addGeometry(coneG(3), PAL.light.warmGlow, -0.6, 0.1, 0, [0.22, 0.4, 0.1], [0, 0, Math.PI / 2]);
   const f1 = new THREE.Group();
   b.build(f1);
   const b2 = new Batch();
   b2.addGeometry(coneG(3), K.white, 0.15, 0.1, 0, [0.28, 0.9, 0.14], [0, 0, -Math.PI / 2]);
-  b2.addGeometry(coneG(3), PAL.glass.iceBlue, -0.6, 0.1, 0, [0.22, 0.4, 0.1], [0, 0, Math.PI / 2]);
+  b2.addGeometry(coneG(3), K.glass, -0.6, 0.1, 0, [0.22, 0.4, 0.1], [0, 0, Math.PI / 2]);
   const f2 = new THREE.Group();
   b2.build(f2);
   for (let i = 0; i < 8; i++) {

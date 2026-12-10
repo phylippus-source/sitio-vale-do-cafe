@@ -1,5 +1,6 @@
 /* Cria o renderizador WebGL; devolve null se o aparelho não suportar. */
 import * as THREE from 'three';
+import { PAL } from '../config/palette.js';
 
 const SMALL_SCREEN_PX = 640;
 const PIXEL_RATIO_SMALL = 1.5; /* celulares de entrada (moto g52): 1,5× poupa a GPU */
@@ -20,7 +21,7 @@ export function createRenderer(host) {
   renderer.setPixelRatio(
     Math.min(window.devicePixelRatio || 1, smallScreen ? PIXEL_RATIO_SMALL : PIXEL_RATIO_LARGE),
   );
-  renderer.setClearColor(0x000000, 0);
+  renderer.setClearColor(PAL.dark.void, 0);
   renderer.outputEncoding = THREE.sRGBEncoding;
   host.appendChild(renderer.domElement);
   return renderer;

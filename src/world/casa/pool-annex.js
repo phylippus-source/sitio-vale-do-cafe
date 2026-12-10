@@ -27,10 +27,10 @@ export function addPoolAnnexBase() {
   casaBaseBatch.addBox(4.72, 0.2, 1.48, MARB, 16.86, GF - 0.2, 8.98);
   /* fundo e bordas internas do tanque 5 × 18 m (x: 14,50..19,22 · z: -9,72..8,20) */
   casaBaseBatch.addBox(4.72, 0.14, 17.92, AZB, 16.86, GF - 0.72, -0.76);
-  casaBaseBatch.addBox(0.14, 0.64, 17.92, PAL.water.trough, 14.57, GF - 0.66, -0.76);
-  casaBaseBatch.addBox(0.14, 0.64, 17.92, PAL.water.trough, 19.15, GF - 0.66, -0.76);
-  casaBaseBatch.addBox(4.44, 0.64, 0.14, PAL.water.trough, 16.86, GF - 0.66, -9.65);
-  casaBaseBatch.addBox(4.44, 0.64, 0.14, PAL.water.trough, 16.86, GF - 0.66, 8.13);
+  casaBaseBatch.addBox(0.14, 0.64, 17.92, K.water, 14.57, GF - 0.66, -0.76);
+  casaBaseBatch.addBox(0.14, 0.64, 17.92, K.water, 19.15, GF - 0.66, -0.76);
+  casaBaseBatch.addBox(4.44, 0.64, 0.14, K.water, 16.86, GF - 0.66, -9.65);
+  casaBaseBatch.addBox(4.44, 0.64, 0.14, K.water, 16.86, GF - 0.66, 8.13);
 }
 
 /* Paredes envidraçadas (oeste, norte e sul) e molduras em branco-cal */
@@ -61,9 +61,9 @@ export function addPoolAnnexWalls() {
     [0.3, 5.0],
     [6.3, 4.6],
   ].forEach(([mz, len]) => {
-    casaWallBatch.addBox(0.08, 2.74, len - 0.08, PAL.glass.iceBlue, X2, GF + 0.63, mz);
+    casaWallBatch.addBox(0.08, 2.74, len - 0.08, K.glass, X2, GF + 0.63, mz);
   });
-  casaWallBatch.addBox(5.32, 2.84, 0.08, PAL.glass.iceBlue, 15.9, GF + 0.53, Z2);
+  casaWallBatch.addBox(5.32, 2.84, 0.08, K.glass, 15.9, GF + 0.53, Z2);
   /* cunhais externos do puxadinho */
   [Z1, Z2].forEach((cz) => {
     casaWallBatch.addBox(0.7, PH + 0.16, 0.7, WHT, X2, GF - 0.16, cz);
@@ -89,8 +89,8 @@ export function addPoolAnnexInterior() {
   /* 3 espreguiçadeiras ao longo do deck leste */
   [-5.5, -1.5, 2.5].forEach((lz) => {
     casaInteriorBatch.addBox(0.8, 0.34, 1.8, K.woodL, 13.55, GF + 0.01, lz);
-    casaInteriorBatch.addBox(0.74, 0.1, 1.7, PAL.light.ivory, 13.55, GF + 0.35, lz);
-    casaInteriorBatch.addBox(0.74, 0.35, 0.18, PAL.light.ivory, 13.55, GF + 0.42, lz - 0.72);
+    casaInteriorBatch.addBox(0.74, 0.1, 1.7, K.cal, 13.55, GF + 0.35, lz);
+    casaInteriorBatch.addBox(0.74, 0.35, 0.18, K.cal, 13.55, GF + 0.42, lz - 0.72);
   });
   /* trocador de calor / bomba solar no canto sul do deck */
   casaInteriorBatch.addBox(1.1, 1.2, 0.75, K.steel, 13.55, GF + 0.01, -9.0);
@@ -113,7 +113,7 @@ export function addPoolAnnexRoof() {
   /* águas laterais opacas e claraboia translúcida central */
   casaRoofBatch.addBox(1.4, 0.18, CASA.poolD + 1.2, K.roof, X1 + 0.72, rb + 0.08, 0);
   casaRoofBatch.addBox(1.4, 0.18, CASA.poolD + 1.2, K.roof, X2 - 0.3, rb + 0.08, 0);
-  casaRoofBatch.addBox(4.6, 0.12, CASA.poolD + 0.8, PAL.glass.iceBlue, cx + 0.22, rb + 0.16, 0);
+  casaRoofBatch.addBox(4.6, 0.12, CASA.poolD + 0.8, K.glass, cx + 0.22, rb + 0.16, 0);
   casaRoofBatch.addBox(CASA.poolW + 0.8, 0.22, 0.26, WHT, cx + 0.2, rb - 0.04, Z2 + 0.55);
   casaRoofBatch.addBox(CASA.poolW + 0.8, 0.22, 0.26, WHT, cx + 0.2, rb - 0.04, Z1 - 0.55);
 }

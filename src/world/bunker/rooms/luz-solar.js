@@ -27,7 +27,7 @@ function addSolarTube(tube) {
   hatchBatch.addCylinder(radius + 0.16, 0.08, K.steelD, x, 0.015, z, 14);
   hatchBatch.addCylinder(radius + 0.1, 0.08, K.steel, x, 0.1, z, 14);
   hatchBatch.addCylinder(radius + 0.04, 0.1, K.steelD, x, 0.185, z, 14);
-  hatchBatch.addSphere(radius * 0.85, PAL.glass.iceBlue, x, 0.44, z, 1, 0.52, 1, 1);
+  hatchBatch.addSphere(radius * 0.85, K.glass, x, 0.44, z, 1, 0.52, 1, 1);
   addHeliostatMirror(x, z, radius, heliostatTilt, heliostatYaw);
 
   /* Duto vertical refletivo atravessando os 7 m de terra + laje, sem tocar y = 0.0 nem y = -7.0 */
@@ -45,7 +45,7 @@ function addFiberConcentrator(conc) {
   hatchBatch.addCylinder(radius + 0.08, 0.08, K.steelD, x, 0.015, z, 14);
   hatchBatch.addCylinder(radius, 0.14, K.steel, x, 0.1, z, 14);
   hatchBatch.addCylinder(radius - 0.06, 0.04, K.steelD, x, 0.245, z, 14);
-  hatchBatch.addSphere(radius - 0.1, PAL.glass.iceBlue, x, 0.42, z, 1, 0.48, 1, 1);
+  hatchBatch.addSphere(radius - 0.1, K.glass, x, 0.42, z, 1, 0.48, 1, 1);
   hatchBatch.addCylinder(0.03, 0.28, K.steelD, x, 0.29, z - radius - 0.06, 6);
   hatchBatch.setOrigin(x, 0.59, z, 0.15);
   hatchBatch.addBox(0.32, 0.03, 0.28, K.steel, 0, -0.052, -0.014, [0.35, 0, 0]);
@@ -70,7 +70,7 @@ function addFiberCorridors() {
 
   /* Difusores de luz solar por fibra a cada 4.0 m */
   diffusers.forEach((d) => {
-    const color = d.warm ? PAL.light.warmGlow : PAL.light.ivory;
+    const color = d.warm ? PAL.light.warmGlow : K.cal;
     glowBatch.addCylinder(diffuserRadius, 0.03, color, d.x, CEIL_Y - 0.125, d.z, 12);
   });
 

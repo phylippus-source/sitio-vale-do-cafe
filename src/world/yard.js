@@ -4,7 +4,7 @@ import { C } from '../core/color.js';
 import { GX, cylG } from '../core/geometries.js';
 import { Batch } from '../core/Batch.js';
 import { GALPAO } from '../config/dimensions.js';
-import { K, PAL } from '../config/palette.js';
+import { K, TERRA, PAL } from '../config/palette.js';
 import { surface, addCollider } from './scene.js';
 
 /* ================= GALPÃO TÉCNICO COM LAJE-JARDIM E PÁTIO ================= */
@@ -50,7 +50,7 @@ function toolbox(b, x, z, ry, lv) {
   for (let l = 0; l < (lv || 2); l++) {
     b.addBox(1.0, 0.5, 0.55, K.red, 0, l * 0.5, 0);
     b.addBox(0.55, 0.06, 0.07, K.steel, 0, l * 0.5 + 0.4, 0.3);
-    b.addBox(1.02, 0.04, 0.57, K.redD || 0xa82a20, 0, l * 0.5 + 0.24, 0);
+    b.addBox(1.02, 0.04, 0.57, PAL.fabric.brickRed, 0, l * 0.5 + 0.24, 0);
   }
   b.setOrigin(0, 0, 0, 0);
 }
@@ -92,7 +92,7 @@ for (let gb = 0; gb < 3; gb++) {
   for (let gp = 0; gp < 4; gp++) {
     yardBatch.addSphere(
       1,
-      [PAL.flora.leafGreen, PAL.flora.cropGreenB, PAL.flora.fernGreen][(gb + gp) % 3],
+      [PAL.flora.leafGreen, K.green, K.tuft][(gb + gp) % 3],
       bx - 0.8 + (gp % 2) * 1.6,
       ROOF_Y + 0.65,
       SHED_Z - 0.9 + ((gp / 2) | 0) * 1.8,
@@ -104,10 +104,10 @@ for (let gb = 0; gb < 3; gb++) {
 }
 /* vasos com frutíferas anãs na extremidade oeste da laje-jardim */
 [10.4, 13.0].forEach(function (vz) {
-  yardBatch.addCylinder(0.5, 0.55, PAL.clay.terracotta, 16.0, ROOF_Y + 0.01, vz, 8, 0.38);
+  yardBatch.addCylinder(0.5, 0.55, TERRA, 16.0, ROOF_Y + 0.01, vz, 8, 0.38);
   yardBatch.addCylinder(0.08, 0.9, K.woodD, 16.0, ROOF_Y + 0.56, vz, 5);
   yardBatch.addSphere(0.75, PAL.flora.leafGreen, 16.0, ROOF_Y + 1.5, vz, 1, 0.9, 1);
-  yardBatch.addSphere(0.16, PAL.flora.pumpkin, 16.35, ROOF_Y + 1.4, vz + 0.25, 1, 1, 1);
+  yardBatch.addSphere(0.16, K.orange, 16.35, ROOF_Y + 1.4, vz + 0.25, 1, 1, 1);
 });
 /* colisões das paredes do galpão */
 addCollider(3.2, 14.1, 17.8, 14.5);
@@ -120,7 +120,7 @@ addCollider(3.2, 9.1, 3.6, 14.5);
 ].forEach(function (p) {
   yardBatch.addCylinder(0.12, 5.6, K.steelD, p[0], 0.2, p[1], 6);
   yardBatch.addBox(0.8, 0.2, 0.5, K.steel, p[0], 5.6, p[1]);
-  yardBatch.addBox(0.6, 0.06, 0.3, 0xfff6c9, p[0], 5.54, p[1]);
+  yardBatch.addBox(0.6, 0.06, 0.3, PAL.light.warmGlow, p[0], 5.54, p[1]);
 });
 
 /* minicarregadeira (skid steer) — sob o galpão */
@@ -140,7 +140,7 @@ addCollider(3.2, 9.1, 3.6, 14.5);
   ].forEach(function (p) {
     b.addBox(0.1, 1.3, 0.1, K.yellow, p[0], 1.45, p[1]);
   });
-  b.addBox(1.1, 1.0, 1.1, PAL.glass.paleBlue, 0, 1.45, 0.0);
+  b.addBox(1.1, 1.0, 1.1, K.glass, 0, 1.45, 0.0);
   b.addBox(1.4, 0.1, 0.1, K.black, 0, 1.1, 0.62);
   b.addBeam([-0.82, 1.0, -0.7], [-0.82, 0.9, 1.9], 0.1, K.yellow, 6);
   b.addBeam([0.82, 1.0, -0.7], [0.82, 0.9, 1.9], 0.1, K.yellow, 6);
@@ -166,7 +166,7 @@ addCollider(3.2, 9.1, 3.6, 14.5);
   b.addGeometry(cylG(1, 16), K.black, 0, 1.15, 0, [1.25, 0.12, 1.25]);
   b.addBox(1.9, 0.95, 2.2, K.orange, 0, 1.2, -0.3);
   b.addBox(1.7, 0.75, 0.85, K.black, 0, 2.15, -1.05);
-  b.addBox(0.95, 1.4, 0.95, PAL.glass.paleBlue, -0.48, 2.15, 0.35);
+  b.addBox(0.95, 1.4, 0.95, K.glass, -0.48, 2.15, 0.35);
   b.addBox(1.15, 0.1, 1.15, K.orange, -0.48, 3.55, 0.35);
   b.addBox(0.1, 1.4, 0.1, K.orange, -0.9, 2.15, 0.8);
   b.addBox(1.15, 0.68, 0.48, K.black, 0, 1.4, -1.4);
@@ -211,11 +211,11 @@ cart(yardBatch, 15.6, 12.0, 0.1, K.orange);
   b.setOrigin(X, 0.2, Z, RY);
   b.addBox(1.9, 1.5, 3.1, K.white, 0, 0.5, -0.6);
   b.addBox(1.85, 1.0, 1.3, K.white, 0, 0.5, 1.6);
-  b.addBox(1.7, 0.6, 0.1, PAL.glass.paleBlue, 0, 1.35, 2.25);
+  b.addBox(1.7, 0.6, 0.1, K.glass, 0, 1.35, 2.25);
   b.addBox(1.95, 0.12, 4.6, K.blue, 0, 0.7, 0.2);
-  b.addBox(1.6, 0.5, 0.1, PAL.glass.paleBlue, 0, 1.4, 0.95);
-  b.addBox(0.1, 0.5, 1.0, PAL.glass.paleBlue, 0.93, 1.2, 1.6);
-  b.addBox(0.1, 0.5, 1.0, PAL.glass.paleBlue, -0.93, 1.2, 1.6);
+  b.addBox(1.6, 0.5, 0.1, K.glass, 0, 1.4, 0.95);
+  b.addBox(0.1, 0.5, 1.0, K.glass, 0.93, 1.2, 1.6);
+  b.addBox(0.1, 0.5, 1.0, K.glass, -0.93, 1.2, 1.6);
   [
     [-0.95, 1.5],
     [0.95, 1.5],
@@ -286,7 +286,7 @@ beacons.forEach(function (bc) {
   bc.mesh = m;
   const bar = new THREE.Mesh(
     new THREE.BoxGeometry(0.9, 0.06, 0.12),
-    new THREE.MeshBasicMaterial({ color: C(PAL.light.butter) }),
+    new THREE.MeshBasicMaterial({ color: C(PAL.light.warmGlow) }),
   );
   bar.position.copy(m.position);
   surface.add(bar);

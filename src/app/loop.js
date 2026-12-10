@@ -1,7 +1,7 @@
 /* Laço de animação: qualidade adaptativa, suavização da vista, câmera, bússola, abertura do corte e desenho. */
 import * as THREE from 'three';
 import { clamp, smooth } from '../core/math.js';
-import { hullMat } from '../core/materials.js';
+import { isHullMat } from '../core/materials.js';
 import { UF } from '../config/dimensions.js';
 import { $, reduce } from './page.js';
 import { surface, diorama, camera, renderer, SUNDIR, sun, scene } from '../world/scene.js';
@@ -44,7 +44,7 @@ function autoQ(raw) {
       resize();
     } else
       scene.traverse(function (o) {
-        if (o.material === hullMat) o.visible = false;
+        if (isHullMat(o.material)) o.visible = false;
       });
   }
 }
@@ -153,7 +153,7 @@ function updateCutaway() {
   roofMat.depthWrite = ro > 0.6;
   [casaRoofG, barnRoofG].forEach(function (g) {
     g.traverse(function (c) {
-      if (c.material === hullMat) c.visible = ro > 0.6;
+      if (isHullMat(c.material)) c.visible = ro > 0.6;
     });
   });
   casaWalls.scale.y = 1 - 0.62 * wcut;

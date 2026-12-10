@@ -13,7 +13,7 @@ const _nm3 = new THREE.Matrix3();
 const _Y = new THREE.Vector3(0, 1, 0);
 
 /* Normais suavizadas por posição (para o casco de contorno não abrir nas quinas). */
-function smoothNormals(pos, nor) {
+export function smoothNormals(pos, nor) {
   const n = pos.length / 3;
   const map = new Map();
   const out = new Float32Array(pos.length);

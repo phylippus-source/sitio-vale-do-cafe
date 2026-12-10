@@ -1,5 +1,6 @@
 /* Acabamento da cena: monta o bunker (depois de todo o mundo) e a sombra falsa chapada sob a maquete. */
 import * as THREE from 'three';
+import { PAL } from '../config/palette.js';
 import { diorama } from './scene.js';
 import { buildBunker } from './bunker/index.js';
 
@@ -12,7 +13,7 @@ buildBunker();
   const m = new THREE.Mesh(
     new THREE.PlaneGeometry(1, 1),
     new THREE.MeshBasicMaterial({
-      color: 0x2a2018,
+      color: PAL.wood.darkWalnut,
       transparent: true,
       opacity: 0.12,
       depthWrite: false,

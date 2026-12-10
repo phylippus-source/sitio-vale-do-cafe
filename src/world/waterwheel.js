@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { GX, cylG } from '../core/geometries.js';
 import { Batch } from '../core/Batch.js';
 import { BARN_ORIGIN, BARN } from '../config/dimensions.js';
-import { K, PAL } from '../config/palette.js';
+import { K } from '../config/palette.js';
 import { surface } from './scene.js';
 
 /* ================= RODA D'ÁGUA OVERSHOT + BICAME DE 5 M ================= */
@@ -21,7 +21,7 @@ wheelG.add(wheelSpin);
   const b = new Batch();
   const WR = 2.5;
   const WW = 2.6;
-  const dark = PAL.wood.ebony;
+  const dark = K.soilD;
   [-WW / 2, WW / 2].forEach(function (z) {
     b.addGeometry(GX.tor, dark, 0, 0, z, [WR, WR, 3.0]);
     b.addGeometry(GX.tor, dark, 0, 0, z, [WR - 0.45, WR - 0.45, 3.0]);

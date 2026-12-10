@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { rr } from '../core/random.js';
 import { C } from '../core/color.js';
 import { waterMat, pondMat } from '../core/materials.js';
-import { PAL } from '../config/palette.js';
+import { K } from '../config/palette.js';
 import { surface } from './scene.js';
 import { waterBatch, pondBatch, surfaceBatch } from './terrain.js';
 
@@ -13,7 +13,7 @@ pondBatch.build(surface, { mat: pondMat });
 surfaceBatch.build(surface);
 export const foam = [];
 (function () {
-  const gm = new THREE.MeshBasicMaterial({ color: PAL.light.white });
+  const gm = new THREE.MeshBasicMaterial({ color: K.white });
   for (let i = 0; i < 26; i++) {
     const m = new THREE.Mesh(new THREE.BoxGeometry(rr(0.8, 2.0), 0.06, 0.12), gm);
     const zr = i < 14 ? [-74, -4] : [6, 74];
@@ -25,9 +25,9 @@ export const foam = [];
 export const splash = [],
   splashGeo = new THREE.BoxGeometry(0.22, 0.22, 0.22),
   splashMats = [
-    new THREE.MeshBasicMaterial({ color: PAL.light.white }),
-    new THREE.MeshBasicMaterial({ color: C(0x8fdcf5) }),
-    new THREE.MeshBasicMaterial({ color: C(0x4cc6f2) }),
+    new THREE.MeshBasicMaterial({ color: K.white }),
+    new THREE.MeshBasicMaterial({ color: C(K.glass) }),
+    new THREE.MeshBasicMaterial({ color: C(K.water) }),
   ];
 for (let sI = 0; sI < 34; sI++) {
   const sm = new THREE.Mesh(splashGeo, splashMats[sI % 3]);

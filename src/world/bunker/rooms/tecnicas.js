@@ -34,8 +34,8 @@ function addCo2Scrubber(rect) {
   const beds = [
     [sx - 0.6, sz - 0.7, K.steel, K.orange],
     [sx + 0.6, sz - 0.7, K.steel, K.orange],
-    [sx - 0.6, sz + 0.7, PAL.metal.blueSteel, CY],
-    [sx + 0.6, sz + 0.7, PAL.metal.blueSteel, CY],
+    [sx - 0.6, sz + 0.7, K.steelD, CY],
+    [sx + 0.6, sz + 0.7, K.steelD, CY],
   ];
   beds.forEach(([bx, bz, col, ringCol]) => {
     bunkerBatch.addCylinder(0.32, 1.95, col, bx, BASE_Y + 0.105, bz, 14);
@@ -156,13 +156,13 @@ function addO2AndGasPanel(rect) {
     8,
   );
   bunkerBatch.addBox(1.4, 1.55, 0.85, K.steel, x1 + 1.15, BASE_Y, z2 - 2.95);
-  bunkerBatch.addBox(0.55, 0.65, 0.04, PAL.glass.iceBlue, x1 + 1.15, BASE_Y + 0.7, z2 - 2.485);
+  bunkerBatch.addBox(0.55, 0.65, 0.04, K.glass, x1 + 1.15, BASE_Y + 0.7, z2 - 2.485);
   addCollider(x1 + 0.2, z2 - 3.42, x1 + 2.32, z2 - 0.55, 'u');
 
   /* painel de gases O2/CO2/H2/CO no setor nordeste */
   const px = x1 + 8.6;
   const pz = z2 - 1.05;
-  bunkerBatch.addBox(3.4, 2.15, 0.72, PAL.dark.graphite, px, BASE_Y, pz);
+  bunkerBatch.addBox(3.4, 2.15, 0.72, K.black, px, BASE_Y, pz);
   [CY, GRN, PAL.neon.amber, CY].forEach((col, i) => {
     const sx = px - 1.14 + i * 0.76;
     neonBatch.addBox(0.56, 0.42, 0.03, col, sx, BASE_Y + 1.38, pz - 0.395);
@@ -194,8 +194,8 @@ function buildLifeSupportRoom() {
   addSodaLimeRack(rect);
   addHvacQbrn(rect);
   addO2AndGasPanel(rect);
-  glowBatch.addBox(0.06, 0.05, 7.6, PAL.light.white, rect.x1 + 4.3, CEIL_STRIP_Y, rect.z1 + 6.0);
-  glowBatch.addBox(7.2, 0.05, 0.06, PAL.light.white, rect.x1 + 7.2, CEIL_STRIP_Y, rect.z1 + 6.0);
+  glowBatch.addBox(0.06, 0.05, 7.6, K.white, rect.x1 + 4.3, CEIL_STRIP_Y, rect.z1 + 6.0);
+  glowBatch.addBox(7.2, 0.05, 0.06, K.white, rect.x1 + 7.2, CEIL_STRIP_Y, rect.z1 + 6.0);
 }
 
 /* ---------- 2. BATERIAS OPzS (4 fileiras + exaustores Ex N+1 + inversores/BMS) ---------- */
@@ -218,7 +218,7 @@ function addOpzsRackRow(xA, xB, rz) {
     bunkerBatch.addBox(len - 0.14, 0.05, 0.62, K.steel, cx, sy, rz);
     for (let i = 0; i < cells; i++) {
       const vx = xA + 0.38 + (i * (len - 0.76)) / (cells - 1);
-      bunkerBatch.addBox(0.4, 0.6, 0.48, PAL.glass.paleBlue, vx, sy + 0.055, rz);
+      bunkerBatch.addBox(0.4, 0.6, 0.48, K.glass, vx, sy + 0.055, rz);
       bunkerBatch.addBox(0.36, 0.06, 0.44, K.black, vx, sy + 0.655, rz);
       bunkerBatch.addCylinder(0.04, 0.07, K.white, vx, sy + 0.72, rz, 8);
     }
@@ -294,7 +294,7 @@ function addBatteryInvertersAndDryShelf(rect) {
   /* 3 gabinetes de inversores/BMS no quadrante nordeste */
   [x1 + 8.0, x1 + 9.25, x1 + 10.5].forEach((ix, idx) => {
     const iz = z2 - 1.1;
-    bunkerBatch.addBox(0.95, 2.15, 0.72, PAL.dark.graphite, ix, BASE_Y, iz);
+    bunkerBatch.addBox(0.95, 2.15, 0.72, K.black, ix, BASE_Y, iz);
     neonBatch.addBox(0.42, 0.32, 0.03, idx === 1 ? GRN : CY, ix, BASE_Y + 1.45, iz - 0.395);
     [ledBatchA, ledBatchB, ledBatchC][idx % 3].addBox(
       0.55,
@@ -327,7 +327,7 @@ function addBatteryInvertersAndDryShelf(rect) {
     const sy = BASE_Y + 0.14 + s * 0.62;
     bunkerBatch.addBox(2.96, 0.05, 0.64, K.woodL, dx, sy, dz);
     for (let i = 0; i < 6; i++) {
-      const col = s === 2 ? K.blue : PAL.light.tileGrey;
+      const col = s === 2 ? K.blue : K.conc;
       bunkerBatch.addBox(0.32, 0.4, 0.42, col, dx - 1.2 + i * 0.48, sy + 0.055, dz);
     }
   }
@@ -344,7 +344,7 @@ function buildBatteryRoom() {
   });
   addBatteryExhaustAndSafety(rect);
   addBatteryInvertersAndDryShelf(rect);
-  glowBatch.addBox(8.6, 0.05, 0.06, PAL.light.white, x1 + 6.0, CEIL_STRIP_Y, z1 + 6.75);
+  glowBatch.addBox(8.6, 0.05, 0.06, K.white, x1 + 6.0, CEIL_STRIP_Y, z1 + 6.75);
 }
 
 /* ---------- 3. ÁGUA (4 cisternas 8m3 térmico + 90d potável + ETA + UV + bombas N+1) ---------- */
@@ -356,7 +356,7 @@ function addWaterTank(tx, tz, rad, h, bandCol) {
   bunkerBatch.addCylinder(rad + 0.03, 0.12, bandCol, tx, BASE_Y + 1.62, tz, 18);
   bunkerBatch.addCylinder(0.28, 0.1, K.steelD, tx, BASE_Y + 0.09 + h, tz, 12);
   bunkerBatch.addBeam([tx, BASE_Y + 0.14 + h, tz], [tx, CEIL_DUCT_Y, tz], 0.07, bandCol, 8);
-  bunkerBatch.addBox(0.12, 1.25, 0.04, PAL.glass.iceBlue, tx, BASE_Y + 0.62, tz - rad - 0.03);
+  bunkerBatch.addBox(0.12, 1.25, 0.04, K.glass, tx, BASE_Y + 0.62, tz - rad - 0.03);
   neonBatch.addBox(0.06, 1.05, 0.03, CY, tx, BASE_Y + 0.72, tz - rad - 0.075);
   addCollider(tx - rad - 0.08, tz - rad - 0.08, tx + rad + 0.08, tz + rad + 0.08, 'u');
 }
@@ -460,7 +460,7 @@ function addPumpsAndDrainage(rect) {
     8,
   );
   /* painel hidráulico + drenagem */
-  bunkerBatch.addBox(0.68, 1.92, 1.25, PAL.dark.graphite, x2 - 0.95, BASE_Y, z1 + 2.05);
+  bunkerBatch.addBox(0.68, 1.92, 1.25, K.black, x2 - 0.95, BASE_Y, z1 + 2.05);
   neonBatch.addBox(0.03, 0.42, 0.55, CY, x2 - 1.325, BASE_Y + 1.25, z1 + 2.05);
   ledBatchA.addBox(0.03, 0.08, 0.85, GRN, x2 - 1.325, BASE_Y + 0.92, z1 + 2.05);
   addCollider(px - 0.88, z1 + 1.35, x2 - 0.55, pz + 1.08, 'u');
@@ -480,7 +480,7 @@ function buildWaterRoom() {
   addTreatmentSkid(rect);
   addPumpsAndDrainage(rect);
   const cx = (rect.x1 + rect.x2) / 2;
-  glowBatch.addBox(0.06, 0.05, 9.6, PAL.light.white, cx, CEIL_STRIP_Y, rect.z1 + 6.4);
+  glowBatch.addBox(0.06, 0.05, 9.6, K.white, cx, CEIL_STRIP_Y, rect.z1 + 6.4);
 }
 
 /* ---------- 4. DATACENTER (6 tanques imersão óleo + storage 4,2 PB + trocador + Aura OS) ---------- */
@@ -488,7 +488,7 @@ function buildWaterRoom() {
 function addImmersionTank(tx, tz, idx, aisleSide) {
   bunkerBatch.addBox(1.96, 0.14, 1.38, K.steelD, tx, BASE_Y, tz);
   bunkerBatch.addBox(1.9, 0.86, 1.32, K.steel, tx, BASE_Y + 0.145, tz);
-  bunkerBatch.addBox(1.74, 0.06, 1.16, PAL.glass.iceBlue, tx, BASE_Y + 1.01, tz);
+  bunkerBatch.addBox(1.74, 0.06, 1.16, K.glass, tx, BASE_Y + 1.01, tz);
   glowBatch.addBox(1.58, 0.03, 1.0, idx % 2 === 0 ? CY : GRN, tx, BASE_Y + 1.075, tz);
   const lx = tx + aisleSide * 0.995;
   [ledBatchA, ledBatchB, ledBatchC][idx % 3].addBox(
@@ -507,11 +507,11 @@ function addStorageAndExchanger(rect) {
   const { x1, x2, z1, z2 } = rect;
   /* 5 racks de storage offline (4,2 PB) junto à parede norte */
   const leds = [ledBatchA, ledBatchB, ledBatchC];
-  const cols = [CY, GRN, PAL.flora.violet, PAL.neon.amber];
+  const cols = [CY, GRN, PAL.neon.violet, PAL.neon.amber];
   for (let i = 0; i < 5; i++) {
     const rx = x1 + 1.5 + i * 1.35;
     const rz = z2 - 0.95;
-    bunkerBatch.addBox(0.95, 2.25, 0.86, PAL.dark.graphite, rx, BASE_Y, rz);
+    bunkerBatch.addBox(0.95, 2.25, 0.86, K.black, rx, BASE_Y, rz);
     for (let j = 0; j < 8; j++) {
       for (let k = 0; k < 3; k++) {
         leds[(i + j + k) % 3].addBox(
@@ -569,7 +569,7 @@ function addAuraConsole(rect) {
   const { x2, z1 } = rect;
   const cx = x2 - 1.55;
   const cz = z1 + 1.1;
-  bunkerBatch.addBox(1.8, 0.06, 0.72, PAL.dark.navyBlack, cx, BASE_Y + 0.74, cz);
+  bunkerBatch.addBox(1.8, 0.06, 0.72, PAL.dark.charcoal, cx, BASE_Y + 0.74, cz);
   [-0.82, 0.82].forEach((ox) => {
     bunkerBatch.addBox(0.08, 0.735, 0.64, K.steelD, cx + ox, BASE_Y, cz);
   });
@@ -594,7 +594,7 @@ function addAuraConsole(rect) {
   });
   bunkerBatch.addCylinder(0.24, 0.04, K.steelD, cx, BASE_Y, cz + 0.72, 10);
   bunkerBatch.addCylinder(0.05, 0.44, K.steelD, cx, BASE_Y + 0.045, cz + 0.72, 8);
-  bunkerBatch.addBox(0.46, 0.08, 0.46, PAL.dark.deviceBlack, cx, BASE_Y + 0.49, cz + 0.72);
+  bunkerBatch.addBox(0.46, 0.08, 0.46, PAL.dark.charcoal, cx, BASE_Y + 0.49, cz + 0.72);
   addCollider(cx - 0.94, cz - 0.42, cx + 0.94, cz + 0.98, 'u');
 }
 

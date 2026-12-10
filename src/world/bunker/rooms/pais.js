@@ -1,5 +1,5 @@
 /* Bunker · Suíte dos pais: banheiro privativo, cama de casal, criados-mudos, guarda-roupa, cômoda e leitura. */
-import { K, PAL, AZB, WHT, IRON, MARB, CW, TERRA } from '../../../config/palette.js';
+import { K, CW, WHT, IRON, MARB, AZB, TERRA, PAL } from '../../../config/palette.js';
 import { BUNKER_PLAN } from '../../../data/bunker-plan.js';
 import { wall } from '../../casa/base.js';
 import { addCollider } from '../../scene.js';
@@ -22,7 +22,7 @@ function addBathroomFixtures(x1, z1) {
   const bx = x1 + 0.72;
   const bz = z1 + 0.72;
   bunkerBatch.addBox(1.0, 0.04, 1.0, K.ice, bx, BATH_TOP, bz);
-  bunkerBatch.addBox(0.04, 1.9, 1.0, PAL.glass.showerGlass, bx + 0.5, BATH_TOP + 0.04, bz);
+  bunkerBatch.addBox(0.04, 1.9, 1.0, K.waterL, bx + 0.5, BATH_TOP + 0.04, bz);
   bunkerBatch.addCylinder(0.025, 1.85, K.steel, bx - 0.42, BATH_TOP + 0.04, bz - 0.35, 6);
   bunkerBatch.addBox(0.24, 0.04, 0.24, K.steel, bx - 0.3, BATH_TOP + 1.86, bz - 0.35);
   bunkerBatch.addBox(0.04, 1.45, 1.75, AZB, x1 + 0.22, BATH_TOP + 0.04, z1 + 1.15);
@@ -39,7 +39,7 @@ function addBathroomFixtures(x1, z1) {
   bunkerBatch.addBox(0.8, 0.06, 0.52, MARB, sx, BATH_TOP + 0.72, sz);
   bunkerBatch.addBox(0.44, 0.12, 0.36, K.white, sx, BATH_TOP + 0.78, sz + 0.02);
   bunkerBatch.addCylinder(0.025, 0.22, K.steel, sx, BATH_TOP + 0.78, sz - 0.16, 6);
-  bunkerBatch.addBox(0.72, 0.75, 0.04, PAL.glass.iceBlue, sx, BATH_TOP + 1.05, z1 + 0.23);
+  bunkerBatch.addBox(0.72, 0.75, 0.04, K.glass, sx, BATH_TOP + 1.05, z1 + 0.23);
   glowBatch.addBox(0.56, 0.05, 0.05, PAL.light.warmGlow, sx, BATH_TOP + 1.84, z1 + 0.25);
 }
 
@@ -95,11 +95,11 @@ function addBedArea(rect) {
   const bedX = headX - 1.12;
   const rugX = rect.x2 - 1.75;
 
-  bunkerBatch.addBox(3.1, 0.015, 3.8, PAL.stone.sandstone, rugX, FLOOR_TOP, bedZ);
+  bunkerBatch.addBox(3.1, 0.015, 3.8, K.sand, rugX, FLOOR_TOP, bedZ);
 
   bunkerBatch.addBox(0.14, 1.25, 2.9, PAL.wood.darkWalnut, headX, OVER_RUG, bedZ);
   bunkerBatch.addBox(2.05, 0.34, 1.9, K.woodD, bedX, OVER_RUG, bedZ);
-  bunkerBatch.addBox(1.96, 0.24, 1.82, PAL.light.ivory, bedX - 0.02, OVER_RUG + 0.34, bedZ);
+  bunkerBatch.addBox(1.96, 0.24, 1.82, K.cal, bedX - 0.02, OVER_RUG + 0.34, bedZ);
   bunkerBatch.addBox(1.32, 0.1, 1.86, TERRA, bedX - 0.32, OVER_RUG + 0.58, bedZ);
   bunkerBatch.addBox(0.42, 0.14, 0.72, WHT, headX - 0.34, OVER_RUG + 0.58, bedZ - 0.46);
   bunkerBatch.addBox(0.42, 0.14, 0.72, WHT, headX - 0.34, OVER_RUG + 0.58, bedZ + 0.46);
@@ -116,7 +116,7 @@ function addWardrobeAndDresser(rect) {
   bunkerBatch.addBox(2.7, 0.08, 0.62, PAL.wood.darkWalnut, wx, FLOOR_TOP, wz);
   bunkerBatch.addBox(2.7, 2.22, 0.62, K.woodD, wx, FLOOR_TOP + 0.08, wz);
   for (let i = -1; i <= 1; i++) {
-    bunkerBatch.addBox(0.03, 1.9, 0.03, PAL.clay.gold, wx + i * 0.65, FLOOR_TOP + 0.24, wz - 0.32);
+    bunkerBatch.addBox(0.03, 1.9, 0.03, K.ocre, wx + i * 0.65, FLOOR_TOP + 0.24, wz - 0.32);
   }
   addCollider(wx - 1.38, wz - 0.34, wx + 1.38, rect.z2 - 0.15, 'u');
 

@@ -9,16 +9,7 @@ function tree(b, x, z, s) {
   const g = TG[(R() * 3) | 0];
   const h = rr(3.2, 4.6) * s;
   const cr = rr(2.4, 3.4) * s;
-  b.addCylinder(
-    0.34 * s,
-    h,
-    [PAL.wood.walnut, 0x6b4527, PAL.wood.oak][(R() * 3) | 0],
-    x,
-    0,
-    z,
-    6,
-    0.24 * s,
-  );
+  b.addCylinder(0.34 * s, h, [K.soil, K.woodD, PAL.wood.oak][(R() * 3) | 0], x, 0, z, 6, 0.24 * s);
   b.addSphere(cr, g[0], x, h + cr * 0.55, z, 1, 0.9, 1);
   b.addSphere(
     cr * 0.78,
@@ -44,29 +35,38 @@ function tree(b, x, z, s) {
 function fruit(b, x, z) {
   const h = rr(2.0, 2.6);
   const cr = rr(1.7, 2.2);
-  const col = [PAL.flora.pumpkin, 0xf2c230, PAL.flora.tomatoRed, 0xff9e3a][(R() * 4) | 0];
-  b.addCylinder(0.26, h, 0x6b4527, x, 0, z, 6, 0.2);
-  b.addSphere(cr, 0x3a9a40, x, h + cr * 0.5, z, 1, 0.85, 1);
-  b.addSphere(cr * 0.62, 0x52b552, x + 0.5, h + cr * 0.95, z - 0.4, 1, 0.85, 1);
+  const col = [K.orange, K.yellow, K.red, PAL.neon.amber][(R() * 4) | 0];
+  b.addCylinder(0.26, h, K.woodD, x, 0, z, 6, 0.2);
+  b.addSphere(cr, PAL.flora.leafGreen, x, h + cr * 0.5, z, 1, 0.85, 1);
+  b.addSphere(cr * 0.62, PAL.flora.cropGreenC, x + 0.5, h + cr * 0.95, z - 0.4, 1, 0.85, 1);
   for (let f = 0; f < 5; f++)
     b.addSphere(1, col, x + rr(-1.5, 1.5), h + cr * rr(0.2, 0.8), z + rr(-1.5, 1.5), 0.2, 0.2, 0.2);
 }
 function euca(b, x, z) {
   const h = rr(11, 15);
   const cr = rr(1.7, 2.5);
-  const gc = [0x4d9a73, 0x5faa7e, 0x3f8c66][(R() * 3) | 0];
-  b.addCylinder(0.34, h, [0xc9bfa3, 0xd8cfb6][(R() * 2) | 0], x, 0, z, 5, 0.2);
+  const gc = [PAL.flora.eucalyptus, K.green, PAL.flora.deepForest][(R() * 3) | 0];
+  b.addCylinder(0.34, h, [K.stoneL, PAL.light.cream][(R() * 2) | 0], x, 0, z, 5, 0.2);
   b.addSphere(cr, gc, x, h, z, 1, 1.9, 1);
-  b.addSphere(cr * 0.7, 0x6dbb8c, x + rr(-0.8, 0.8), h + cr * 1.3, z + rr(-0.8, 0.8), 1, 1.6, 1);
+  b.addSphere(
+    cr * 0.7,
+    PAL.flora.sage,
+    x + rr(-0.8, 0.8),
+    h + cr * 1.3,
+    z + rr(-0.8, 0.8),
+    1,
+    1.6,
+    1,
+  );
 }
 function pine(b, x, z) {
   const h = rr(7, 10);
-  b.addCylinder(0.3, h * 0.4, 0x6b4527, x, 0, z, 5);
+  b.addCylinder(0.3, h * 0.4, K.woodD, x, 0, z, 5);
   for (let i = 0; i < 4; i++)
     b.addCone(
       2.3 - i * 0.5,
       3.2,
-      [0x2a7a3f, 0x338c47, 0x3d9e50][i % 3],
+      [PAL.flora.deepForest, K.green, PAL.flora.leafGreen][i % 3],
       x,
       h * 0.28 + i * 1.9,
       z,
@@ -97,15 +97,15 @@ for (let x = -11; x <= 12; x += 2.0) {
     const bx = x + rr(-0.45, 0.45);
     const bz = z + rr(-0.45, 0.45);
     const bh = rr(9, 13.5);
-    const bc = [0x8bc34a, 0x7bb83e, 0x9ccf56][(R() * 3) | 0];
+    const bc = [K.grass3, K.grass, PAL.flora.sage][(R() * 3) | 0];
     floraBatch.addCylinder(0.2, bh, bc, bx, 0, bz, 5, 0.12);
     for (let nd = 2; nd < bh - 0.4; nd += 2.5)
-      floraBatch.addCylinder(0.25, 0.13, 0x5d8a2b, bx, nd, bz, 5);
-    floraBatch.addSphere(1.0, 0x5fae3f, bx, bh + 0.2, bz, 1.0, 1.7, 1.0);
+      floraBatch.addCylinder(0.25, 0.13, K.tuft, bx, nd, bz, 5);
+    floraBatch.addSphere(1.0, K.grass2, bx, bh + 0.2, bz, 1.0, 1.7, 1.0);
     if (R() < 0.45)
       floraBatch.addSphere(
         0.7,
-        0x7bc455,
+        K.grass3,
         bx + rr(-0.5, 0.5),
         bh - 2.2,
         bz + rr(-0.5, 0.5),
@@ -161,7 +161,7 @@ for (let i = 0; i < 640; i++) {
     floraBatch.addCone(
       rr(0.14, 0.2),
       rr(0.5, 0.9),
-      [K.tuft, 0x58b238, PAL.flora.fernGreen][sp],
+      [K.tuft, K.grass2, PAL.flora.deepForest][sp],
       tx2 + rr(-0.3, 0.3),
       0,
       tz2 + rr(-0.3, 0.3),
@@ -172,10 +172,10 @@ for (let i = 0; i < 240; i++) {
   const fx = rr(-48, 42);
   const fz = rr(-73, 73);
   if (!free(fx, fz, 0.5)) continue;
-  floraBatch.addCylinder(0.04, 0.5, PAL.flora.fernGreen, fx, 0, fz, 3);
+  floraBatch.addCylinder(0.04, 0.5, K.tuft, fx, 0, fz, 3);
   floraBatch.addSphere(
     1,
-    [PAL.light.white, PAL.flora.sunflower, 0xff7aa8, PAL.flora.lilac, 0xff8a3a][i % 5],
+    [K.white, PAL.neon.yellow, PAL.animal.pigPink, PAL.flora.purple, K.orange][i % 5],
     fx,
     0.6,
     fz,
@@ -190,7 +190,7 @@ for (let i = 0; i < 48; i++) {
   if (!free(kx, kz, 1)) continue;
   floraBatch.addSphere(
     1,
-    [K.rock, 0xb7b4a8, 0x8f8d86][i % 3],
+    [K.rock, K.stone, K.stoneD][i % 3],
     kx,
     0.3,
     kz,
@@ -210,17 +210,17 @@ for (let cv = 0; cv < 6; cv++) {
       0.95,
       0.34,
       0.85,
-      [PAL.flora.straw, PAL.light.butter, 0xe3b23a][(l + cv) % 3],
+      [PAL.neon.yellow, PAL.light.warmGlow, K.ocre][(l + cv) % 3],
       cx,
       0.5 + l * 0.36,
       cz,
     );
   });
-  floraBatch.addBox(1.05, 0.12, 0.95, 0xdfe3e6, cx, 1.58, cz);
+  floraBatch.addBox(1.05, 0.12, 0.95, K.conc, cx, 1.58, cz);
   floraBatch.addBox(0.5, 0.05, 0.07, K.black, cx, 0.62, cz + 0.45);
   floraBatch.addBox(0.7, 0.14, 0.5, K.woodD, cx, 0.0, cz + 0.2);
 }
 for (let i = 0; i < 14; i++) {
-  floraBatch.addCylinder(0.04, 0.8, PAL.flora.fernGreen, rr(-45.5, -39.5), 0, rr(-49, -41.5), 3);
+  floraBatch.addCylinder(0.04, 0.8, K.tuft, rr(-45.5, -39.5), 0, rr(-49, -41.5), 3);
 }
 floraBatch.build(surface);

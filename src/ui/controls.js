@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { clamp } from '../core/math.js';
 import { C } from '../core/color.js';
+import { K, PAL } from '../config/palette.js';
 import { waterMat, pondMat } from '../core/materials.js';
 import { $ } from '../app/page.js';
 import { SUNDIR, sun } from '../world/scene.js';
@@ -56,7 +57,7 @@ document.querySelectorAll('[data-season]').forEach(function (b) {
 });
 document.querySelectorAll('[data-flavour]').forEach(function (b) {
   b.addEventListener('click', function () {
-    const hex = { cristal: 0x2bb3e6, lagoa: 0x2fbf8a, sinestesia: 0xb06be0 }[b.dataset.flavour];
+    const hex = { cristal: K.water, lagoa: K.pond, sinestesia: PAL.neon.violet }[b.dataset.flavour];
     waterMat.color.copy(C(hex));
     pondMat.color.copy(C(hex));
     document.querySelectorAll('[data-flavour]').forEach(function (o) {

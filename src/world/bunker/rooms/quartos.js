@@ -1,5 +1,5 @@
 /* Bunker · Quartos (Etapa B2): irmã, sobrinha e convidado com banheiros privativos e mobília. */
-import { K, PAL, AZB, TERRA } from '../../../config/palette.js';
+import { K, AZB, TERRA, PAL } from '../../../config/palette.js';
 import { BUNKER_PLAN } from '../../../data/bunker-plan.js';
 import {
   bunkerBatch,
@@ -35,7 +35,7 @@ function addSink(x, z, ry) {
   bunkerBatch.addCylinder(0.09, 0.68, K.white, 0, BATH_ITEM_Y, 0, 6);
   bunkerBatch.addBox(0.6, 0.13, 0.44, K.white, 0, BATH_ITEM_Y + 0.69, 0);
   bunkerBatch.addCylinder(0.03, 0.26, K.steel, 0, BATH_ITEM_Y + 0.83, -0.15, 5);
-  bunkerBatch.addBox(0.62, 0.64, 0.04, PAL.glass.iceBlue, 0, BATH_ITEM_Y + 1.24, -0.2);
+  bunkerBatch.addBox(0.62, 0.64, 0.04, K.glass, 0, BATH_ITEM_Y + 1.24, -0.2);
   bunkerBatch.setOrigin(0, 0, 0, 0);
 }
 
@@ -43,7 +43,7 @@ function addShower(x, z, sz) {
   bunkerBatch.addBox(0.96, 0.04, 0.96, K.ice, x, BATH_ITEM_Y, z);
   bunkerBatch.addCylinder(0.028, 1.85, K.steel, x - 0.42, BATH_ITEM_Y + 0.05, z + sz * 0.42, 5);
   bunkerBatch.addBox(0.26, 0.04, 0.26, K.steel, x - 0.32, BATH_ITEM_Y + 1.88, z + sz * 0.38);
-  bunkerBatch.addBox(0.04, 1.85, 0.96, PAL.glass.showerGlass, x + 0.48, BATH_ITEM_Y + 0.05, z);
+  bunkerBatch.addBox(0.04, 1.85, 0.96, K.waterL, x + 0.48, BATH_ITEM_Y + 0.05, z);
 }
 
 function addBathDoorFrame(axis, fixed, center, width) {
@@ -91,7 +91,7 @@ function addBathroom(cfg) {
 function addDoubleBed(x, z, ry, blanketColor) {
   bunkerBatch.setOrigin(x, 0, z, ry || 0);
   bunkerBatch.addBox(1.6, 0.36, 1.96, K.woodD, 0, SUB_FLOOR_Y, 0);
-  bunkerBatch.addBox(1.52, 0.24, 1.88, PAL.light.ivory, 0, SUB_FLOOR_Y + 0.37, 0);
+  bunkerBatch.addBox(1.52, 0.24, 1.88, K.cal, 0, SUB_FLOOR_Y + 0.37, 0);
   bunkerBatch.addBox(1.52, 0.1, 1.2, blanketColor, 0, SUB_FLOOR_Y + 0.62, 0.32);
   bunkerBatch.addBox(0.62, 0.14, 0.42, K.white, -0.38, SUB_FLOOR_Y + 0.62, -0.66);
   bunkerBatch.addBox(0.62, 0.14, 0.42, K.white, 0.38, SUB_FLOOR_Y + 0.62, -0.66);
@@ -101,7 +101,7 @@ function addDoubleBed(x, z, ry, blanketColor) {
 
 function addBunkTier(yBase, blanketColor) {
   bunkerBatch.addBox(0.98, 0.08, 1.9, K.woodD, 0, yBase, 0);
-  bunkerBatch.addBox(0.92, 0.18, 1.84, PAL.light.ivory, 0, yBase + 0.09, 0);
+  bunkerBatch.addBox(0.92, 0.18, 1.84, K.cal, 0, yBase + 0.09, 0);
   bunkerBatch.addBox(0.92, 0.08, 1.18, blanketColor, 0, yBase + 0.28, 0.28);
   bunkerBatch.addBox(0.66, 0.12, 0.38, K.white, 0, yBase + 0.28, -0.64);
 }
@@ -140,16 +140,8 @@ function addWardrobe(x, z, ry, handleColor) {
   bunkerBatch.addBox(1.26, 2.12, 0.52, K.woodD, 0, SUB_FLOOR_Y, 0);
   bunkerBatch.addBox(0.58, 1.98, 0.03, PAL.wood.oak, -0.31, SUB_FLOOR_Y + 0.07, 0.27);
   bunkerBatch.addBox(0.58, 1.98, 0.03, PAL.wood.oak, 0.31, SUB_FLOOR_Y + 0.07, 0.27);
-  bunkerBatch.addBox(
-    0.03,
-    0.24,
-    0.03,
-    handleColor || PAL.clay.gold,
-    -0.06,
-    SUB_FLOOR_Y + 0.95,
-    0.3,
-  );
-  bunkerBatch.addBox(0.03, 0.24, 0.03, handleColor || PAL.clay.gold, 0.06, SUB_FLOOR_Y + 0.95, 0.3);
+  bunkerBatch.addBox(0.03, 0.24, 0.03, handleColor || K.ocre, -0.06, SUB_FLOOR_Y + 0.95, 0.3);
+  bunkerBatch.addBox(0.03, 0.24, 0.03, handleColor || K.ocre, 0.06, SUB_FLOOR_Y + 0.95, 0.3);
   bunkerBatch.setOrigin(0, 0, 0, 0);
 }
 
@@ -196,9 +188,9 @@ function buildSisterRoom(rect) {
     doorCenter: rect.x1 + 0.85,
     accentColor: AZB,
   });
-  addDoubleBed(rect.x1 + 2.15, rect.z1 + 3.25, 0, PAL.flora.salmon);
+  addDoubleBed(rect.x1 + 2.15, rect.z1 + 3.25, 0, TERRA);
   addNightstand(rect.x2 - 0.3, rect.z1 + 2.6, 0, PAL.neon.amber);
-  addWardrobe(rect.x2 - 0.32, rect.z2 - 0.9, -Math.PI / 2, PAL.clay.gold);
+  addWardrobe(rect.x2 - 0.32, rect.z2 - 0.9, -Math.PI / 2, K.ocre);
   addDeskSet(rect.x1 + 0.48, rect.z2 - 1.15, Math.PI / 2, PAL.flora.purple);
   addRug(rect.x1 + 1.05, rect.z1 + 3.4, 1.0, 1.6, PAL.flora.purple);
   addPlant(rect.x1 + 0.45, rect.z2 - 0.38);
@@ -211,13 +203,13 @@ function buildNieceRoom(rect) {
     z1: rect.z1,
     zBath: rect.z1 + 1.95,
     doorCenter: rect.x1 + 2.45,
-    accentColor: PAL.flora.lilac,
+    accentColor: PAL.flora.purple,
   });
-  addDoubleBed(rect.x1 + 1.04, rect.z2 - 1.2, Math.PI, PAL.flora.violet);
+  addDoubleBed(rect.x1 + 1.04, rect.z2 - 1.2, Math.PI, PAL.neon.violet);
   addNightstand(rect.x1 + 2.08, rect.z2 - 0.44, Math.PI, PAL.neon.magenta);
   addWardrobe(rect.x1 + 0.48, rect.z1 + 2.65, Math.PI / 2, PAL.neon.magenta);
-  addDeskSet(rect.x2 - 0.45, rect.z2 - 0.95, -Math.PI / 2, PAL.flora.lilac);
-  addRug(rect.x1 + 1.95, rect.z1 + 2.85, 1.4, 1.1, PAL.flora.violet);
+  addDeskSet(rect.x2 - 0.45, rect.z2 - 0.95, -Math.PI / 2, PAL.flora.purple);
+  addRug(rect.x1 + 1.95, rect.z1 + 2.85, 1.4, 1.1, PAL.neon.violet);
 }
 
 function buildGuestRoom(rect) {
@@ -229,11 +221,11 @@ function buildGuestRoom(rect) {
     doorCenter: rect.x1 + 2.45,
     accentColor: AZB,
   });
-  addBunkBed(rect.x1 + 0.72, rect.z2 - 1.22, Math.PI, PAL.flora.cornflower);
+  addBunkBed(rect.x1 + 0.72, rect.z2 - 1.22, Math.PI, K.blue);
   addNightstand(rect.x1 + 1.62, rect.z2 - 0.44, Math.PI, PAL.neon.cyan);
-  addWardrobe(rect.x1 + 0.48, rect.z1 + 2.65, Math.PI / 2, PAL.clay.gold);
+  addWardrobe(rect.x1 + 0.48, rect.z1 + 2.65, Math.PI / 2, K.ocre);
   addDeskSet(rect.x2 - 0.45, rect.z2 - 0.95, -Math.PI / 2, PAL.glass.windowDeep);
-  addRug(rect.x1 + 1.95, rect.z1 + 2.85, 1.4, 1.1, PAL.fabric.royalBlue);
+  addRug(rect.x1 + 1.95, rect.z1 + 2.85, 1.4, 1.1, AZB);
 }
 
 export function buildBedrooms() {

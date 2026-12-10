@@ -136,8 +136,8 @@ function addGroundFloor(x1, z1, x2, z2, c) {
 function buildGroundFloors() {
   /* Col A: Cozinha 5×10, Copa 5×5, Capela 5×5 */
   addGroundFloor(-12.5, -10, -7.5, 0, TERRA);
-  addGroundFloor(-12.5, 0, -7.5, 5, PAL.light.linen);
-  addGroundFloor(-12.5, 5, -7.5, 10, PAL.stone.sandstone);
+  addGroundFloor(-12.5, 0, -7.5, 5, PAL.light.cream);
+  addGroundFloor(-12.5, 5, -7.5, 10, K.sand);
   /* Col B: Jantar 15×5, Visitas 15×5, Hall 15×10 */
   addGroundFloor(-7.5, -10, 7.5, -5, PAL.wood.oak);
   addGroundFloor(-7.5, -5, 7.5, 0, PAL.wood.oak);
@@ -145,7 +145,7 @@ function buildGroundFloors() {
   /* Col C: Despensa 5×5, Banheiros 5×5, Escritório 5×10 */
   addGroundFloor(7.5, -10, 12.5, -5, K.concD);
   addGroundFloor(7.5, -5, 12.5, 0, K.blue);
-  addGroundFloor(7.5, 0, 12.5, 10, PAL.wood.floorBoard);
+  addGroundFloor(7.5, 0, 12.5, 10, K.soil);
   return casaBaseBatch.build(casaG, { mat: flrMat, outline: false });
 }
 
@@ -155,15 +155,7 @@ function buildHallAndSocial() {
   for (let i = 0; i < 7; i++)
     for (let j = 0; j < 8; j++)
       if ((i + j) % 2)
-        casaInteriorBatch.addBox(
-          1.8,
-          0.03,
-          1.0,
-          PAL.dark.slate,
-          -6 + i * 2,
-          GF + 0.005,
-          1.0 + j * 1.1,
-        );
+        casaInteriorBatch.addBox(1.8, 0.03, 1.0, K.black, -6 + i * 2, GF + 0.005, 1.0 + j * 1.1);
   /* escada interna: 24 degraus subindo de z = 7,8 (GF) até z = 2,4 (UF) */
   const tread = 5.4 / 24;
   for (let i = 0; i < 24; i++) {
@@ -172,7 +164,7 @@ function buildHallAndSocial() {
       2.0,
       sh - GF,
       tread,
-      [MARB, PAL.light.ivory][i % 2],
+      [MARB, K.cal][i % 2],
       0,
       GF + 0.005,
       7.8 - (i + 0.5) * tread,
@@ -194,8 +186,8 @@ function buildHallAndSocial() {
   /* capela (x -12,5..-7,5 · z 5..10) */
   casaInteriorBatch.addBox(2.6, 0.3, 1.0, K.woodD, -10.0, GF + 0.005, 5.9);
   casaInteriorBatch.addBox(2.2, 2.2, 0.35, K.woodD, -10.0, GF + 0.005, 5.4);
-  casaInteriorBatch.addBox(1.8, 1.8, 0.1, PAL.clay.gold, -10.0, GF + 0.22, 5.62);
-  casaInteriorBatch.addBox(0.28, 0.8, 0.28, PAL.clay.gold, -10.0, GF + 2.22, 5.4);
+  casaInteriorBatch.addBox(1.8, 1.8, 0.1, K.ocre, -10.0, GF + 0.22, 5.62);
+  casaInteriorBatch.addBox(0.28, 0.8, 0.28, K.ocre, -10.0, GF + 2.22, 5.4);
   casaInteriorBatch.addBox(0.9, 0.03, 3.0, PAL.fabric.brickRed, -10.0, GF + 0.005, 7.8);
   for (let i = 0; i < 2; i++) {
     casaInteriorBatch.addBox(2.4, 0.48, 0.55, K.woodL, -10.0, GF + 0.005, 7.2 + i * 1.2);
@@ -203,7 +195,7 @@ function buildHallAndSocial() {
   }
   /* hall: relógio de pé, banco de ferro, quadros */
   casaInteriorBatch.addBox(0.6, 2.2, 0.4, K.woodD, 6.2, GF + 0.005, 0.55);
-  casaInteriorBatch.addBox(0.4, 0.5, 0.1, PAL.clay.gold, 6.2, GF + 1.2, 0.78);
+  casaInteriorBatch.addBox(0.4, 0.5, 0.1, K.ocre, 6.2, GF + 1.2, 0.78);
   casaInteriorBatch.addBox(1.4, 0.5, 0.5, IRON, -4.6, GF + 0.005, 9.2);
   casaInteriorBatch.addBox(1.4, 0.1, 0.55, K.woodL, -4.6, GF + 0.505, 9.2);
   [
@@ -211,7 +203,7 @@ function buildHallAndSocial() {
     [-3.2, 0.25],
     [3.4, 0.25],
   ].forEach(([qx, qz], n) => {
-    const paint = [PAL.flora.cornflower, PAL.clay.copperBrown, PAL.flora.sage][n];
+    const paint = [K.blue, K.copper, PAL.flora.sage][n];
     casaInteriorBatch.addBox(1.0, 1.3, 0.06, K.woodD, qx, GF + 1.4, qz);
     casaInteriorBatch.addBox(0.82, 1.1, 0.04, paint, qx, GF + 1.5, qz + 0.05);
   });
@@ -236,7 +228,7 @@ function buildDiningAndLiving() {
   casaInteriorBatch.addBox(3.4, 0.9, 0.5, K.woodD, 0, GF + 0.005, -9.45);
   casaInteriorBatch.addBox(3.5, 0.06, 0.55, MARB, 0, GF + 0.905, -9.45);
   [-1.2, 0, 1.2].forEach((cx) => {
-    casaInteriorBatch.addBox(0.48, 0.4, 0.2, PAL.clay.gold, cx, GF + 1.4, -9.55);
+    casaInteriorBatch.addBox(0.48, 0.4, 0.2, K.ocre, cx, GF + 1.4, -9.55);
   });
   /* sala de visitas (x -7,5..7,5 · z -5..0): sofá, poltronas, tapete, piano */
   casaInteriorBatch.addCylinder(1.8, 0.03, PAL.fabric.brickRed, 0, GF + 0.005, -2.4, 20);
@@ -256,21 +248,14 @@ function buildDiningAndLiving() {
 
 /* ---------- cozinha, copa, despensa, banheiros e escritório ---------- */
 function jarColor(k) {
-  return [
-    PAL.flora.coral,
-    PAL.flora.marigold,
-    PAL.flora.sage,
-    PAL.light.wheat,
-    PAL.flora.purple,
-    PAL.clay.copperBrown,
-  ][k % 6];
+  return [K.red, K.ocre, PAL.flora.sage, K.sand, PAL.flora.purple, K.copper][k % 6];
 }
 function addPantryItem(B, x, y, z, k) {
   const m = k % 5;
   if (m === 0 || m === 3) B.addCylinder(0.12, 0.3, jarColor(k), x, y, z, 6);
   else if (m === 1) B.addCylinder(0.09, 0.2, K.steel, x, y, z, 6);
-  else if (m === 2) B.addBox(0.34, 0.24, 0.3, PAL.clay.sandGold, x, y, z);
-  else B.addBox(0.3, 0.3, 0.3, [K.woodL, PAL.clay.mustard, PAL.clay.terracotta][k % 3], x, y, z);
+  else if (m === 2) B.addBox(0.34, 0.24, 0.3, K.sand, x, y, z);
+  else B.addBox(0.3, 0.3, 0.3, [K.woodL, CW, TERRA][k % 3], x, y, z);
 }
 function shelfX(B, x1, x2, z, y0, t) {
   const L = x2 - x1;
@@ -314,7 +299,7 @@ export function shower2(B, x, y, z, sx, sz) {
   B.addBox(1.1, 0.08, 1.1, K.ice, x, y, z);
   B.addCylinder(0.03, 1.9, K.steel, x - sx * 0.5, y + 0.08, z + sz * 0.5, 5);
   B.addBox(0.3, 0.05, 0.3, K.steel, x - sx * 0.38, y + 1.85, z + sz * 0.45);
-  B.addBox(0.04, 1.9, 1.1, PAL.glass.showerGlass, x + sx * 0.55, y + 0.08, z);
+  B.addBox(0.04, 1.9, 1.1, K.waterL, x + sx * 0.55, y + 0.08, z);
 }
 
 function buildServiceWing() {
@@ -325,7 +310,7 @@ function buildServiceWing() {
   casaInteriorBatch.addBox(2.0, 1.0, 1.0, IRON, -11.0, GF + 0.005, -9.0);
   casaInteriorBatch.addCone(0.9, 0.95, IRON, -11.0, GF + 1.01, -9.0, 4, [0, Math.PI / 4, 0]);
   casaInteriorBatch.addCylinder(0.2, 1.8, IRON, -11.0, GF + 1.96, -9.0, 8);
-  casaUnlitBatch.addBox(0.76, 0.24, 0.04, PAL.flora.pumpkin, -11.0, GF + 0.55, -8.46);
+  casaUnlitBatch.addBox(0.76, 0.24, 0.04, K.orange, -11.0, GF + 0.55, -8.46);
   casaInteriorBatch.addBox(0.68, 0.9, 4.4, K.woodL, -11.8, GF + 0.005, -4.4);
   casaInteriorBatch.addBox(0.72, 0.06, 4.5, PAL.light.cream, -11.8, GF + 0.905, -4.4);
   casaInteriorBatch.addBox(0.48, 0.12, 0.9, K.steel, -11.8, GF + 0.96, -3.9);
@@ -370,7 +355,7 @@ function buildEastWing() {
   casaInteriorBatch.addBox(2.0, 0.75, 0.12, K.woodD, 10.0, GF + 0.005, 8.1);
   casaInteriorBatch.addBox(0.5, 0.5, 0.5, K.woodL, 10.0, GF + 0.005, 7.5);
   shelfZ(casaInteriorBatch, 0.6, 4.0, 11.95, GF + 0.005, 4);
-  casaInteriorBatch.addBox(1.5, 1.05, 0.05, PAL.light.parchment, 10.0, GF + 1.2, 9.68);
+  casaInteriorBatch.addBox(1.5, 1.05, 0.05, K.sand, 10.0, GF + 1.2, 9.68);
 }
 
 buildGroundStructure();

@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { GX, cylG, coneG } from '../core/geometries.js';
 import { Batch } from '../core/Batch.js';
-import { K } from '../config/palette.js';
+import { K, TERRA } from '../config/palette.js';
 import { surface } from './scene.js';
 
 /* ================= MOINHO DE VENTO ================= */
@@ -15,7 +15,7 @@ windG.add(rotor);
 (function () {
   const b = new Batch();
   b.addBox(5.4, 0.5, 5.4, K.concD, 0, 0, 0);
-  b.addCylinder(2.1, 12.8, 0xc9684a, 0, 0.5, 0, 10, 1.2);
+  b.addCylinder(2.1, 12.8, TERRA, 0, 0.5, 0, 10, 1.2);
   for (let i = 0; i < 6; i++)
     b.addCylinder(2.1 - i * 0.15, 0.22, K.stoneL, 0, 1.2 + i * 2.1, 0, 10, 2.0 - i * 0.15);
   b.addBox(1.2, 2.0, 0.2, K.woodD, 0, 0.5, 2.0);
@@ -33,7 +33,7 @@ windG.add(rotor);
     const a = (i / 8) * Math.PI * 2;
     r.addGeometry(
       GX.box,
-      [0xf4f7f8, 0xdfe4e8][i % 2],
+      [K.white, K.conc][i % 2],
       Math.cos(a) * 1.55,
       Math.sin(a) * 1.55,
       0.1,

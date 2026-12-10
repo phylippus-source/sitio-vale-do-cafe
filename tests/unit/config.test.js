@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, it, expect } from 'vitest';
 import * as P from '../../src/config/palette.js';
 import {
@@ -22,6 +24,16 @@ const named = Object.entries(P.PAL).flatMap(([group, o]) =>
 );
 const insideLot = (x, z) => x >= LOT.x1 && x <= LOT.x2 && z >= LOT.z1 && z <= LOT.z2;
 
+function listSourceJs(dir) {
+  let out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out = out.concat(listSourceJs(full));
+    else if (entry.name.endsWith('.js')) out.push(full);
+  }
+  return out;
+}
+
 describe('config/palette', () => {
   it('toda cor de K é um inteiro RGB válido', () => {
     Object.entries(P.K).forEach(([name, v]) => expect(isColor(v), name).toBe(true));
@@ -33,9 +45,22 @@ describe('config/palette', () => {
     });
   });
 
-  it('PAL guarda 72 cores nomeadas, todas válidas', () => {
-    expect(named).toHaveLength(72);
-    named.forEach(([name, hex]) => expect(isColor(hex), name).toBe(true));
+  it('PAL guarda 26 cores nomeadas, todas válidas e sem sobreposição com K', () => {
+    expect(named).toHaveLength(26);
+    const baseSet = new Set([
+      ...Object.values(P.K),
+      P.CW,
+      P.WHT,
+      P.IRON,
+      P.MARB,
+      P.AZB,
+      P.AZW,
+      P.TERRA,
+    ]);
+    named.forEach(([name, hex]) => {
+      expect(isColor(hex), name).toBe(true);
+      expect(baseSet.has(hex), name + ' duplica cor base de K/avulsas').toBe(false);
+    });
   });
 
   it('nenhum valor de cor se repete na PAL: uma cor, um nome', () => {
@@ -44,6 +69,35 @@ describe('config/palette', () => {
       expect(seen.get(hex), name + ' repete ' + seen.get(hex)).toBeUndefined();
       seen.set(hex, name);
     });
+  });
+
+  it('a paleta enxuta inteira soma entre 50 e 65 cores únicas (exatamente 62)', () => {
+    const all = new Set([
+      ...Object.values(P.K),
+      P.CW,
+      P.WHT,
+      P.IRON,
+      P.MARB,
+      P.AZB,
+      P.AZW,
+      P.TERRA,
+      ...named.map(([, hex]) => hex),
+    ]);
+    expect(all.size).toBeGreaterThanOrEqual(50);
+    expect(all.size).toBeLessThanOrEqual(65);
+    expect(all.size).toBe(62);
+  });
+
+  it('nenhum outro arquivo em src/ declara literais hexadecimais de cor (0xRRGGBB)', () => {
+    const palettePath = path.resolve('src/config/palette.js');
+    const offenders = [];
+    for (const file of listSourceJs(path.resolve('src'))) {
+      if (file === palettePath) continue;
+      const text = fs.readFileSync(file, 'utf8');
+      const matches = text.match(/\b0x[0-9a-fA-F]{6}\b/g);
+      if (matches) offenders.push(path.relative(process.cwd(), file) + ': ' + matches.join(', '));
+    }
+    expect(offenders).toEqual([]);
   });
 });
 

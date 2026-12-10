@@ -189,24 +189,24 @@ function buildUpperSlabAndBalcony() {
   });
   upperInteriorBatch.addBox(2.2, 0.06, 0.06, IRON, 0, 1.0, 8.0);
   /* pisos por cômodo sem sobreposição */
-  addUpperFloor(-12.5, 5, -7.5, 10, PAL.wood.floorBoard);
-  addUpperFloor(-7.5, 5, -2.5, 10, PAL.wood.floorBoard);
-  addUpperFloor(2.5, 5, 7.5, 10, PAL.wood.floorBoard);
-  addUpperFloor(7.5, 5, 12.5, 10, PAL.wood.floorBoard);
-  addUpperFloor(-2.5, 5, -1.12, 10, PAL.wood.floorBoard);
-  addUpperFloor(1.12, 5, 2.5, 10, PAL.wood.floorBoard);
-  addUpperFloor(-1.1, 8.02, 1.1, 10, PAL.wood.floorBoard);
+  addUpperFloor(-12.5, 5, -7.5, 10, K.soil);
+  addUpperFloor(-7.5, 5, -2.5, 10, K.soil);
+  addUpperFloor(2.5, 5, 7.5, 10, K.soil);
+  addUpperFloor(7.5, 5, 12.5, 10, K.soil);
+  addUpperFloor(-2.5, 5, -1.12, 10, K.soil);
+  addUpperFloor(1.12, 5, 2.5, 10, K.soil);
+  addUpperFloor(-1.1, 8.02, 1.1, 10, K.soil);
   addUpperFloor(-12.5, 0, -1.12, 5, TERRA);
   addUpperFloor(1.12, 0, 12.5, 5, TERRA);
   addUpperFloor(-1.1, 0, 1.1, 2.38, TERRA);
-  addUpperFloor(-12.5, -10, -2.5, 0, PAL.wood.floorBoard);
+  addUpperFloor(-12.5, -10, -2.5, 0, K.soil);
   addUpperFloor(-2.5, -10, 2.5, 0, PAL.wood.oak);
-  addUpperFloor(2.5, -10, 12.5, 0, PAL.wood.floorBoard);
+  addUpperFloor(2.5, -10, 12.5, 0, K.soil);
 }
 
 function addUpperBed(bx, bz, c) {
   upperInteriorBatch.addBox(1.8, 0.48, 2.0, K.woodD, bx, 0.05, bz);
-  upperInteriorBatch.addBox(1.7, 0.26, 1.9, PAL.light.ivory, bx, 0.53, bz);
+  upperInteriorBatch.addBox(1.7, 0.26, 1.9, K.cal, bx, 0.53, bz);
   upperInteriorBatch.addBox(1.7, 0.12, 1.2, c, bx, 0.79, bz + 0.35);
   upperInteriorBatch.addBox(1.3, 0.16, 0.46, K.white, bx, 0.79, bz - 0.72);
   upperInteriorBatch.addBox(1.9, 1.2, 0.14, K.woodD, bx, 0.05, bz - 1.05);
@@ -215,19 +215,12 @@ function addUpperBed(bx, bz, c) {
 function wardrobe(wx, wz, wrot) {
   upperInteriorBatch.setOrigin(wx, 0, wz, wrot || 0);
   upperInteriorBatch.addBox(1.4, 2.2, 0.55, K.woodD, 0, 0.05, 0);
-  upperInteriorBatch.addBox(0.03, 1.9, 0.05, PAL.clay.gold, 0, 0.2, 0.3);
+  upperInteriorBatch.addBox(0.03, 1.9, 0.05, K.ocre, 0, 0.2, 0.3);
   upperInteriorBatch.setOrigin(0, 0, 0, 0);
 }
 
 function buildUpperFurniture() {
-  const sc = [
-    PAL.flora.cornflower,
-    PAL.flora.salmon,
-    PAL.flora.grass,
-    PAL.flora.violet,
-    PAL.flora.marigold,
-    PAL.flora.cornflower,
-  ];
+  const sc = [K.blue, TERRA, PAL.flora.sage, PAL.neon.violet, K.ocre, K.blue];
   /* 4 suítes frontais 5 × 5 m (A, B, C, D) */
   addUpperBed(-10.1, 8.2, sc[0]);
   wardrobe(-7.95, 6.2, -Math.PI / 2);
@@ -242,9 +235,9 @@ function buildUpperFurniture() {
   wardrobe(-10.8, -9.35, 0);
   addUpperBed(7.8, -6.4, sc[5]);
   wardrobe(10.8, -9.35, 0);
-  upperInteriorBatch.addCylinder(1.8, 0.03, PAL.fabric.rust, 0, 0.05, -5.2, 20);
-  upperInteriorBatch.addBox(2.6, 0.54, 0.86, PAL.fabric.royalBlue, 0, 0.05, -8.3);
-  upperInteriorBatch.addBox(2.6, 0.56, 0.24, PAL.fabric.royalBlue, 0, 0.5, -8.68);
+  upperInteriorBatch.addCylinder(1.8, 0.03, PAL.fabric.brickRed, 0, 0.05, -5.2, 20);
+  upperInteriorBatch.addBox(2.6, 0.54, 0.86, AZB, 0, 0.05, -8.3);
+  upperInteriorBatch.addBox(2.6, 0.56, 0.24, AZB, 0, 0.5, -8.68);
   upperInteriorBatch.addBox(1.1, 0.4, 0.74, K.woodD, 0, 0.05, -5.2);
   [-1.6, 1.6].forEach((px) => {
     upperInteriorBatch.addBox(0.82, 0.48, 0.82, PAL.paint.shutterGreen, px, 0.05, -5.8);

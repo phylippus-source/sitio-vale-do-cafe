@@ -11,7 +11,7 @@ function animalMesh(kind) {
   const b = new Batch();
   if (kind === 'pig') {
     b.addBox(1.5, 0.9, 0.85, K.pink, 0, 0.5, 0);
-    b.addBox(0.6, 0.65, 0.7, 0xf6b7c6, 0.9, 0.62, 0);
+    b.addBox(0.6, 0.65, 0.7, K.pink, 0.9, 0.62, 0);
     b.addBox(0.28, 0.28, 0.4, PAL.animal.pigPink, 1.25, 0.7, 0);
     b.addGeometry(GX.ico0, PAL.animal.pigPink, -0.78, 0.85, 0, [0.12, 0.12, 0.12]);
     [
@@ -43,9 +43,9 @@ function animalMesh(kind) {
     b.addCylinder(0.025, 0.25, K.yellow, 0, 0.0, -0.1, 4);
     b.addCylinder(0.025, 0.25, K.yellow, 0, 0.0, 0.1, 4);
   } else {
-    b.addBox(1.2, 0.7, 0.5, 0xcfcac0, 0, 0.7, 0);
-    b.addBox(0.4, 0.6, 0.38, 0xb9b3a6, 0.7, 1.1, 0);
-    b.addBox(0.25, 0.22, 0.3, PAL.animal.grey, 0.95, 1.15, 0);
+    b.addBox(1.2, 0.7, 0.5, K.stoneL, 0, 0.7, 0);
+    b.addBox(0.4, 0.6, 0.38, K.stone, 0.7, 1.1, 0);
+    b.addBox(0.25, 0.22, 0.3, K.stoneD, 0.95, 1.15, 0);
     b.addGeometry(coneG(3), PAL.animal.horn, 0.8, 1.62, -0.1, [0.07, 0.28, 0.07]);
     b.addGeometry(coneG(3), PAL.animal.horn, 0.8, 1.62, 0.1, [0.07, 0.28, 0.07]);
     b.addGeometry(GX.ico0, PAL.animal.horn, 0.82, 0.85, 0, [0.08, 0.22, 0.08]);
@@ -55,17 +55,9 @@ function animalMesh(kind) {
       [0.45, -0.16],
       [0.45, 0.16],
     ].forEach(function (l) {
-      b.addCylinder(0.07, 0.7, 0x7b756b, l[0], 0, l[1], 5);
+      b.addCylinder(0.07, 0.7, PAL.animal.horn, l[0], 0, l[1], 5);
     });
-    b.addGeometry(
-      coneG(3),
-      PAL.animal.grey,
-      -0.7,
-      1.0,
-      0,
-      [0.1, 0.3, 0.1],
-      [0, 0, (Math.PI / 2) * 1.2],
-    );
+    b.addGeometry(coneG(3), K.stoneD, -0.7, 1.0, 0, [0.1, 0.3, 0.1], [0, 0, (Math.PI / 2) * 1.2]);
   }
   const g = new THREE.Group();
   b.build(g);

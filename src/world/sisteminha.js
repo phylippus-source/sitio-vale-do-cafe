@@ -2,7 +2,7 @@
 import { R, rr } from '../core/random.js';
 import { GX, coneG } from '../core/geometries.js';
 import { FLOOR } from '../config/dimensions.js';
-import { K, PAL } from '../config/palette.js';
+import { K, CW, TERRA, PAL } from '../config/palette.js';
 import { PLOTS } from '../data/crops.js';
 import { TANKS } from '../data/sisteminha.js';
 import { surfaceBatch, pondBatch } from './terrain.js';
@@ -30,18 +30,12 @@ function sisTank(t) {
   surfaceBatch.addBox(0.5, 0.05, 0.5, K.steelD, x + 0.4, 1.7, z);
   surfaceBatch.addCylinder(0.34, 0.75, K.blue, x + 3.1, 0.06, z + 0.7, 10, 0.3);
   surfaceBatch.addSphere(1, K.white, x + 3.1, 0.88, z + 0.7, 0.26, 0.14, 0.26);
-  surfaceBatch.addCylinder(0.42, 0.9, 0xe9e2cb, x + 3.1, 0.06, z - 0.8, 10, 0.38);
+  surfaceBatch.addCylinder(0.42, 0.9, PAL.light.cream, x + 3.1, 0.06, z - 0.8, 10, 0.38);
   surfaceBatch.addCylinder(0.45, 0.08, K.steel, x + 3.1, 0.96, z - 0.8, 10);
   surfaceBatch.addBeam([x + 2.3, 0.85, z - 0.3], [x + 3.1, 0.8, z - 0.8], 0.06, K.black, 5);
   surfaceBatch.addBeam([x + 3.1, 0.4, z - 0.8], [x + 3.1, 0.4, z + 0.7], 0.06, K.black, 5);
   surfaceBatch.addBox(0.5, 0.35, 0.4, K.black, x + 2.5, 0.06, z + 1.9);
-  surfaceBatch.addBeam(
-    [x + 3.1, 0.12, z - 1.2],
-    [x + 3.1, 0.12, z - 3.6],
-    0.05,
-    K.brown || PAL.wood.walnut,
-    5,
-  );
+  surfaceBatch.addBeam([x + 3.1, 0.12, z - 1.2], [x + 3.1, 0.12, z - 3.6], 0.05, K.soil, 5);
 }
 TANKS.forEach(sisTank);
 
@@ -56,34 +50,56 @@ surfaceBatch.addBeam([-19, 0.14, -15.5], [-19, 0.14, -18.5], 0.09, K.blue, 5);
 surfaceBatch.addBox(23, 0.1, 0.14, K.blue, -17, 0.1, -18.5);
 for (let hb = 0; hb < 5; hb++) {
   const hbz = -20.2 - hb * 1.9;
-  const hcr = [
-    0x58c05b,
-    PAL.flora.leafGreen,
-    PAL.flora.tomatoRed,
-    PAL.flora.violet,
-    PAL.flora.straw,
-  ][hb];
+  const hcr = [PAL.flora.cropGreenC, PAL.flora.leafGreen, K.red, PAL.neon.violet, PAL.neon.yellow][
+    hb
+  ];
   surfaceBatch.addBox(23, 0.38, 1.25, K.soilD, -17, 0, hbz);
   for (let hj = 0; hj < 16; hj++) {
     const hjx = -27.5 + hj * 1.4;
     if (hb === 0)
-      surfaceBatch.addSphere(1, [0x7ad063, 0x55b84f][hj % 2], hjx, 0.6, hbz, 0.34, 0.26, 0.34);
+      surfaceBatch.addSphere(
+        1,
+        [K.grass3, PAL.flora.cropGreenC][hj % 2],
+        hjx,
+        0.6,
+        hbz,
+        0.34,
+        0.26,
+        0.34,
+      );
     else if (hb === 1)
-      surfaceBatch.addSphere(1, [0x3d9a4a, 0x6cc06a][hj % 2], hjx, 0.7, hbz, 0.42, 0.34, 0.42);
+      surfaceBatch.addSphere(
+        1,
+        [PAL.flora.leafGreen, PAL.flora.sage][hj % 2],
+        hjx,
+        0.7,
+        hbz,
+        0.42,
+        0.34,
+        0.42,
+      );
     else if (hb === 2) {
       surfaceBatch.addCylinder(0.03, 1.0, K.woodD, hjx, 0.38, hbz, 4);
       surfaceBatch.addSphere(1, hcr, hjx, 1.1, hbz, 0.2, 0.2, 0.2);
       surfaceBatch.addSphere(1, PAL.flora.leafGreen, hjx, 0.9, hbz, 0.3, 0.25, 0.3);
     } else if (hb === 3)
-      surfaceBatch.addBox(0.34, 0.5, 0.34, [PAL.flora.purple, 0x6a3f94][hj % 2], hjx, 0.38, hbz);
+      surfaceBatch.addBox(
+        0.34,
+        0.5,
+        0.34,
+        [PAL.flora.purple, PAL.neon.violet][hj % 2],
+        hjx,
+        0.38,
+        hbz,
+      );
     else {
-      surfaceBatch.addCone(0.16, 0.7 + (hj % 3) * 0.1, 0x6cae3a, hjx, 0.38, hbz, 4);
+      surfaceBatch.addCone(0.16, 0.7 + (hj % 3) * 0.1, K.grass, hjx, 0.38, hbz, 4);
       surfaceBatch.addSphere(1, hcr, hjx, 1.0, hbz, 0.12, 0.12, 0.12);
     }
   }
 }
 surfaceBatch.addBox(0.2, 1.4, 0.2, K.woodD, -29.2, 0, -19.2);
-surfaceBatch.addBox(1.8, 0.75, 0.1, PAL.light.parchment, -29.2, 1.4, -19.2);
+surfaceBatch.addBox(1.8, 0.75, 0.1, K.sand, -29.2, 1.4, -19.2);
 
 /* composteira (3 baias) e minhocário (8 canteiros) na faixa oeste do núcleo (x -4,8..-0,6) */
 for (let cb3 = 0; cb3 < 3; cb3++) {
@@ -95,7 +111,7 @@ for (let cb3 = 0; cb3 < 3; cb3++) {
     surfaceBatch.addBox(2.2, 0.08, 0.14, K.woodD, -3.0, 0.2 + cp * 0.3, cbz + 1.05);
   surfaceBatch.addSphere(
     1,
-    [PAL.wood.ebony, 0x4a2f1c, 0x3a2417][cb3],
+    [K.soilD, K.woodD, PAL.wood.darkWalnut][cb3],
     -3.0,
     0.55 + cb3 * 0.15,
     cbz,
@@ -108,14 +124,14 @@ for (let cb3 = 0; cb3 < 3; cb3++) {
 for (let mc = 0; mc < 8; mc++) {
   const mcx = -4.2 + (mc % 2) * 2.0;
   const mcz = -27.2 + ((mc / 2) | 0) * 2.8;
-  surfaceBatch.addBox(1.5, 0.7, 2.3, 0xc2704c, mcx, 0, mcz);
-  surfaceBatch.addBox(1.3, 0.08, 2.1, 0x2d1f15, mcx, 0.7, mcz);
+  surfaceBatch.addBox(1.5, 0.7, 2.3, TERRA, mcx, 0, mcz);
+  surfaceBatch.addBox(1.3, 0.08, 2.1, PAL.wood.darkWalnut, mcx, 0.7, mcz);
   for (let mw = 0; mw < 3; mw++)
     surfaceBatch.addBox(
       0.5,
       0.06,
       0.06,
-      0xe8a0a0,
+      PAL.animal.pigPink,
       mcx - 0.3 + mw * 0.3,
       0.78,
       mcz - 0.5 + mw * 0.5,
@@ -149,8 +165,8 @@ surfaceBatch.addGeometry(GX.box, K.roofD, -27.2, 2.35, -7.2, [4.4, 0.2, 3.4]);
 surfaceBatch.addBox(0.9, 1.3, 0.1, K.woodD, -27.2, 0, -8.65);
 surfaceBatch.addBeam([-25.2, 0.1, -9.0], [-26.2, 1.3, -8.65], 0.08, K.wood, 4);
 for (let nb = 0; nb < 4; nb++)
-  surfaceBatch.addBox(0.65, 0.5, 0.55, PAL.clay.honey, -28.6 + nb * 0.85, 0.9, -5.9);
-surfaceBatch.addBox(1.5, 0.4, 0.5, PAL.water.trough, -25.4, 0, -13.6);
+  surfaceBatch.addBox(0.65, 0.5, 0.55, K.ocre, -28.6 + nb * 0.85, 0.9, -5.9);
+surfaceBatch.addBox(1.5, 0.4, 0.5, K.water, -25.4, 0, -13.6);
 surfaceBatch.addCylinder(0.28, 0.6, K.steel, -28.2, 0, -13.6, 8);
 /* trator de frangos e caixa de mosca-soldado dentro do núcleo */
 surfaceBatch.addBox(4.2, 0.08, 1.8, K.woodL, -26.7, 0.1, -15.8);
@@ -164,7 +180,7 @@ for (let tr = 0; tr < 3; tr++)
     2.0,
     0.08,
     0.65,
-    [0x9bd04a, 0x7cb83a, 0xb7d96a][tr],
+    [K.grass3, K.grass, PAL.flora.sage][tr],
     -2.5,
     0.55 + tr * 0.45,
     -16.8,
@@ -191,7 +207,7 @@ for (let gbd = 0; gbd < 3; gbd++) {
   for (let gk = 0; gk < 12; gk++)
     surfaceBatch.addSphere(
       1,
-      [PAL.flora.leafGreen, 0x2f9644, 0x66c25a][(gk + gbd) % 3],
+      [PAL.flora.leafGreen, K.green, PAL.flora.cropGreenC][(gk + gbd) % 3],
       gh.x - 4.2 + gk * 1.15,
       0.72,
       bz + rr(-0.18, 0.18),
@@ -204,7 +220,7 @@ for (let gbd = 0; gbd < 3; gbd++) {
 surfaceBatch.addBox(4.0, 2.5, 3.8, K.cal, gh.x - 7.6, 0, gh.z);
 surfaceBatch.addBox(4.3, 0.28, 4.1, K.roofD, gh.x - 7.6, 2.5, gh.z);
 surfaceBatch.addBox(1.0, 1.9, 0.12, K.woodD, gh.x - 7.6, 0, gh.z - 1.95);
-surfaceBatch.addBox(0.9, 0.5, 0.1, PAL.water.trough, gh.x - 7.6, 1.4, gh.z - 1.96);
+surfaceBatch.addBox(0.9, 0.5, 0.1, K.water, gh.x - 7.6, 1.4, gh.z - 1.96);
 
 /* ================= QUADRAS DE ROTAÇÃO QUADRIENAL (4 × 30 × 25 m) ================= */
 PLOTS.forEach(function (pl) {
@@ -221,7 +237,7 @@ PLOTS.forEach(function (pl) {
   const sp = (pl.z2 - pl.z1 - 2) / (rows - 1);
   for (let i = 0; i < rows; i++) {
     const z = pl.z1 + 1 + i * sp;
-    surfaceBatch.addBox(pl.x2 - pl.x1 - 1.6, 0.34, 0.9, 0x5a3a20, (pl.x1 + pl.x2) / 2, 0.3, z);
+    surfaceBatch.addBox(pl.x2 - pl.x1 - 1.6, 0.34, 0.9, K.soilD, (pl.x1 + pl.x2) / 2, 0.3, z);
     for (let j = 0; j < 18; j++) {
       const x = pl.x1 + 1.6 + (j * (pl.x2 - pl.x1 - 3.2)) / 17;
       const y0 = 0.64;
@@ -231,16 +247,16 @@ PLOTS.forEach(function (pl) {
           0.7,
           0.7,
           0.7,
-          [PAL.flora.cropGreenA, PAL.flora.cropGreenB, PAL.flora.cropGreenC][a],
+          [PAL.flora.leafGreen, K.green, PAL.flora.cropGreenC][a],
           x,
           y0,
           z,
         );
-        if (a === 0) surfaceBatch.addSphere(1, PAL.flora.lilac, x, y0 + 1.0, z, 0.22, 0.22, 0.22);
+        if (a === 0) surfaceBatch.addSphere(1, PAL.flora.purple, x, y0 + 1.0, z, 0.22, 0.22, 0.22);
       } else if (pl.k === 1) {
         surfaceBatch.addSphere(
           1,
-          [PAL.flora.cropGreenB, 0x47ad4f, 0x5cc060][a],
+          [K.green, PAL.flora.leafGreen, PAL.flora.cropGreenC][a],
           x,
           y0 + 0.35,
           z,
@@ -249,35 +265,35 @@ PLOTS.forEach(function (pl) {
           0.55,
         );
         if (j % 3 === 0)
-          surfaceBatch.addSphere(1, 0xa070c4, x, y0 + 0.06, z + 0.45, 0.28, 0.2, 0.28);
+          surfaceBatch.addSphere(1, PAL.flora.purple, x, y0 + 0.06, z + 0.45, 0.28, 0.2, 0.28);
       } else if (pl.k === 2) {
-        if (i % 2 === 0) surfaceBatch.addCone(0.34, 2.4 + a * 0.25, 0x78bf3a, x, y0, z, 4);
+        if (i % 2 === 0) surfaceBatch.addCone(0.34, 2.4 + a * 0.25, K.grass3, x, y0, z, 4);
         else {
           surfaceBatch.addSphere(1, K.orange, x, y0 + 0.38, z, 0.52, 0.42, 0.52, 1);
-          surfaceBatch.addSphere(1, 0x4a9a3a, x + 0.6, y0 + 0.2, z, 0.35, 0.12, 0.35);
+          surfaceBatch.addSphere(1, K.tuft, x + 0.6, y0 + 0.2, z, 0.35, 0.12, 0.35);
         }
       } else {
         surfaceBatch.addBox(
           0.55,
           0.45 + a * 0.2,
           0.55,
-          [0x4f9a3a, 0x3f8a2c, 0x6aae45][a],
+          [K.tuft, PAL.flora.deepForest, K.grass][a],
           x,
           y0,
           z,
         );
-        surfaceBatch.addSphere(1, 0xf6d73a, x, y0 + 0.7 + a * 0.2, z, 0.26, 0.26, 0.26);
+        surfaceBatch.addSphere(1, PAL.neon.yellow, x, y0 + 0.7 + a * 0.2, z, 0.26, 0.26, 0.26);
       }
     }
   }
   surfaceBatch.addBox(0.25, 1.3, 0.25, K.woodD, pl.x1 + 0.7, 0, pl.z1 - 0.5);
-  surfaceBatch.addBox(1.5, 0.8, 0.12, PAL.light.parchment, pl.x1 + 0.7, 1.3, pl.z1 - 0.5);
+  surfaceBatch.addBox(1.5, 0.8, 0.12, K.sand, pl.x1 + 0.7, 1.3, pl.z1 - 0.5);
 });
 
 /* ================= ZONA DE CAPRINOS, SUÍNOS E BIODIGESTOR (15×15 m, 2 terraços: x -48..-33, z -24,5..-9,5) ================= */
 const pen = { x1: -48, x2: -33, z1: -24.5, z2: -14.5 };
 const TY = 0.55; /* terraço alto (aprisco + pocilga) */
-surfaceBatch.addBox(15, TY, 10, PAL.stone.sandstone, -40.5, 0, -19.5);
+surfaceBatch.addBox(15, TY, 10, K.sand, -40.5, 0, -19.5);
 surfaceBatch.addBox(15, 0.22, 5, K.concD, -40.5, 0, -12.0); /* terraço inferior (biodigestor) */
 [pen.z1 + 0.2, pen.z2 - 0.2].forEach(function (z) {
   [0.5, 1.05].forEach(function (h) {
@@ -318,25 +334,17 @@ surfaceBatch.addGeometry(GX.box, K.roofD, -36.4, TY + 2.25, -22.2, [5.4, 0.28, 3
   [-45.2, -16.0],
   [-36.2, -16.0],
 ].forEach(function (t) {
-  surfaceBatch.addBox(2.2, 0.45, 0.65, PAL.clay.honey, t[0], TY, t[1]);
-  surfaceBatch.addBox(2.0, 0.18, 0.45, 0x6b8f4e, t[0], TY + 0.45, t[1]);
+  surfaceBatch.addBox(2.2, 0.45, 0.65, K.ocre, t[0], TY, t[1]);
+  surfaceBatch.addBox(2.0, 0.18, 0.45, PAL.flora.sage, t[0], TY + 0.45, t[1]);
 });
 for (let hb = 0; hb < 4; hb++)
-  surfaceBatch.addBox(
-    1.1,
-    0.7,
-    0.7,
-    0xe6c75a,
-    -46.8 + (hb % 2) * 1.15,
-    hb > 1 ? TY + 0.7 : TY,
-    -18.5,
-  );
-surfaceBatch.addBox(2.4, 0.5, 0.9, PAL.water.trough, -37.2, TY, -18.2);
+  surfaceBatch.addBox(1.1, 0.7, 0.7, CW, -46.8 + (hb % 2) * 1.15, hb > 1 ? TY + 0.7 : TY, -18.5);
+surfaceBatch.addBox(2.4, 0.5, 0.9, K.water, -37.2, TY, -18.2);
 
 /* biodigestor tubular canadense (10 × 5 m) no terraço inferior: cascata → núcleo Sisteminha */
 surfaceBatch.addGeometry(
   GX.half,
-  0x4fae62,
+  PAL.flora.leafGreen,
   -42.0,
   0.22,
   -12.0,
@@ -361,7 +369,7 @@ surfaceBatch.addBeam([-33.2, 0.35, -12.0], [-29.6, 0.2, -12.0], 0.1, K.blue, 5);
   [-10.4, 12.2],
 ].forEach(function (p) {
   surfaceBatch.addCylinder(0.95, 1.35, K.blue, p[0], 0, p[1], 14);
-  surfaceBatch.addCylinder(0.7, 0.14, 0x1b3350, p[0], 1.35, p[1], 14);
+  surfaceBatch.addCylinder(0.7, 0.14, K.navy, p[0], 1.35, p[1], 14);
   surfaceBatch.addCylinder(1.05, 0.18, K.steel, p[0], 1.1, p[1], 14);
   surfaceBatch.addCylinder(0.14, 2.1, K.steelD, p[0] + 0.8, 0, p[1], 8);
 });
@@ -418,7 +426,7 @@ surfaceBatch.addBeam([gx, gy1 + 0.3, gz1 + 0.1], [gx, gby + 0.5, gbz - 0.7], 0.0
 surfaceBatch.addBox(2.5, 0.5, 1.6, K.concD, gx, 0, gz2 + 1.0);
 
 /* ================= JAZIDA DE ARGILA 20 × 25 m (plan/site.json: x 18..38, z 16,5..41,5) ================= */
-surfaceBatch.addBox(20, 0.1, 25, 0xd9704c, 28, 0, 29);
+surfaceBatch.addBox(20, 0.1, 25, TERRA, 28, 0, 29);
 for (let ccx = 0; ccx < 10; ccx++)
   for (let ccz = 0; ccz < 12; ccz++) {
     const cch = (R() * 3) | 0;
@@ -426,7 +434,7 @@ for (let ccx = 0; ccx < 10; ccx++)
       1.96,
       0.04 + cch * 0.015,
       1.96,
-      [0xc9603e, 0xe0805a, 0xb85633][cch],
+      [TERRA, K.roof, K.roofD][cch],
       19 + ccx * 2,
       0.105,
       17.5 + ccz * 2,
@@ -437,7 +445,7 @@ for (let cbk = 0; cbk < 24; cbk++)
     1.15,
     0.48,
     0.58,
-    0xe6cfa6,
+    K.sand,
     29.2 + (cbk % 6) * 1.28,
     0.15 + ((cbk / 6) | 0) * 0.5,
     20.2,
@@ -494,7 +502,7 @@ surfaceBatch.addBox(1.5, 0.55, 1.1, K.steel, 19.2, 0, 3.6);
 surfaceBatch.addBox(1.0, 0.32, 0.8, K.red, 19.2, 0.55, 3.6);
 
 /* ================= CINTURÃO VIVO: ora-pro-nóbis e sebe facetada ================= */
-const hcols = [0x2a8a3b, 0x35a047, 0x23762f, 0x41ad4e];
+const hcols = [PAL.flora.deepForest, K.green, PAL.paint.shutterGreen, PAL.flora.leafGreen];
 let hix = 0;
 for (let hx = -48; hx <= 42; hx += 3.0, hix++)
   surfaceBatch.addSphere(
@@ -527,7 +535,7 @@ for (let hf = 0; hf < 80; hf++) {
   if (hfx < -46 && Math.abs(hfz) < 6.5) continue;
   surfaceBatch.addSphere(
     1,
-    [0xe03a86, 0xf064a6, 0xd0307a][hf % 3],
+    [PAL.flora.magentaRose, PAL.neon.magenta, PAL.animal.pigPink][hf % 3],
     hfx,
     rr(2.2, 3.2),
     hfz,

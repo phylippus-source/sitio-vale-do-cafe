@@ -1,6 +1,6 @@
 /* Bunker · Suíte cyberpunk do Mestre (Etapa B2): banheiro privativo, closet, estação dev,
    lounge holográfico, cama-casulo com mosquiteiro/neon, aquário e skyline. */
-import { K, PAL, AZB } from '../../../config/palette.js';
+import { K, AZB, TERRA, PAL } from '../../../config/palette.js';
 import { BUNKER_PLAN } from '../../../data/bunker-plan.js';
 import { wall } from '../../casa/base.js';
 import { addCollider } from '../../scene.js';
@@ -42,7 +42,7 @@ function addToilet(x, z) {
 }
 
 function addSink(x, z) {
-  bunkerBatch.addBox(0.56, 0.72, 0.9, PAL.dark.navyBlack, x, BATH_Y, z);
+  bunkerBatch.addBox(0.56, 0.72, 0.9, PAL.dark.charcoal, x, BATH_Y, z);
   bunkerBatch.addBox(0.46, 0.12, 0.64, K.white, x, BATH_Y + 0.72, z);
   bunkerBatch.addCylinder(0.03, 0.24, K.steel, x - 0.16, BATH_Y + 0.84, z, 6);
   bunkerBatch.addBox(0.04, 0.78, 0.84, K.glass, x - 0.22, BATH_Y + 1.08, z);
@@ -53,7 +53,7 @@ function addShower(x, z) {
   bunkerBatch.addBox(1.04, 0.06, 1.04, K.ice, x, BATH_Y, z);
   bunkerBatch.addCylinder(0.03, 1.85, K.steel, x + 0.42, BATH_Y + 0.06, z - 0.42, 6);
   bunkerBatch.addBox(0.28, 0.05, 0.28, K.steel, x + 0.3, BATH_Y + 1.9, z - 0.3);
-  bunkerBatch.addBox(0.04, 1.85, 1.04, PAL.glass.showerGlass, x - 0.52, BATH_Y + 0.06, z);
+  bunkerBatch.addBox(0.04, 1.85, 1.04, K.waterL, x - 0.52, BATH_Y + 0.06, z);
   neonBatch.addBox(0.03, 0.03, 0.96, CY, x - 0.52, BATH_Y + 1.92, z);
 }
 
@@ -119,9 +119,9 @@ function addCloset({ x2, z2 }) {
     null,
   );
   addBunkerWallCollider('z', cx1, cz1, cz2, [[dza, dzb, 0, 2.28]], 0.2);
-  bunkerBatch.addBox(2.2, 2.2, 0.55, PAL.dark.graphite, cx1 + 1.45, BASE_Y, cz2 - 0.35);
+  bunkerBatch.addBox(2.2, 2.2, 0.55, K.black, cx1 + 1.45, BASE_Y, cz2 - 0.35);
   neonBatch.addBox(2.1, 0.04, 0.04, CY, cx1 + 1.45, BASE_Y + 2.08, cz2 - 0.66);
-  bunkerBatch.addBox(0.55, 2.2, 1.6, PAL.dark.navyBlack, cx2 - 0.35, BASE_Y, cz1 + 0.9);
+  bunkerBatch.addBox(0.55, 2.2, 1.6, PAL.dark.charcoal, cx2 - 0.35, BASE_Y, cz1 + 0.9);
   neonBatch.addBox(0.04, 1.8, 0.04, NEON, cx2 - 0.64, BASE_Y + 0.2, cz1 + 0.9);
   const hangCols = [K.red, K.white, PAL.glass.windowDeep, K.yellow, PAL.neon.cyan];
   hangCols.forEach((col, i) => {
@@ -133,7 +133,7 @@ function addCloset({ x2, z2 }) {
 function addDevStation({ x1, z2 }) {
   const dx = x1 + 0.62;
   const dz = z2 - 1.65;
-  bunkerBatch.addBox(0.75, 0.05, 2.2, PAL.dark.graphite, dx, FL + 0.76, dz);
+  bunkerBatch.addBox(0.75, 0.05, 2.2, K.black, dx, FL + 0.76, dz);
   bunkerBatch.addBox(0.06, 0.695, 0.68, K.steelD, dx, BASE_Y, dz - 1.02);
   bunkerBatch.addBox(0.06, 0.695, 0.68, K.steelD, dx, BASE_Y, dz + 1.02);
   [-0.7, 0, 0.7].forEach((off, i) => {
@@ -149,17 +149,17 @@ function addDevStation({ x1, z2 }) {
       0,
     ]);
   });
-  bunkerBatch.addBox(0.24, 0.46, 0.48, PAL.dark.navyBlack, dx + 0.04, FL + 0.81, dz - 0.88);
+  bunkerBatch.addBox(0.24, 0.46, 0.48, PAL.dark.charcoal, dx + 0.04, FL + 0.81, dz - 0.88);
   neonBatch.addBox(0.02, 0.36, 0.4, CY, dx + 0.17, FL + 0.86, dz - 0.88);
   bunkerBatch.addBox(0.22, 0.03, 0.52, K.black, dx + 0.16, FL + 0.81, dz);
   /* cadeira gamer */
-  bunkerBatch.addBox(0.48, 0.09, 0.48, PAL.dark.deviceBlack, dx + 0.85, FL + 0.48, dz);
-  bunkerBatch.addBox(0.08, 0.78, 0.48, PAL.dark.deviceBlack, dx + 1.08, FL + 0.54, dz);
+  bunkerBatch.addBox(0.48, 0.09, 0.48, PAL.dark.charcoal, dx + 0.85, FL + 0.48, dz);
+  bunkerBatch.addBox(0.08, 0.78, 0.48, PAL.dark.charcoal, dx + 1.08, FL + 0.54, dz);
   neonBatch.addBox(0.03, 0.66, 0.06, CY, dx + 1.03, FL + 0.6, dz);
   bunkerBatch.addCylinder(0.05, 0.415, K.steelD, dx + 0.85, BASE_Y, dz, 6);
   bunkerBatch.addCylinder(0.28, 0.04, K.steelD, dx + 0.85, BASE_Y, dz, 8);
   /* rack de servidores com LEDs */
-  bunkerBatch.addBox(0.68, 1.95, 0.68, PAL.dark.graphite, dx, BASE_Y, z2 - 0.58);
+  bunkerBatch.addBox(0.68, 1.95, 0.68, K.black, dx, BASE_Y, z2 - 0.58);
   const leds = [ledBatchA, ledBatchB, ledBatchC];
   const cols = [CY, GRN, NEON];
   for (let i = 0; i < 9; i++) {
@@ -173,11 +173,11 @@ function addCocoonBed({ x1, z1 }) {
   const bx = x1 + 3.1;
   const bz = z1 + 2.1;
   bunkerBatch.addCylinder(1.75, 0.28, PAL.dark.void, bx, BASE_Y, bz, 28);
-  bunkerBatch.addCylinder(1.55, 0.26, PAL.light.ivory, bx, FL + 0.345, bz, 28);
+  bunkerBatch.addCylinder(1.55, 0.26, K.cal, bx, FL + 0.345, bz, 28);
   neonBatch.addCylinder(1.8, 0.03, NEON, bx, FL + 0.075, bz, 32);
-  bunkerBatch.addCylinder(0.36, 0.16, PAL.flora.violet, bx - 0.52, FL + 0.61, bz - 0.65, 10, 0.36);
+  bunkerBatch.addCylinder(0.36, 0.16, PAL.neon.violet, bx - 0.52, FL + 0.61, bz - 0.65, 10, 0.36);
   bunkerBatch.addCylinder(0.36, 0.16, PAL.neon.cyan, bx + 0.42, FL + 0.61, bz - 0.72, 10, 0.36);
-  bunkerBatch.addCylinder(0.95, 0.06, PAL.dark.slate, bx, FL + 0.61, bz + 0.42, 20, 0.9);
+  bunkerBatch.addCylinder(0.95, 0.06, K.black, bx, FL + 0.61, bz + 0.42, 20, 0.9);
   for (let th = -Math.PI / 2 - 1.05; th <= -Math.PI / 2 + 1.06; th += 0.3) {
     const sx = bx + 1.9 * Math.cos(th);
     const sz = bz + 1.9 * Math.sin(th);
@@ -208,7 +208,7 @@ function addCocoonBed({ x1, z1 }) {
       [0, ry, 0],
     );
   }
-  netBatch.addCylinder(1.78, 2.45, PAL.light.white, bx, FL + 0.08, bz, 28, 0.35);
+  netBatch.addCylinder(1.78, 2.45, K.white, bx, FL + 0.08, bz, 28, 0.35);
   bunkerBatch.addCylinder(0.04, 0.36, K.steelD, bx, FL + 2.54, bz, 6);
   neonBatch.addSphere(0.12, PAL.light.warmGlow, bx, FL + 2.66, bz, 1, 1, 1, 1);
   addCollider(bx - 1.75, bz - 1.75, bx + 1.75, bz + 1.75, 'u');
@@ -222,10 +222,10 @@ function addLounge({ x2, z1 }) {
   neonBatch.addCylinder(0.74, 0.04, CY, lx, FL + 0.62, lz, 16);
   neonBatch.addSphere(0.42, CY, lx, FL + 1.4, lz, 1, 1, 1, 1);
   neonBatch.addCylinder(0.82, 0.03, NEON, lx, FL + 0.075, lz, 22);
-  bunkerBatch.addBox(0.82, 0.44, 2.1, PAL.fabric.indigo, x2 - 0.6, BASE_Y, lz);
-  bunkerBatch.addBox(0.24, 0.78, 2.1, PAL.fabric.indigo, x2 - 0.28, BASE_Y, lz);
+  bunkerBatch.addBox(0.82, 0.44, 2.1, K.navy, x2 - 0.6, BASE_Y, lz);
+  bunkerBatch.addBox(0.24, 0.78, 2.1, K.navy, x2 - 0.28, BASE_Y, lz);
   neonBatch.addBox(0.04, 0.04, 2.0, CY, x2 - 0.98, FL + 0.08, lz);
-  bunkerBatch.addBox(0.75, 1.75, 0.72, PAL.dark.slate, x2 - 0.56, BASE_Y, lz + 1.75);
+  bunkerBatch.addBox(0.75, 1.75, 0.72, K.black, x2 - 0.56, BASE_Y, lz + 1.75);
   neonBatch.addBox(0.04, 0.46, 0.56, NEON, x2 - 0.95, FL + 1.15, lz + 1.75);
   addCollider(lx - 0.72, lz - 0.72, lx + 0.72, lz + 0.72, 'u');
   addCollider(x2 - 1.02, lz - 1.05, x2 - 0.16, lz + 2.12, 'u');
@@ -258,7 +258,7 @@ function addDecor({ x1, x2, z1, z2 }) {
     [x1 + 0.55, z1 + 0.55, 1.0],
     [x2 - 3.3, z2 - 0.55, 0.95],
   ].forEach(([px, pz, s]) => {
-    bunkerBatch.addCylinder(0.2 * s, 0.32 * s, PAL.clay.terracotta, px, BASE_Y, pz, 8);
+    bunkerBatch.addCylinder(0.2 * s, 0.32 * s, TERRA, px, BASE_Y, pz, 8);
     bunkerBatch.addSphere(0.36 * s, PAL.flora.leafGreen, px, FL + 0.58 * s + 0.16, pz, 1, 1.2, 1);
   });
   /* neons de teto abaixo da laje (FL + WB) */

@@ -21,10 +21,10 @@ export const bunkerWallBatch = new Batch(),
   netBatch = new Batch(),
   hatchBatch = new Batch(),
   capBatch = new Batch();
-export const WALLC = 0xc4cad0,
-  PW = 0xe9edf0,
-  DARK = PAL.dark.navyBlack,
-  NEON = 0xff2bd6,
+export const WALLC = K.conc,
+  PW = K.white,
+  DARK = PAL.dark.charcoal,
+  NEON = PAL.neon.magenta,
   CY = PAL.neon.cyan,
   GRN = PAL.neon.mint;
 /* limites: cota externa = 62 × 32 m (paredes de 1,0 m crescem para fora dos 60 × 30 m internos) */
@@ -67,7 +67,7 @@ export function doorGap(c, w) {
 
 /* ---------- casca (B1b + Opção 4 em B1c): laje de piso, paredes externas 1,0 m para fora, cobertura 1,0 m ---------- */
 const WT = BUNKER.wall;
-bunkerWallBatch.addBox(BW, 0.2, BD, 0xb8c0c7, CX, FLOOR, CZ);
+bunkerWallBatch.addBox(BW, 0.2, BD, K.conc, CX, FLOOR, CZ);
 bunkerWallBatch.addBox(WT, WB, BD, WALLC, BUNKER.x1 + WT / 2, FL, CZ);
 bunkerWallBatch.addBox(WT, WB, BD, WALLC, BUNKER.x2 - WT / 2, FL, CZ);
 bunkerWallBatch.addBox(BW, WB, WT, WALLC, CX, FL, BUNKER.z1 + WT / 2);
@@ -80,10 +80,10 @@ addCollider(BUNKER.x1 - 0.2, BUNKER.z2 - WT, BUNKER.x2 + 0.2, BUNKER.z2 + 0.2, '
 const SLAB_Y = FL + WB;
 const SLAB_TH = 1.0;
 const SLAB_TOP = SLAB_Y + SLAB_TH;
-capBatch.addBox(BW, SLAB_TH, BD, 0xaab2b9, CX, SLAB_Y, CZ);
+capBatch.addBox(BW, SLAB_TH, BD, K.concD, CX, SLAB_Y, CZ);
 [
-  [-10, -2.4, 0x946037],
-  [-2.4, -0.4, 0x6e4527],
+  [-10, -2.4, PAL.wood.oak],
+  [-2.4, -0.4, K.woodD],
 ].forEach(function (b) {
   const y0 = Math.max(b[0], SLAB_TOP),
     y1 = Math.min(b[1], -0.4);

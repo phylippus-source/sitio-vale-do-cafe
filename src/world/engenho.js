@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { GX, cylG, coneG } from '../core/geometries.js';
 import { Batch } from '../core/Batch.js';
 import { BARN_ORIGIN, BARN } from '../config/dimensions.js';
-import { K, PAL } from '../config/palette.js';
+import { K, AZB, TERRA, PAL } from '../config/palette.js';
 import { surface, addCollider } from './scene.js';
 
 /* ================= ENGENHO 1850 · 20 × 10 m ================= */
@@ -139,7 +139,7 @@ for (let pr = 0; pr < 3; pr++)
     );
     barnRoofBatch.addGeometry(
       GX.box,
-      [0x2c5aa6, 0x27509a][(pr + pc) % 2],
+      [AZB, PAL.glass.windowDeep][(pr + pc) % 2],
       px,
       ridgeY - t * sn + (d + 0.06) * cs,
       t * cs + (d + 0.06) * sn,
@@ -162,10 +162,10 @@ barnRoofBatch.addBox(1.8, 0.3, 1.8, K.stoneD, 6.4, BH + 5.0, 2.5);
 barnRoofBatch.build(barnRoofG);
 
 /* interior (19,2 × 9,2 m): engenho de 1850 à leste, oficina moderna à oeste */
-barnInteriorBatch.addBox(19.4, 0.16, 9.2, 0xcbc4b4, 0, 0, 0);
+barnInteriorBatch.addBox(19.4, 0.16, 9.2, K.stoneL, 0, 0, 0);
 barnInteriorBatch.addBeam([-9.2, 2.0, 3.2], [10.4, 2.0, 3.2], 0.14, K.steel, 8);
 [-8.2, -4.1, 0, 4.1, 8.2].forEach(function (x) {
-  barnInteriorBatch.addBox(0.5, 0.4, 0.5, PAL.clay.ochreDark, x, 1.8, 3.2);
+  barnInteriorBatch.addBox(0.5, 0.4, 0.5, K.ocre, x, 1.8, 3.2);
   barnInteriorBatch.addBox(0.36, 1.8, 0.36, K.woodD, x, 0.16, 3.7);
 });
 [-7.4, -3.6, 1.6, 5.4].forEach(function (x) {
@@ -221,7 +221,7 @@ barnInteriorBatch.addGeometry(
 /* moenda de pedra de 80 cm */
 barnInteriorBatch.addBox(2.1, 0.8, 2.1, K.woodD, -4.0, 0.16, 1.9);
 barnInteriorBatch.addCylinder(0.8, 0.3, K.concD, -4.0, 0.96, 1.9, 18);
-barnInteriorBatch.addCylinder(0.72, 0.3, 0xb7b3a9, -4.0, 1.26, 1.9, 18);
+barnInteriorBatch.addCylinder(0.72, 0.3, K.stone, -4.0, 1.26, 1.9, 18);
 barnInteriorBatch.addGeometry(
   coneG(4),
   K.wood,
@@ -232,7 +232,7 @@ barnInteriorBatch.addGeometry(
   [Math.PI, Math.PI / 4, 0],
 );
 for (let i = 0; i < 4; i++)
-  barnInteriorBatch.addBox(0.5, 0.6, 0.4, [0xdcc590, 0xd2b97f][i % 2], -2.6 + i * 0.55, 0.16, 0.6);
+  barnInteriorBatch.addBox(0.5, 0.6, 0.4, [K.sand, K.woodL][i % 2], -2.6 + i * 0.55, 0.16, 0.6);
 /* engenho de cana de 3 rolos (300 L/h) */
 barnInteriorBatch.addBox(2.3, 0.35, 1.8, K.woodD, -1.2, 0.16, 2.0);
 [
@@ -240,12 +240,12 @@ barnInteriorBatch.addBox(2.3, 0.35, 1.8, K.woodD, -1.2, 0.16, 2.0);
   [-0.4, 2.4],
   [-2.0, 2.4],
 ].forEach(function (p) {
-  barnInteriorBatch.addCylinder(0.3, 1.5, PAL.clay.ochreDark, p[0], 0.5, p[1], 12);
+  barnInteriorBatch.addCylinder(0.3, 1.5, K.ocre, p[0], 0.5, p[1], 12);
   barnInteriorBatch.addCylinder(0.42, 0.12, K.steel, p[0], 2.0, p[1], 10);
 });
-barnInteriorBatch.addBeam([-3.0, 0.5, 0.4], [-0.4, 1.1, 0.9], 0.1, 0x7fb544, 5);
-barnInteriorBatch.addBeam([-3.0, 0.7, 0.2], [-0.4, 1.3, 0.7], 0.1, 0x6aa238, 5);
-barnInteriorBatch.addBeam([-3.0, 0.9, 0.6], [-0.4, 1.0, 1.1], 0.1, 0x93c654, 5);
+barnInteriorBatch.addBeam([-3.0, 0.5, 0.4], [-0.4, 1.1, 0.9], 0.1, K.grass, 5);
+barnInteriorBatch.addBeam([-3.0, 0.7, 0.2], [-0.4, 1.3, 0.7], 0.1, K.grass2, 5);
+barnInteriorBatch.addBeam([-3.0, 0.9, 0.6], [-0.4, 1.0, 1.1], 0.1, K.grass3, 5);
 /* bomba de pistão duplo */
 [-8.4, -7.6].forEach(function (x) {
   barnInteriorBatch.addCylinder(0.36, 1.3, K.red, x, 0.16, -2.5, 10);
@@ -253,27 +253,27 @@ barnInteriorBatch.addBeam([-3.0, 0.9, 0.6], [-0.4, 1.0, 1.1], 0.1, 0x93c654, 5);
 });
 barnInteriorBatch.addBox(1.4, 0.14, 0.14, K.steel, -8.0, 2.5, -2.5);
 /* forja de ferreiro com bigorna e fole */
-barnInteriorBatch.addBox(2.3, 1.3, 1.8, PAL.clay.terracotta, -5.2, 0.16, -2.8);
+barnInteriorBatch.addBox(2.3, 1.3, 1.8, TERRA, -5.2, 0.16, -2.8);
 barnInteriorBatch.addCone(1.1, 1.5, K.steelD, -5.2, 1.46, -2.8, 4);
 barnInteriorBatch.addCylinder(0.22, 2.0, K.steelD, -5.2, 2.96, -2.8, 8);
-barnUnlitBatch.addBox(1.6, 0.12, 1.0, PAL.flora.pumpkin, -5.2, 1.48, -2.8);
+barnUnlitBatch.addBox(1.6, 0.12, 1.0, K.orange, -5.2, 1.48, -2.8);
 barnInteriorBatch.addCylinder(0.38, 0.8, K.woodD, -3.3, 0.16, -2.7, 8);
 barnInteriorBatch.addBox(0.9, 0.28, 0.4, K.black, -3.3, 0.96, -2.7);
 barnInteriorBatch.addBox(0.3, 0.2, 0.3, K.black, -2.8, 1.1, -2.7);
-barnInteriorBatch.addBox(1.0, 0.7, 0.9, 0x8a5a30, -6.6, 0.16, -1.7);
+barnInteriorBatch.addBox(1.0, 0.7, 0.9, PAL.wood.oak, -6.6, 0.16, -1.7);
 /* elevador oculto (3 × 5 m, 4,5 t) sob o portão sul */
 barnInteriorBatch.addBox(3.0, 0.1, 4.8, K.yellow, -1.0, 0.17, -2.1);
 for (let i = 0; i < 6; i++)
   barnInteriorBatch.addBox(3.0, 0.03, 0.36, K.black, -1.0, 0.275, -4.1 + i * 0.85);
 /* oficina moderna: torno Nardini, fresadora, solda, prensa de 30 t, bancada */
 barnInteriorBatch.addBox(2.8, 0.9, 1.0, K.steelD, 3.6, 0.16, 3.2);
-barnInteriorBatch.addBox(3.0, 0.5, 0.9, 0x3d6b9e, 3.6, 1.06, 3.2);
-barnInteriorBatch.addBox(0.8, 0.9, 0.9, 0x2f5a8a, 2.5, 1.56, 3.2);
+barnInteriorBatch.addBox(3.0, 0.5, 0.9, AZB, 3.6, 1.06, 3.2);
+barnInteriorBatch.addBox(0.8, 0.9, 0.9, PAL.glass.windowDeep, 2.5, 1.56, 3.2);
 barnInteriorBatch.addCylinder(0.3, 0.5, K.steel, 2.2, 1.8, 3.2, 10, 0.3, [0, 0, Math.PI / 2]);
 barnInteriorBatch.addBox(0.5, 0.6, 0.5, K.steel, 5.0, 1.56, 3.2);
-barnInteriorBatch.addBox(1.2, 0.4, 1.2, PAL.fabric.emerald, 6.4, 0.16, 3.2);
-barnInteriorBatch.addBox(0.5, 2.4, 0.5, PAL.fabric.emerald, 6.4, 0.56, 3.6);
-barnInteriorBatch.addBox(0.9, 0.6, 1.2, PAL.fabric.emerald, 6.4, 2.8, 3.1);
+barnInteriorBatch.addBox(1.2, 0.4, 1.2, K.green, 6.4, 0.16, 3.2);
+barnInteriorBatch.addBox(0.5, 2.4, 0.5, K.green, 6.4, 0.56, 3.6);
+barnInteriorBatch.addBox(0.9, 0.6, 1.2, K.green, 6.4, 2.8, 3.1);
 barnInteriorBatch.addBox(1.5, 0.2, 1.0, K.steel, 6.4, 1.5, 2.9);
 barnInteriorBatch.addBox(2.3, 0.18, 1.3, K.steelD, 7.2, 1.0, 0.6);
 [
@@ -287,11 +287,11 @@ barnInteriorBatch.addBox(2.3, 0.18, 1.3, K.steelD, 7.2, 1.0, 0.6);
 barnInteriorBatch.addBox(0.9, 1.0, 0.9, K.red, 8.6, 0.16, -0.6);
 barnInteriorBatch.addBeam([8.2, 1.0, -0.4], [7.2, 1.4, 0.6], 0.05, K.black, 4);
 [
-  [6.8, 1.3, 0.6, 0.16, PAL.light.white],
-  [7.1, 1.45, 0.5, 0.12, 0x9fe3ff],
-  [6.5, 1.35, 0.8, 0.1, 0xfff0a0],
-  [7.2, 1.5, 0.7, 0.1, PAL.light.white],
-  [6.9, 1.55, 0.9, 0.08, PAL.flora.sunflower],
+  [6.8, 1.3, 0.6, 0.16, K.white],
+  [7.1, 1.45, 0.5, 0.12, K.glass],
+  [6.5, 1.35, 0.8, 0.1, PAL.light.warmGlow],
+  [7.2, 1.5, 0.7, 0.1, K.white],
+  [6.9, 1.55, 0.9, 0.08, PAL.neon.yellow],
 ].forEach(function (s) {
   barnUnlitBatch.addGeometry(GX.ico0, s[4], s[0], s[1], s[2], s[3]);
 });
@@ -311,9 +311,9 @@ barnInteriorBatch.addBox(2.4, 0.14, 1.2, K.woodL, 6.6, 1.1, -3.5);
   barnInteriorBatch.addBox(0.12, 0.95, 0.12, K.woodD, 6.6 + l[0], 0.16, -3.5 + l[1]);
 });
 barnInteriorBatch.addBox(0.8, 0.5, 0.1, K.black, 6.0, 1.24, -3.1);
-barnUnlitBatch.addBox(0.7, 0.4, 0.02, 0x44ffb0, 6.0, 1.3, -3.16);
-barnInteriorBatch.addBox(0.4, 0.04, 0.3, PAL.fabric.jade, 6.8, 1.24, -3.6);
-barnInteriorBatch.addBox(0.3, 0.04, 0.25, PAL.fabric.jade, 7.3, 1.24, -3.3);
+barnUnlitBatch.addBox(0.7, 0.4, 0.02, PAL.neon.mint, 6.0, 1.3, -3.16);
+barnInteriorBatch.addBox(0.4, 0.04, 0.3, K.green, 6.8, 1.24, -3.6);
+barnInteriorBatch.addBox(0.3, 0.04, 0.25, K.green, 7.3, 1.24, -3.3);
 barnInteriorBatch.addBox(0.9, 0.5, 0.6, K.red, 8.6, 0.16, 3.7);
 barnInteriorBatch.addBox(0.9, 0.5, 0.6, K.red, 8.6, 0.66, 3.7);
 barnInteriorBatch.addBox(0.9, 0.5, 0.6, K.red, 7.6, 0.16, 3.7);

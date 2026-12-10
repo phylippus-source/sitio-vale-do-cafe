@@ -125,7 +125,7 @@ function separateAnimals() {
 function tickLights(t) {
   beacons.forEach(function (bc, n) {
     const on = Math.floor(t * 2.2 + n * 0.4) % 2 === 0;
-    bc.mesh.material.color.copy(C(on ? PAL.flora.sunflower : K.orange));
+    bc.mesh.material.color.copy(C(on ? PAL.neon.yellow : K.orange));
     bc.mesh.scale.setScalar(on ? 1.15 : 0.9);
     bc.bar.rotation.y = t * 7 + n;
   });

@@ -1,7 +1,7 @@
 /* Cena base: renderizador, câmera, luzes, grupos do diorama e lista de colisões da 1ª pessoa. */
 import * as THREE from 'three';
 import { createRenderer } from '../core/renderer.js';
-import { PAL } from '../config/palette.js';
+import { K } from '../config/palette.js';
 import { glHost } from '../app/page.js';
 
 /* ================= THREE ================= */
@@ -20,8 +20,8 @@ export const diorama = new THREE.Group(),
 diorama.add(under);
 diorama.add(surface);
 scene.add(diorama);
-scene.add(new THREE.AmbientLight(PAL.light.white, 0.6));
-export const sun = new THREE.DirectionalLight(PAL.light.white, 0.34);
+scene.add(new THREE.AmbientLight(K.white, 0.6));
+export const sun = new THREE.DirectionalLight(K.white, 0.34);
 export const SUNDIR = new THREE.Vector3(-0.55, 0.78, 0.55).normalize();
 scene.add(sun);
 scene.add(sun.target);

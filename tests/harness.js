@@ -108,6 +108,7 @@ async function open({
   settle = 2500,
 } = {}) {
   const browser = await chromium.launch({
+    ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}),
     args: [
       '--use-gl=swiftshader',
       '--enable-webgl',

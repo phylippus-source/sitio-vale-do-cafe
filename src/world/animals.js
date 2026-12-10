@@ -85,30 +85,34 @@ export const animals = [];
       const a = {
         g: g,
         kind: sp[0],
-        cx: rr(25, 37),
-        cz: rr(-8, 7),
-        rx: rr(1.2, 3.8),
-        rz: rr(1.0, 3.0),
+        cx: -40,
+        cz: -18,
+        rx: 1.0,
+        rz: 1.0,
+        baseY: 0.2,
         ph: rr(0, 6.28),
         sp: rr(0.18, 0.34) * (sp[0] === 'hen' ? 1.6 : 1) * (R() < 0.5 ? -1 : 1),
       };
       if (sp[0] === 'pig') {
-        a.cx = rr(24.5, 29);
-        a.cz = rr(-6, 6);
-        a.rx = rr(0.8, 1.8);
-        a.rz = rr(1.0, 2.4);
+        a.cx = rr(-38.8, -35.2);
+        a.cz = rr(-19.2, -16.4);
+        a.rx = rr(0.45, 1.0);
+        a.rz = rr(0.45, 1.0);
+        a.baseY = 0.58;
       }
       if (sp[0] === 'goat') {
-        a.cx = rr(33.5, 37.5);
-        a.cz = rr(-4, 3);
-        a.rx = rr(0.8, 1.6);
-        a.rz = rr(1.0, 2.6);
+        a.cx = rr(-46.0, -42.4);
+        a.cz = rr(-19.2, -16.4);
+        a.rx = rr(0.45, 1.0);
+        a.rz = rr(0.45, 1.0);
+        a.baseY = 0.58;
       }
       if (sp[0] === 'hen') {
-        a.cx = rr(-41, -33);
-        a.cz = rr(36.5, 38);
-        a.rx = rr(0.8, 1.8);
-        a.rz = rr(0.6, 1.5);
+        a.cx = rr(-28.4, -25.2);
+        a.cz = rr(-13.0, -9.4);
+        a.rx = rr(0.45, 0.85);
+        a.rz = rr(0.45, 1.05);
+        a.baseY = 0.12;
       }
       surface.add(g);
       animals.push(a);

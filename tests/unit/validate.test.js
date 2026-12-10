@@ -41,7 +41,7 @@ describe('data/validate', () => {
     expect(has('cômodos do bunker somam')).toBe(true);
   });
 
-  it('acusa quadra com área diferente de 500 m²', () => {
+  it('acusa quadra com área diferente de 750 m²', () => {
     PLOTS[0].x2 += 1;
     expect(has('quadra Q1')).toBe(true);
   });

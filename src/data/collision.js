@@ -1,26 +1,26 @@
-/* Colisão da 1ª pessoa na superfície: retângulos [x1,z1,x2,z2] e círculos [x,z,r]. */
+/* Colisão da 1ª pessoa e exclusão de flora na superfície: retângulos [x1,z1,x2,z2] e círculos [x,z,r]. */
 
 export const BLOCK = [
-  [-12, -70, 14, -44],
-  [-36, -44, -16, -19],
-  [-12, -44, 8, -19],
-  [-36, -14, -16, 11],
-  [-12, -14, 8, 11],
-  [16.5, -46, 21.5, 31],
-  [-50, 24.5, 43, 31.5],
-  [-16, -44, -12, 24],
-  [21, -44, 43, -32],
-  [21, -33, 39, -12],
-  [38, -20, 44, -14],
-  [23, -10, 39, 9],
-  [23, 10, 43, 19],
-  [5, 31, 42, 41.5],
-  [33, 36, 40, 72],
-  [-50, 56, -16, 75],
-  [-44, 31, 5, 62],
-  [14.8, -61, 20, -51],
-  [-3, -47, 3, -43],
-  [3, -2, 10, 2],
+  [6, -29.5, 38, -2.5] /* Casa Grande + varanda + escada + puxadinho piscina */,
+  [-50, -3.5, 43, 3.5] /* estrada de cascalho + margens */,
+  [18, 4.5, 43, 14.5] /* Engenho 20×10 + roda d'água / bicame */,
+  [3, 4.5, 18, 14.5] /* Galpão técnico com laje-jardim e pátio */,
+  [-33, 4.5, -13, 12.5] /* Estufa 20×7,5 m */,
+  [-12, 4.5, 2, 13.5] /* poços artesianos + moinho */,
+  [-47, 14.5, 18, 69.5] /* 4 quadras de rotação 65×55 m + vãos */,
+  [18, 16.5, 38, 41.5] /* Jazida de argila 20×25 m */,
+  [19, 51, 32, 65] /* Lago de reúso */,
+  [33, 43, 39, 73] /* Bateria gravitacional */,
+  [-30, -29.5, 0, -4.5] /* Núcleo Sisteminha 30×25 m */,
+  [-48, -24.5, -33, -9.5] /* Zona de caprinos, suínos e biodigestor 15×15 m */,
+  [-37, -69.5, -12, -29.5] /* Pomar 25×40 m (plantio dedicado) */,
+  [-12, -73, 13, -48] /* Bambuzal 25×25 m (plantio dedicado) */,
+  [13, -73, 38, -48] /* Silvicultura 25×25 m (plantio dedicado) */,
+  [-46, -50, -39, -41] /* Apiário */,
+  [-6, -45, 26, 17] /* Projeção do bunker 60×30 m (sem árvores sobre a laje) */,
 ];
 
-export const BCIRC = [[6, 36, 6]];
+export const BCIRC = [
+  [-5, 8.5, 5.5] /* moinho de vento */,
+  [25.5, 58, 7.6] /* lago de reúso */,
+];

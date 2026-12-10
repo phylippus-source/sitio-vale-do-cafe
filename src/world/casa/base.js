@@ -7,10 +7,10 @@ import { GF, GHT, UF, CASA_ORIGIN } from '../../config/dimensions.js';
 import { K, WHT, PAL } from '../../config/palette.js';
 import { surface, addCollider } from '../scene.js';
 
-/* ================= CASA GRANDE · SOBRADO IMPERIAL REFORMADO · 26 × 20 m (2 pavimentos + porão alto) =================
+/* ================= CASA GRANDE · SOBRADO IMPERIAL REFORMADO · 25 × 20 m (+ varanda 25 × 5 m + puxadinho 7 × 20 m) =================
  Tipologia (INEPAC / fazendas do Vale do Café): sobrado de planta retangular sobre porão alto de pedra, esteios de madeira e pau-a-pique,
  corpo central com frontão triangular, escadaria monumental de mármore com espelhos de azulejo e gradil de ferro, portas-janela com guarda-corpo de ferro,
- capela e escritório ladeando o hall, escada interna que se bifurca em social e serviço, sala central no sobrado, telhado de quatro águas em capa e canal. */
+ capela e escritório ladeando o hall, escada interna social, sala íntima central no sobrado, telhado de quatro águas e piscina coberta anexa. */
 export const casaG = new THREE.Group();
 casaG.position.set(CASA_ORIGIN.x, CASA_ORIGIN.y, CASA_ORIGIN.z);
 surface.add(casaG);

@@ -16,10 +16,7 @@ export const foam = [];
   const gm = new THREE.MeshBasicMaterial({ color: PAL.light.white });
   for (let i = 0; i < 26; i++) {
     const m = new THREE.Mesh(new THREE.BoxGeometry(rr(0.8, 2.0), 0.06, 0.12), gm);
-    let zr = i < 14 ? [-74, -62] : [-39, 74];
-    if (i >= 14) {
-      zr = [-36, 74];
-    }
+    const zr = i < 14 ? [-74, -4] : [6, 74];
     m.position.set(rr(43.7, 47.3), -0.5, rr(zr[0], zr[1]));
     surface.add(m);
     foam.push({ m: m, v: rr(1.8, 3.4), z0: zr[0], z1: zr[1] });

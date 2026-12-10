@@ -7,7 +7,7 @@ import { surface } from './scene.js';
 
 /* ================= MOINHO DE VENTO ================= */
 const windG = new THREE.Group();
-windG.position.set(6, 0, 36);
+windG.position.set(-5, 0, 8.5);
 surface.add(windG);
 export const rotor = new THREE.Group();
 rotor.position.set(0, 14.4, 2.3);

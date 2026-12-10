@@ -3,7 +3,7 @@ import { rr } from '../core/random.js';
 import { C } from '../core/color.js';
 import { K, PAL } from '../config/palette.js';
 import { surface } from './scene.js';
-import { wheelSpin } from './waterwheel.js';
+import { wheelSpin, WHEEL_POS } from './waterwheel.js';
 import { rotor } from './windmill.js';
 import { fishList } from './fish.js';
 import { animals } from './animals.js';
@@ -31,7 +31,7 @@ function spawnSplash() {
       const p = splash[k];
       p.life = rr(0.5, 0.95);
       p.m.visible = true;
-      p.m.position.set(45.5 + rr(-1.5, 1.5), -0.4, -41.2 + rr(-1.5, -0.1) + 0);
+      p.m.position.set(WHEEL_POS.x + rr(-1.1, 1.1), -0.25, WHEEL_POS.z + rr(-1.2, 0.2));
       p.vx = rr(-0.8, 0.8);
       p.vy = rr(3.5, 6.5);
       p.vz = rr(-3, 1.5);
@@ -91,7 +91,7 @@ function tickAnimals(dt, t) {
       dz = Math.cos(a.ph * 1.3) * a.rz * 1.3 * (a.sp > 0 ? 1 : -1);
     a.g.position.set(
       x,
-      0.2 +
+      (a.baseY ?? 0.2) +
         Math.abs(Math.sin(t * (a.kind === 'hen' ? 9 : 4) + a.ph * 7)) *
           (a.kind === 'hen' ? 0.08 : 0.04),
       z,

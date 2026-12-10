@@ -1,6 +1,16 @@
 /* 1ª pessoa (Orbwalk): colisão, escada, passos, joystick virtual, teclado e olhar livre. */
 import { clamp } from '../core/math.js';
-import { BFL, GF, UF, BUNKER_INNER } from '../config/dimensions.js';
+import {
+  BFL,
+  GF,
+  UF,
+  BUNKER_INNER,
+  CASA,
+  CASA_ORIGIN,
+  BARN,
+  BARN_ORIGIN,
+  GALPAO,
+} from '../config/dimensions.js';
 import { FPSPOT } from '../data/fpspots.js';
 import { $ } from '../app/page.js';
 import { camera, colliders } from '../world/scene.js';
@@ -14,20 +24,36 @@ import { ptrs } from './orbit.js';
 /* ================= 1ª PESSOA (ORBWALK): joystick virtual + olhar livre ================= */
 const FPR = 0.38;
 function stairY(lx, lz) {
-  return clamp(GF + ((9.4 - lz) / 6.6) * (UF - GF), GF, UF);
+  return clamp(GF + ((7.8 - lz) / 5.4) * (UF - GF), GF, UF);
 }
 function lvlFloor(x, z, lvl) {
   if (lvl === 'u') return BFL;
-  const lx = x - 1,
-    lz = z + 58;
-  if (Math.abs(lx) < 1.1 && lz > 2.8 && lz < 9.9 && (lvl === 'a' || lvl === 's'))
+  const lx = x - CASA_ORIGIN.x;
+  const lz = z - CASA_ORIGIN.z;
+  if (Math.abs(lx) < 1.1 && lz > 2.3 && lz < 7.9 && (lvl === 'a' || lvl === 's'))
     return stairY(lx, lz);
   if (lvl === 'a') return UF;
-  if (Math.abs(lx) < 13.3 && lz > -10.3 && lz < 13.5) return GF; /* térreo da casa e varanda */
-  if (Math.abs(lx) < 3.3 && lz >= 13.5 && lz < 16.8)
-    return GF * (1 - (lz - 13.5) / 3.3); /* escadaria de mármore */
-  if (x > 21 && x < 43 && z > -43 && z < -33) return 0.2;
-  if (x > 21 && x < 39 && z > -32 && z < -13) return 0.2;
+  const porchEnd = CASA.hz + CASA.porchD;
+  if (Math.abs(lx) < CASA.hx + 0.3 && lz > -CASA.hz - 0.3 && lz < porchEnd + 0.1) return GF;
+  if (
+    lx >= CASA.hx - 0.3 &&
+    lx < CASA.hx + CASA.poolW + 0.2 &&
+    lz > -CASA.hz - 0.3 &&
+    lz < CASA.hz + 0.3
+  )
+    return GF; /* puxadinho da piscina coberta */
+  if (Math.abs(lx) < 3.2 && lz >= porchEnd + 0.1 && lz < porchEnd + CASA.stairD + 0.1)
+    return GF * (1 - (lz - (porchEnd + 0.1)) / CASA.stairD); /* escadaria de mármore */
+  if (
+    x > BARN_ORIGIN.x - BARN.hx &&
+    x < BARN_ORIGIN.x + BARN.hx &&
+    z > BARN_ORIGIN.z - BARN.hz &&
+    z < BARN_ORIGIN.z + BARN.hz
+  )
+    return 0.2;
+  if (x > GALPAO.x1 && x < GALPAO.x2 && z > GALPAO.z1 && z < GALPAO.z2) return 0.2;
+  if (x > -48 && x < -33 && z > -24.5 && z < -14.5) return 0.55;
+  if (x > -48 && x < -33 && z >= -14.5 && z < -9.5) return 0.22;
   return 0;
 }
 function fpBlocked(x, z, lvl) {
@@ -48,7 +74,11 @@ function fpBlocked(x, z, lvl) {
       z > BUNKER_INNER.z2 - 0.4
     )
       return true;
-  } else if (Math.abs(x - 1) > 13.3 || z + 58 < -10.3 || z + 58 > 12.6) return true;
+  } else {
+    const lx = x - CASA_ORIGIN.x;
+    const lz = z - CASA_ORIGIN.z;
+    if (Math.abs(lx) > CASA.hx + 0.2 || lz < -CASA.hz - 0.2 || lz > 12.4) return true;
+  }
   return false;
 }
 export function fpStep(dt) {
@@ -73,8 +103,10 @@ export function fpStep(dt) {
     if (!fpBlocked(walker.x, walker.z + vz, walker.lvl)) walker.z += vz;
     walker.bob += dt * m * 8;
     walker.moved += Math.hypot(vx, vz);
-    const fy = lvlFloor(walker.x, walker.z, walker.lvl),
-      inSt = Math.abs(walker.x - 1) < 1.1 && walker.z + 58 > 2.8 && walker.z + 58 < 9.9;
+    const fy = lvlFloor(walker.x, walker.z, walker.lvl);
+    const lx = walker.x - CASA_ORIGIN.x;
+    const lz = walker.z - CASA_ORIGIN.z;
+    const inSt = Math.abs(lx) < 1.1 && lz > 2.3 && lz < 7.9;
     if (inSt) {
       if (walker.lvl === 's' && fy > 4.55) walker.lvl = 'a';
       else if (walker.lvl === 'a' && fy < 4.45) walker.lvl = 's';

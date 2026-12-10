@@ -74,7 +74,35 @@ const { open, freeze } = require('./harness');
       labs: enterDoor(22.75, -24.8, 0, 18),
     };
 
-    return { startGaleria, endGaleria, hitWall, suite, doors };
+    /* Casa Grande (Etapa B5): térreo, subida ao sobrado e entrada na piscina coberta */
+    __sitio.fpGo('ground');
+    __sitio.fpStep(0);
+    const casaStart = {
+      x: +__sitio.walker.x.toFixed(2),
+      z: +__sitio.walker.z.toFixed(2),
+      lvl: __sitio.walker.lvl,
+      room: document.getElementById('fp-hud')?.textContent || '',
+    };
+    const casaUp = walkSteps(0, 18);
+    const casaIntima = walkSteps(0, 14);
+
+    __sitio.fpGo('ground');
+    __sitio.walker.x = 28.5;
+    __sitio.walker.z = -13.5;
+    __sitio.fpStep(0);
+    const casaPool = walkSteps(-Math.PI / 2, 24);
+
+    return {
+      startGaleria,
+      endGaleria,
+      hitWall,
+      suite,
+      doors,
+      casaStart,
+      casaUp,
+      casaIntima,
+      casaPool,
+    };
   });
 
   await browser.close();
@@ -93,6 +121,20 @@ const { open, freeze } = require('./harness');
   if (report.suite.lvl !== 'u') bad.push('under2 nivel ' + report.suite.lvl);
   if (!report.suite.room.includes('Suíte cyberpunk'))
     bad.push('under2 sala incorreta: ' + report.suite.room);
+
+  if (report.casaStart.lvl !== 's' || !report.casaStart.room.includes('Hall'))
+    bad.push('casa ground incorreto: ' + JSON.stringify(report.casaStart));
+  if (report.casaUp.lvl !== 'a' || !report.casaUp.room.includes('Corredor do sobrado'))
+    bad.push('escada sobrado falhou: ' + JSON.stringify(report.casaUp));
+  if (report.casaIntima.lvl !== 'a' || !report.casaIntima.room.includes('Sala íntima'))
+    bad.push('sala intima falhou: ' + JSON.stringify(report.casaIntima));
+  if (
+    report.casaPool.lvl !== 's' ||
+    report.casaPool.x <= 31.2 ||
+    report.casaPool.x >= 33.1 ||
+    !report.casaPool.room.includes('Piscina coberta')
+  )
+    bad.push('porta piscina falhou: ' + JSON.stringify(report.casaPool));
 
   const doorChecks = [
     ['mestre', 'Suíte cyberpunk', (p) => p.x > 12.2],
@@ -123,7 +165,7 @@ const { open, freeze } = require('./harness');
   console.log(
     bad.length
       ? 'FAIL ' + bad.join('; ')
-      : 'OK   primeira pessoa percorre galeria, cruza pórtico, entra em B2/B3/B4 e respeita colisões',
+      : 'OK   primeira pessoa percorre galeria, B2/B3/B4 e Casa Grande B5 (sobrado e piscina)',
   );
   process.exit(bad.length ? 1 : 0);
 })();

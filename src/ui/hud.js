@@ -54,14 +54,15 @@ function plaque(parent, txt, x, y, z, ry) {
   parent.add(m);
   PLQ.push(m);
 }
-/* casa: placas nas portas internas (coordenadas locais da casa) */
-plaque(casaG, 'CAPELA', -6.75, GF + 3.05, 5.7, Math.PI / 2);
-plaque(casaG, 'ESCRITÓRIO', 6.75, GF + 3.05, 5.7, -Math.PI / 2);
-plaque(casaG, 'SALA DE JANTAR', 0, GF + 3.3, -3.8, 0);
-plaque(casaG, 'COZINHA', -6.75, GF + 3.05, -6.3, Math.PI / 2);
-plaque(casaG, 'DESPENSA', 6.75, GF + 3.05, -6.4, -Math.PI / 2);
-plaque(casaG, 'BANHEIROS', 6.75, GF + 3.05, -1.85, -Math.PI / 2);
-plaque(casaUp, 'CORREDOR DAS SUÍTES', 0, 3.2, 2.3, 0);
-plaque(casaUp, 'SALA ÍNTIMA', 0, 3.2, -1.2, 0);
+/* casa: placas nas portas internas (coordenadas locais da casa 25 × 20 m) */
+plaque(casaG, 'CAPELA', -7.25, GF + 3.05, 7.4, Math.PI / 2);
+plaque(casaG, 'ESCRITÓRIO', 7.25, GF + 3.05, 6.0, -Math.PI / 2);
+plaque(casaG, 'PISCINA', 12.15, GF + 3.05, 5.9, -Math.PI / 2);
+plaque(casaG, 'SALA DE JANTAR', 0, GF + 3.3, -4.8, 0);
+plaque(casaG, 'COZINHA', -7.25, GF + 3.05, -7.0, Math.PI / 2);
+plaque(casaG, 'DESPENSA', 7.25, GF + 3.05, -7.5, -Math.PI / 2);
+plaque(casaG, 'BANHEIROS', 7.25, GF + 3.05, -2.5, -Math.PI / 2);
+plaque(casaUp, 'CORREDOR DAS SUÍTES', 0, 3.2, 4.8, 0);
+plaque(casaUp, 'SALA ÍNTIMA', 0, 3.2, -0.2, 0);
 plaque(barnG, 'ENGENHO 1850', -6.0, 4.2, 4.4, Math.PI);
 plaque(barnG, 'OFICINA', 3.0, 4.2, 4.4, Math.PI);

@@ -30,6 +30,19 @@ export const BUNKER_INNER = {
   z2: 16,
 };
 
-/* Origem das construções de superfície. */
-export const CASA_ORIGIN = { x: 1, y: 0, z: -58 };
-export const BARN_ORIGIN = { x: 32, y: 0, z: -38 };
+/* Origem e medidas das construções de superfície (B5: Casa Grande 25 × 20 m + varanda 25 × 5 m + puxadinho 7 × 20 m). */
+export const CASA_ORIGIN = { x: 18.5, y: 0, z: -19.5 };
+export const CASA = {
+  w: 25,
+  d: 20,
+  hx: 12.5,
+  hz: 10,
+  porchD: 5,
+  stairD: 2,
+  poolW: 7,
+  poolD: 20,
+};
+export const BARN_ORIGIN = { x: 28, y: 0, z: 9.5 };
+export const BARN = { w: 20, d: 10, hx: 10, hz: 5 };
+export const ROAD = { x1: -50, x2: 43, z1: -2.5, z2: 2.5 };
+export const GALPAO = { x1: 3, x2: 18, z1: 4.5, z2: 14.5 };

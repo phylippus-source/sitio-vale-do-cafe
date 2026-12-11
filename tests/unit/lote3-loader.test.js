@@ -26,7 +26,7 @@ describe('world/lote3Loader', () => {
     clearAssetCache();
   });
 
-  it('mapeia todos os 10 ativos de public/models/lote3/*.glb', () => {
+  it('mapeia todos os 12 ativos de public/models/lote3/*.glb', () => {
     expect(LOTE3_MODELS).toEqual({
       waterwheel_rotor: 'lote3/waterwheel_rotor.glb',
       waterwheel_base: 'lote3/waterwheel_base.glb',
@@ -38,6 +38,8 @@ describe('world/lote3Loader', () => {
       engenho_walls: 'lote3/engenho_walls.glb',
       engenho_roof_solar: 'lote3/engenho_roof_solar.glb',
       engenho_unlit: 'lote3/engenho_unlit.glb',
+      engenho_interior_static: 'lote3/engenho_interior_static.glb',
+      engenho_interior_moving: 'lote3/engenho_interior_moving.glb',
     });
   });
 

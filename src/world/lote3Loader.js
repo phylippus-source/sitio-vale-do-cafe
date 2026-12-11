@@ -12,6 +12,8 @@ export const LOTE3_MODELS = {
   engenho_walls: 'lote3/engenho_walls.glb',
   engenho_roof_solar: 'lote3/engenho_roof_solar.glb',
   engenho_unlit: 'lote3/engenho_unlit.glb',
+  engenho_interior_static: 'lote3/engenho_interior_static.glb',
+  engenho_interior_moving: 'lote3/engenho_interior_moving.glb',
 };
 
 const loadedTemplates = new Map();

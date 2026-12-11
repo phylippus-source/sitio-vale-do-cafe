@@ -321,10 +321,68 @@ barnInteriorBatch.addBox(0.9, 0.5, 0.6, K.red, 7.6, 0.16, 3.7);
 barnInteriorBatch.addBox(0.9, 0.5, 0.6, K.red, 8.6, 0.16, -2.9);
 barnInteriorBatch.addBox(0.9, 0.5, 0.6, K.red, 8.6, 0.66, -2.9);
 barnInteriorBatch.addBox(0.5, 0.12, 0.12, K.steel, 8.6, 1.2, -2.9);
-barnInteriorBatch.build(barnG);
+const barnInteriorG = new THREE.Group();
+barnG.add(barnInteriorG);
+barnInteriorBatch.build(barnInteriorG);
 const barnUnlitG = new THREE.Group();
 barnG.add(barnUnlitG);
 barnUnlitBatch.build(barnUnlitG, { unlit: true, outline: false });
+
+export const engenhoAnimParts = {
+  active: false,
+  parts: {},
+  forgeFlames: [],
+  forgeSmoke: [],
+};
+
+function recenterMeshPivot(mesh) {
+  mesh.geometry = mesh.geometry.clone();
+  mesh.geometry.computeBoundingBox();
+  const c = mesh.geometry.boundingBox.getCenter(new THREE.Vector3());
+  mesh.geometry.translate(-c.x, -c.y, -c.z);
+  mesh.position.copy(c);
+  mesh.userData.basePos = c.clone();
+  mesh.children.forEach(function (ch) {
+    if (ch.isMesh && ch.geometry) {
+      ch.geometry = ch.geometry.clone();
+      ch.geometry.translate(-c.x, -c.y, -c.z);
+    }
+  });
+}
+
+function buildForgeFx(parent) {
+  engenhoAnimParts.forgeFlames.length = 0;
+  engenhoAnimParts.forgeSmoke.length = 0;
+  const flameGeo = new THREE.IcosahedronGeometry(0.12, 0);
+  const flameMats = [
+    new THREE.MeshBasicMaterial({ color: K.orange }),
+    new THREE.MeshBasicMaterial({ color: PAL.neon.yellow }),
+  ];
+  for (let i = 0; i < 4; i++) {
+    const f = new THREE.Mesh(flameGeo, flameMats[i % 2]);
+    const bx = -5.3 + (i - 1.5) * 0.14;
+    const by = 1.24;
+    const bz = -3.25 + (i % 2 ? 0.08 : -0.06);
+    f.position.set(bx, by, bz);
+    f.userData.basePos = new THREE.Vector3(bx, by, bz);
+    parent.add(f);
+    engenhoAnimParts.forgeFlames.push(f);
+  }
+  const smokeGeo = new THREE.IcosahedronGeometry(0.18, 0);
+  const smokeMat = new THREE.MeshBasicMaterial({
+    color: K.stoneL,
+    transparent: true,
+    opacity: 0.45,
+    depthWrite: false,
+  });
+  for (let i = 0; i < 4; i++) {
+    const sm = new THREE.Mesh(smokeGeo, smokeMat);
+    sm.position.set(-5.3, 4.75, -3.35);
+    sm.userData.basePos = new THREE.Vector3(-5.3, 4.75, -3.35);
+    parent.add(sm);
+    engenhoAnimParts.forgeSmoke.push(sm);
+  }
+}
 
 export function upgradeEngenhoGlb() {
   if (hasLote3Glb('engenho_walls')) {
@@ -358,6 +416,25 @@ export function upgradeEngenhoGlb() {
       });
       barnUnlitG.clear();
       barnUnlitG.add(unlitGlb);
+    }
+  }
+
+  if (hasLote3Glb('engenho_interior_static') && hasLote3Glb('engenho_interior_moving')) {
+    const staticGlb = createLote3Instance('engenho_interior_static', { x: 0, y: 0, z: 0 });
+    const movingGlb = createLote3Instance('engenho_interior_moving', { x: 0, y: 0, z: 0 });
+    if (staticGlb && movingGlb) {
+      engenhoAnimParts.parts = {};
+      movingGlb.children.forEach(function (child) {
+        if (child.isMesh && !child.name.endsWith('_hull')) {
+          recenterMeshPivot(child);
+          engenhoAnimParts.parts[child.name] = child;
+        }
+      });
+      barnInteriorG.clear();
+      barnInteriorG.add(staticGlb);
+      barnInteriorG.add(movingGlb);
+      buildForgeFx(barnInteriorG);
+      engenhoAnimParts.active = true;
     }
   }
 }

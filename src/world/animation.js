@@ -12,6 +12,7 @@ import { beeList } from './bees.js';
 import { beacons } from './yard.js';
 import { foam, splash } from './foam.js';
 import { BATTERY_RAMP, gravityBattery } from './sisteminha.js';
+import { engenhoAnimParts } from './engenho.js';
 
 export const LOTE3_ANIM = {
   // Roda d'água overshot (Ø 5,0 m): velocidade angular em rad/s (0.35 rad/s ≈ 3,3 RPM)
@@ -87,6 +88,83 @@ function tickWheelWater(dt, s) {
     if (p.axis === 'z') p.m.position.set(p.fixedA, p.fixedB, val);
     else if (p.axis === 'x') p.m.position.set(val, p.fixedA, p.fixedB);
     else p.m.position.set(p.fixedA, val, p.fixedB);
+  }
+}
+
+/* animação mecânica do interior do Engenho 1850 (eixo, serra, moendas, bomba, torno, fresadora e forja) */
+function tickEngenhoInterior(dt, t, s) {
+  if (!engenhoAnimParts.active) return;
+  const p = engenhoAnimParts.parts;
+  const drv = 0.5 + s.flow * 1.2;
+
+  if (p.lineshaft_axle) p.lineshaft_axle.rotation.x += dt * 2.4 * drv;
+  if (p.bandsaw_wheel_top) p.bandsaw_wheel_top.rotation.x += dt * 4.5 * drv;
+  if (p.bandsaw_wheel_bot) p.bandsaw_wheel_bot.rotation.x += dt * 4.5 * drv;
+  if (p.stone_runner) p.stone_runner.rotation.y += dt * 0.9 * drv;
+
+  if (p.cane_roll_c) p.cane_roll_c.rotation.y += dt * 1.1 * drv;
+  if (p.cane_roll_l) p.cane_roll_l.rotation.y -= dt * 1.1 * drv;
+  if (p.cane_roll_r) p.cane_roll_r.rotation.y -= dt * 1.1 * drv;
+
+  if (p.ceiling_fan_1) p.ceiling_fan_1.rotation.y += dt * 3.8 * drv;
+  if (p.ceiling_fan_2) p.ceiling_fan_2.rotation.y += dt * 3.8 * drv;
+  if (p.ceiling_fan_3) p.ceiling_fan_3.rotation.y += dt * 3.8 * drv;
+
+  if (p.pump_beam) p.pump_beam.rotation.z = Math.sin(t * 2.2) * 0.14;
+  if (p.pump_rod_l && p.pump_rod_l.userData.basePos) {
+    p.pump_rod_l.position.y = p.pump_rod_l.userData.basePos.y + Math.sin(t * 2.2) * 0.06;
+  }
+  if (p.pump_rod_r && p.pump_rod_r.userData.basePos) {
+    p.pump_rod_r.position.y = p.pump_rod_r.userData.basePos.y - Math.sin(t * 2.2) * 0.06;
+  }
+
+  if (p.lathe_chuck) p.lathe_chuck.rotation.x += dt * 6.5;
+  if (p.lathe_carriage && p.lathe_carriage.userData.basePos) {
+    p.lathe_carriage.position.x = p.lathe_carriage.userData.basePos.x + Math.sin(t * 0.85) * 0.32;
+  }
+
+  if (p.mill_table && p.mill_table.userData.basePos) {
+    p.mill_table.position.x = p.mill_table.userData.basePos.x + Math.sin(t * 1.1) * 0.22;
+    p.mill_table.position.z = p.mill_table.userData.basePos.z + Math.cos(t * 0.7) * 0.1;
+  }
+
+  /* Novas ferramentas: Rebolo molhado, Furadeira de coluna, Serra circular e Router CNC Blue Elephant */
+  if (p.wet_grinder_wheel) p.wet_grinder_wheel.rotation.x += dt * 4.8 * drv;
+  if (p.table_saw_blade) p.table_saw_blade.rotation.x += dt * 11.0 * drv;
+  if (p.drill_spindle && p.drill_spindle.userData.basePos) {
+    p.drill_spindle.rotation.y += dt * 9.5 * drv;
+    p.drill_spindle.position.y =
+      p.drill_spindle.userData.basePos.y - Math.abs(Math.sin(t * 1.4)) * 0.12;
+  }
+  const cncDx = Math.sin(t * 0.75) * 0.58;
+  const cncDz = Math.cos(t * 1.35) * 0.36;
+  if (p.cnc_gantry && p.cnc_gantry.userData.basePos) {
+    p.cnc_gantry.position.x = p.cnc_gantry.userData.basePos.x + cncDx;
+  }
+  if (p.cnc_spindle && p.cnc_spindle.userData.basePos) {
+    p.cnc_spindle.position.x = p.cnc_spindle.userData.basePos.x + cncDx;
+    p.cnc_spindle.position.z = p.cnc_spindle.userData.basePos.z + cncDz;
+  }
+
+  for (let i = 0; i < engenhoAnimParts.forgeFlames.length; i++) {
+    const fl = engenhoAnimParts.forgeFlames[i];
+    const bp = fl.userData.basePos;
+    const pulse = 0.75 + 0.45 * Math.abs(Math.sin(t * 8.5 + i * 1.7));
+    fl.scale.set(0.85 + 0.2 * Math.sin(t * 6 + i), pulse, 0.85 + 0.2 * Math.cos(t * 7 + i));
+    fl.position.y = bp.y + (pulse - 0.8) * 0.08;
+  }
+
+  for (let i = 0; i < engenhoAnimParts.forgeSmoke.length; i++) {
+    const sm = engenhoAnimParts.forgeSmoke[i];
+    const bp = sm.userData.basePos;
+    const cyc = (t * 0.42 + i * 0.25) % 1;
+    sm.position.set(
+      bp.x + Math.sin(t * 1.8 + i) * 0.12 * cyc,
+      bp.y + cyc * 1.85,
+      bp.z + Math.cos(t * 1.4 + i) * 0.08 * cyc,
+    );
+    const sc = 0.65 + cyc * 0.9;
+    sm.scale.setScalar(sc * (1 - cyc * 0.45));
   }
 }
 
@@ -233,6 +311,7 @@ surface.userData.tick = function (dt, t, s) {
   tickSplash(dt, s);
   tickWheelWater(dt, s);
   tickGravityBattery(t);
+  tickEngenhoInterior(dt, t, s);
   tickFish(dt, t);
   tickBees(dt, t);
   tickAnimals(dt, t);
